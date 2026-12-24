@@ -28,9 +28,10 @@ class PublicWorkspace:
         self._max_bytes = max_bytes
         self.trace = []
         self._bytes = 0
+        self._reads = 0
 
     def read_text(self, name: str) -> str:
-        if len(self.trace) >= self._max_reads:
+        if self._reads >= self._max_reads:
             raise ValueError("public read count limit")
         a = self._artifacts.get(name)
         if a is None or not (a.media_type.startswith("text/") or a.media_type == "application/json"):
@@ -44,6 +45,7 @@ class PublicWorkspace:
         if len(raw) != a.size_bytes or hashlib.sha256(raw).hexdigest() != a.sha256:
             raise ValueError("public integrity failure")
         self._bytes += len(raw)
+        self._reads += 1
         self.trace.append({"action": "read", "path": name, "bytes": len(raw)})
         return raw.decode("utf-8")
 
@@ -61,7 +63,7 @@ class BaselineAgent:
             return Proposal("abstain", reason="no baseline SQL rule")
         if task.expected_output.kind == "file_state":
             return Proposal("python", workspace.read_text("solution.py"), "unchanged public starter control")
-        if task.expected_output.kind == "structured_json":
+        if task.expected_output.kind == "structured_json" and task.family == "data.reconciliation_report":
             data = json.loads(workspace.read_text("input.json"))
             sums = [{}, {}]
             for i, side in enumerate(("left", "right")):
@@ -81,6 +83,8 @@ def evaluate_bundle(bundle: Path, agent, *, image: str = DEFAULT_IMAGE) -> dict:
     if not validate_catalog(bundle).accepted:
         raise ValueError("agent evaluation requires a canonically accepted catalog bundle")
     task, _ = load_catalog(bundle)
+    validation_ms = round((time.monotonic()-start)*1000, 2)
+    agent_start = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="sf-public-") as d:
         root = Path(d)
         for artifact in task.artifacts:
@@ -98,6 +102,8 @@ def evaluate_bundle(bundle: Path, agent, *, image: str = DEFAULT_IMAGE) -> dict:
         except (OSError, ValueError, TypeError, KeyError, RecursionError):
             proposal = Proposal("abstain", reason="agent proposal failed")
         trace = list(workspace.trace)
+    agent_ms = round((time.monotonic()-agent_start)*1000, 2)
+    score_start = time.monotonic()
     expected = {"sql_rows":"sql", "file_state":"python", "structured_json":"json"}.get(task.expected_output.kind)
     result = None
     status = "abstained"
@@ -114,13 +120,22 @@ def evaluate_bundle(bundle: Path, agent, *, image: str = DEFAULT_IMAGE) -> dict:
         else:
             result = score_catalog(bundle, proposal.candidate, proposal.kind)
             status = "scored"
-    return {"task_id": task.task_id, "family": task.family, "agent": agent.label,
+    score_ms = round((time.monotonic()-score_start)*1000, 2)
+    trace = [dict(event, sequence=i+1) for i,event in enumerate(trace)]
+    trace.append({"sequence":len(trace)+1,"action":"proposal","kind":proposal.kind,
+                  "candidate_sha256":hashlib.sha256(proposal.candidate.encode()).hexdigest() if proposal.candidate else None})
+    trace.append({"sequence":len(trace)+1,"action":"grade","status":status})
+    return {"task_id": task.task_id, "family": task.family, "domain":task.domain,
+            "declared_difficulty":task.difficulty.level,"agent": agent.label,
             "status": status, "proposal_kind": proposal.kind,
             "proposal_sha256": hashlib.sha256(proposal.candidate.encode()).hexdigest() if proposal.candidate else None,
             "model": proposal.model, "usage": proposal.usage, "cost": None,
-            "reason": proposal.reason if type(agent) is BaselineAgent or agent.label.startswith("provider_") else "",
+            "reason": proposal.reason if type(agent) is BaselineAgent or agent.label.startswith("provider_") or proposal.reason in ("agent_deadline","policy_error","step_budget_exhausted","policy_abstained") else "",
             "score": asdict(result) if result else None,
-            "trace": trace, "elapsed_ms": round((time.monotonic()-start)*1000, 2)}
+            "trace": trace, "elapsed_ms": round((time.monotonic()-start)*1000, 2),
+            "validation_ms":validation_ms,"agent_ms":agent_ms,"score_ms":score_ms,
+            "tool_calls":sum(e["action"] in ("read","edit","sql_preview","test_public") for e in trace),
+            "invalid_actions":sum(e.get("status")=="rejected" for e in trace)}
 
 def select_bundles(dataset: Path, per_family: int = 1) -> list[Path]:
     if not 1 <= per_family <= 100:
