@@ -70,7 +70,10 @@ def main(argv: list[str] | None = None) -> int:
     submission.add_argument("--sql-file", type=Path)
     submission.add_argument("--python-file", type=Path)
     submission.add_argument("--json-file", type=Path)
-    score.add_argument("--trusted-python", action="store_true", help="allow ONLY personally trusted local candidate code; not a sandbox")
+    python_mode = score.add_mutually_exclusive_group()
+    python_mode.add_argument("--docker-python", action="store_true", help="run candidate only in the configured Docker worker")
+    score.add_argument("--image", default="synthforge-worker:0.12")
+    python_mode.add_argument("--trusted-python", action="store_true", help="allow ONLY personally trusted local candidate code; not a sandbox")
     schema = sub.add_parser("schema", help="export a JSON Schema (default v0.2)")
     schema.add_argument("visibility", choices=["public", "private", "receipt", "config", "dataset"])
     schema.add_argument("--schema-version", choices=["0.1", "0.2"], default="0.2")
@@ -92,6 +95,40 @@ def main(argv: list[str] | None = None) -> int:
     suite.add_argument("--seed-start", type=int, default=0)
     suite.add_argument("--family", action="append", choices=CATALOG_FAMILIES)
     suite.add_argument("--output", type=Path, required=True)
+    mut = sub.add_parser("mutate", help="materialize and validate a deterministic child")
+    mut.add_argument("bundle", type=Path)
+    mut.add_argument("--operator", required=True, choices=["reseed","shuffle_rows","expand_cases","context_variant","tighten_budget"])
+    mut.add_argument("--seed", required=True, type=int)
+    mut.add_argument("--output", required=True, type=Path)
+    reg = sub.add_parser("registry", help="local dataset version registry")
+    reg.add_argument("root", type=Path)
+    actions = reg.add_subparsers(dest="action", required=True)
+    pub = actions.add_parser("publish")
+    pub.add_argument("version")
+    pub.add_argument("bundles", type=Path, nargs="+")
+    pub.add_argument("--split-map", type=Path)
+    for name in ("verify","rollback"):
+        actions.add_parser(name).add_argument("version")
+    diff = actions.add_parser("diff")
+    diff.add_argument("before")
+    diff.add_argument("after")
+    actions.add_parser("status")
+    for name in ("docker-check","docker-plan"):
+        sub.add_parser(name).add_argument("--image", default="synthforge-worker:0.12")
+    baseline = sub.add_parser("baseline", help="evaluate the deterministic public-only baseline")
+    baseline.add_argument("dataset", type=Path)
+    baseline.add_argument("--per-family", type=int, default=1)
+    baseline.add_argument("--output", type=Path)
+    provider = sub.add_parser("provider-evaluate", help="opt-in one-task model evaluation")
+    provider.add_argument("bundle", type=Path)
+    provider.add_argument("--provider", required=True, choices=["openai","anthropic"])
+    provider.add_argument("--model", required=True)
+    provider.add_argument("--base-url")
+    provider.add_argument("--key-env")
+    provider.add_argument("--max-tokens", type=int, default=2048)
+    provider.add_argument("--token-field", choices=["max_tokens","max_completion_tokens"], default="max_completion_tokens")
+    provider.add_argument("--allow-network", action="store_true")
+    provider.add_argument("--image", default="synthforge-worker:0.12")
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
@@ -130,11 +167,21 @@ def main(argv: list[str] | None = None) -> int:
                 return 1
             path = args.sql_file or args.python_file or args.json_file
             kind = "sql" if args.sql_file else "python" if args.python_file else "json"
-            if kind == "python" and not args.trusted_python:
+            if kind == "python" and not (args.trusted_python or args.docker_python):
                 raise ValueError("Python scoring requires --trusted-python; never run untrusted agent code")
             if not path.is_file() or path.is_symlink() or path.stat().st_size > 16_384:
                 raise ValueError("candidate file missing, symlinked or too large")
             candidate = path.read_text(encoding="utf-8")
+            if args.docker_python:
+                if kind != "python" or not is_catalog_bundle(args.bundle):
+                    raise ValueError("--docker-python requires catalog Python bundle")
+                from .docker_runner import score_isolated
+                result, status = score_isolated(args.bundle, candidate, image=args.image)
+                if result is None:
+                    emit({"passed":False,"score":None,"status":status})
+                    return 2
+                emit({**asdict(result),"status":status})
+                return 0 if result.passed else 1
             if is_catalog_bundle(args.bundle):
                 result = score_catalog(args.bundle, candidate, kind, trusted_python=args.trusted_python)
             elif kind != "sql":
@@ -180,6 +227,50 @@ def main(argv: list[str] | None = None) -> int:
             report_dict = run_suite(args.output,families,tuple(range(args.seed_start,args.seed_start+args.count_per_family)))
             emit({k:v for k,v in report_dict.items() if k!="runs"})
             return 0 if report_dict["all_expected"] else 1
+        if args.command == "mutate":
+            from .mutation import MutationStep, mutate_bundle
+            task = mutate_bundle(args.bundle, MutationStep(operator=args.operator, seed=args.seed), args.output)
+            emit({"accepted":True,"task_id":task.task_id,"bundle":str(args.output)})
+            return 0
+        if args.command == "registry":
+            from .registry import publish, verify_snapshot, rollback, compare_versions, registry_status
+            if args.action == "publish":
+                split_map = json.loads(args.split_map.read_text()) if args.split_map else None
+                result = publish(args.root,args.version,tuple(args.bundles),split_map=split_map).model_dump(mode="json")
+            elif args.action == "verify":
+                result = verify_snapshot(args.root,args.version)
+            elif args.action == "rollback":
+                result = {"active_version":rollback(args.root,args.version)}
+            elif args.action == "diff":
+                result = compare_versions(args.root,args.before,args.after)
+            else:
+                result = registry_status(args.root)
+            emit(result)
+            return 0
+        if args.command in ("docker-check","docker-plan"):
+            from .docker_runner import preflight, docker_plan
+            result = preflight(args.image) if args.command == "docker-check" else {"command":docker_plan(args.image)}
+            emit(result)
+            return 0 if result.get("available",True) else 2
+        if args.command == "baseline":
+            from .agents import BaselineAgent, run_evaluation, select_bundles
+            result = run_evaluation(select_bundles(args.dataset,args.per_family),BaselineAgent())
+            if args.output:
+                write_report(args.output,args.dataset,result)
+            emit(result if not args.output else {k:v for k,v in result.items() if k!="runs"})
+            return 0
+        if args.command == "provider-evaluate":
+            from .agents import evaluate_bundle
+            from .providers import ProviderAgent, ProviderConfig
+            if not args.allow_network:
+                raise ValueError("provider evaluation requires explicit --allow-network")
+            base = args.base_url or ("https://api.openai.com/v1" if args.provider=="openai" else "https://api.anthropic.com/v1")
+            config = ProviderConfig(args.provider,args.model,base,args.key_env or
+                    ("OPENAI_API_KEY" if args.provider=="openai" else "ANTHROPIC_API_KEY"),
+                    max_tokens=args.max_tokens,token_field=args.token_field)
+            result = evaluate_bundle(args.bundle,ProviderAgent(config,allow_network=True),image=args.image)
+            emit(result)
+            return 0 if result["score"] and result["score"]["passed"] else 1
         if args.command == "validate-manifest":
             dataset = model_json(args.manifest, DatasetManifest)
             emit({"accepted": True, "dataset_id": dataset.dataset_id,

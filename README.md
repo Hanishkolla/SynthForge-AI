@@ -1,19 +1,18 @@
 # SynthForge AI
 
-**Milestones 1–7 — offline synthetic task generation, executable scoring, and admission pipeline (v0.7.0).**
+**Milestones 1–12 — synthetic task generation, mutation, version registry, public-only evaluation and provider interfaces (v0.12.0).**
 
 SynthForge creates reproducible synthetic professional workflows, generates independent
 expected outputs, runs executable reference solutions and negative controls, and admits only
 validated task instances. This release expands the original SQL pilot to 17 implemented task
-families across three domains. It is an offline research prototype, not an AI model benchmark
-or production agent sandbox.
+families across three domains. It remains a research prototype, not a validated model benchmark or production agent sandbox.
 
 ## Verified results
 
 | Measurement | Observed |
 |---|---:|
-| Automated tests (cumulative) | 219 passed, 0 failed, 0 skipped |
-| Prior milestones' tests retained | 147 |
+| Automated tests (cumulative) | 247 passed, 0 failed, 1 skipped (live Docker) |
+| Prior milestones' tests retained | 219 |
 | New task families | 16 |
 | Total executable task families (including legacy) | 17 |
 | New catalog task instances admitted | 128/128 |
@@ -22,6 +21,11 @@ or production agent sandbox.
 | Exact catalog content signatures | 128 |
 | Original SQL pilot revalidated | 24/24 |
 | Version migration query comparisons matched | 168/168 |
+| Newly validated mutated instances | 63/63 |
+| Mutation negative controls rejected | 150/150 |
+| Verified local registry versions | 2 |
+| Deterministic baseline fully correct | 3/16 attempted (4 abstentions) |
+| Live model API calls | 0 |
 
 The current catalog sample has 48 SQL analytics, 40 software repair and 40 data engineering
 instances. It is a deterministic convenience sample at eight seeds per family, not 128
@@ -45,12 +49,19 @@ receipts, manifest, and experiment report, including **researcher-only** private
 - Configurable family selection/batch seed range, admission/quarantine, exact fingerprint
   duplicate checks and lexical template-overlap diagnostics.
 
+- Five deterministic, replayable mutation operators; canonical parent IDs and revalidation.
+- Local content-addressed registry, immutable version directories, structural deduplication,
+  stable family split assignments and verified rollback.
+- Docker worker configuration, bounded output, timeout and cleanup checks (live test pending).
+- Public-only deterministic baseline and trace reports, no model training.
+- OpenAI-compatible and Anthropic Messages adapters, opt-in network calls, environment keys,
+  structured proposal validation and usage fields; exercised with mock HTTP only.
+
 ## Quick start
 
 Python 3.11+; Pydantic is the only direct dependency. No paid API, GPU, Docker, model
 download, or other services required. **Do not run untrusted Python submissions.** The
-trusted runner is a local subprocess with a timeout, not a security sandbox. Agent code
-is intentionally deferred to the Docker isolation milestone.
+trusted runner is a local subprocess with a timeout, not a security sandbox. An opt-in Docker worker is implemented but live execution is unverified here. Model Python never falls back to the trusted runner.
 
 ### Windows PowerShell
 
@@ -137,7 +148,7 @@ python -m synthforge compatibility --count 24 --output runs/compatibility
 | `src/synthforge/catalog_validation.py` | Regeneration, integrity, executable validation |
 | `src/synthforge/suite.py` | Batch admission, quarantine, manifest, overlap diagnostics |
 | `src/synthforge/contracts.py` | Versioned task lifecycle contracts retained from M2 |
-| `tests/` | 219 automated tests |
+| `tests/` | 248 automated tests including one optional live Docker test |
 | `examples/` | Current and legacy bundles, catalog examples |
 | `reports/` | Actual executed pilot results, test logs and environment |
 | `docs/CATALOG.md` | Family and scoring guide |
@@ -146,9 +157,6 @@ python -m synthforge compatibility --count 24 --output runs/compatibility
 
 ## Next milestone batch
 
-M8–M12: task mutation, dataset versioning/deduplication, isolated Docker environments,
-deterministic baseline agent, and model-provider integrations. Secure execution must be
-implemented and verified before using real untrusted agent code. The additional three
-domains, model experiments, dashboard and research paper remain later milestones.
+M13–17: next agent/experiment and research quality work as defined by the project roadmap. Live Docker execution and live model evaluation remain explicitly pending. See [Milestones 8–12 guide](docs/MILESTONES_8_12.md) for commands, evidence, and limitations.
 
 MIT license; see LICENSE.

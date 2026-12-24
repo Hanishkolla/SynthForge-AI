@@ -155,3 +155,14 @@ compatibility. It does not justify confidence intervals for arbitrary profession
 tasks or model performance, because tasks share templates and deliberate fixtures.
 No claims of statistical significance, agent performance, expert realism, semantic
 deduplication, or training improvements.
+
+## M8–12 actual offline experiment
+On the verified Linux/Python 3.12 environment, 63/63 mutations passed canonical
+replay and reference/negative-control validation: 16 reseeds, 16 context, 16 tightened
+budgets, 6 SQL row reorderings, and 9 hidden-case expansions. 150 incorrect controls
+were rejected. Two four-entry registry snapshots were verified; 3 objects reused,
+5 total stored, HEAD rolled back to 1.0. Deterministic baseline: 16 attempted,
+12 scored, 3 fully correct, 4 abstained, 59.44% mean partial score among scored
+tasks and 18.75% full-pass fraction across all attempted tasks. This is not model
+accuracy. 247 tests passed, 1 skipped; Docker CLI absent. Mock provider fixtures
+only, zero real provider API calls. Raw results: reports/milestone12-experiment.json.

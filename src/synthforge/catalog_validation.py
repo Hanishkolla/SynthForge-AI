@@ -12,6 +12,7 @@ from .contracts import (
 )
 from .general_scoring import DetailedScore, score_general_sql, score_python, score_json
 from .materials import SqlMaterial
+from .mutation import resolve_record, materialize_variant
 from .v2_bundle import model_json, read_json
 
 _VALIDATOR="3.0"
@@ -98,10 +99,11 @@ def validate_catalog_detailed(bundle: Path) -> CatalogValidation:
     # Recreate canonical task and evaluator from trusted generator; never execute a
     # reference or hidden-test file supplied by an unverified input bundle.
     try:
-        b=blueprint(task.family,private.generation.seed)
+        variant=resolve_record(task.family,private.generation)
+        b=variant.blueprint
         with tempfile.TemporaryDirectory(prefix="synthforge-regenerate-") as temp:
             expected=Path(temp)/"task"
-            generate_family(task.family,private.generation.seed,expected)
+            materialize_variant(task.family,private.generation.seed,variant.steps,expected)
             expected_task,expected_private=load_catalog(expected)
             metadata_ok=task==expected_task and private==expected_private
             bytes_ok=all(inventory[n].read_bytes()==(expected/n).read_bytes() for n in declared)
@@ -153,7 +155,7 @@ def validate_catalog(bundle: Path) -> ValidationReceipt:
 def score_catalog(bundle: Path, candidate: str, submission: str, *, trusted_python: bool=False) -> DetailedScore:
     """Internal scorer assumes validated bundle, public CLI validates first."""
     task,private=load_catalog(bundle)
-    b=blueprint(task.family,private.generation.seed);m=b.evaluator
+    b=resolve_record(task.family,private.generation).blueprint;m=b.evaluator
     if isinstance(m,SqlMaterial):
         if submission!="sql":raise ValueError("SQL family requires --sql-file")
         return score_general_sql(bundle/"public/database.sqlite",candidate,m,task.resource_budget)

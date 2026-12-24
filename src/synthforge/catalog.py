@@ -95,11 +95,15 @@ def _model_artifacts(files, model):
                        sha256=hashlib.sha256(data.content).hexdigest(),size_bytes=len(data.content))
                  for path,data in sorted(files.items()))
 
-def _contracts(b: Blueprint, seed: int, public_files, private_files) -> tuple[PublicTaskV2,PrivateEvaluatorV2]:
-    budget=budget_for(b);m=b.evaluator
-    record=GenerationRecord(generator_id=b.family,generator_version="1.0",method="procedural",
+def _contracts(b: Blueprint, seed: int, public_files, private_files, *,
+               record_override: GenerationRecord | None = None,
+               lineage_override: Lineage | None = None,
+               budget_override: ResourceBudget | None = None,
+               dataset_version: str = DATASET_VERSION) -> tuple[PublicTaskV2,PrivateEvaluatorV2]:
+    budget=budget_override or budget_for(b);m=b.evaluator
+    record=record_override or GenerationRecord(generator_id=b.family,generator_version="1.0",method="procedural",
                             seed=seed,parameters={},provenance="synthetic; no external data",synthetic_only=True)
-    lineage=Lineage(parent_task_ids=(),mutations=())
+    lineage=lineage_override or Lineage(parent_task_ids=(),mutations=())
     task_id=compute_task_id(b.domain,b.family,record,lineage,budget)
     artifacts=_model_artifacts(public_files,PublicArtifact)
     priv_artifacts=_model_artifacts(private_files,PrivateArtifact)
@@ -123,7 +127,7 @@ def _contracts(b: Blueprint, seed: int, public_files, private_files) -> tuple[Pu
         constraints=("Standard-library Python only for code submissions","No external data or services","Exact JSON output values and types")
     task=PublicTaskV2(schema_version="0.2",kind="public_task",task_id=task_id,domain=b.domain,
                       subdomain=b.subdomain,family=b.family,title=b.title,
-                      professional_context={"data_analytics":"Retail analytics team preparing auditable reports.",
+                      professional_context=b.context or {"data_analytics":"Retail analytics team preparing auditable reports.",
                       "software_engineering":"Software developer fixing a regression in a small service module.",
                       "data_engineering":"Data engineer repairing a reproducible ETL or reconciliation workflow."}[b.domain],
                       instructions=b.instructions,artifacts=artifacts,
@@ -132,7 +136,7 @@ def _contracts(b: Blueprint, seed: int, public_files, private_files) -> tuple[Pu
                       expected_output=output,difficulty=Difficulty(level=b.difficulty,calibration="heuristic",evidence_ref=None),
                       resource_budget=budget)
     private=PrivateEvaluatorV2(schema_version="0.2",kind="private_evaluator",task_id=task_id,public_sha256=digest_model(task),
-             generation=record,lineage=lineage,dataset=DatasetMembership(dataset_id=DATASET_ID,dataset_version=DATASET_VERSION,family_group=b.family,split="pilot"),
+             generation=record,lineage=lineage,dataset=DatasetMembership(dataset_id=DATASET_ID,dataset_version=dataset_version,family_group=b.family,split="pilot"),
              private_artifacts=priv_artifacts,hidden_tests=tuple(x.path for x in priv_artifacts if x.role=="hidden_test"),
              oracle=oracle,rubric=rubric,estimated_cost=CostEstimate(external_api_usd_micros=0,note="No paid API; local compute cost unmeasured."),
              quality_metrics=tuple(QualityMetric(name=n,status="unmeasured",value=None,unit=None,evidence_ref=None) for n in
@@ -142,13 +146,20 @@ def _contracts(b: Blueprint, seed: int, public_files, private_files) -> tuple[Pu
     return task,private
 
 def generate_family(family: str, seed: int, output: Path) -> PublicTaskV2:
-    b=blueprint(family,seed)
+    return materialize_blueprint(blueprint(family,seed),seed,output)
+
+def materialize_blueprint(b: Blueprint, seed: int, output: Path, *,
+                          record_override: GenerationRecord | None = None,
+                          lineage_override: Lineage | None = None,
+                          budget_override: ResourceBudget | None = None,
+                          dataset_version: str = DATASET_VERSION) -> PublicTaskV2:
     output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)
     if output.exists() or output.is_symlink():raise FileExistsError(f"bundle exists: {output}")
     with tempfile.TemporaryDirectory(prefix=".synthforge-catalog-",dir=output.parent) as temp:
         stage=Path(temp)/"bundle";(stage/"public").mkdir(parents=True);(stage/"private").mkdir(mode=0o700)
         public,private=_materialize(b,stage)
-        task,evaluator=_contracts(b,seed,public,private)
+        task,evaluator=_contracts(b,seed,public,private,record_override=record_override,
+            lineage_override=lineage_override,budget_override=budget_override,dataset_version=dataset_version)
         for directory,files in (("public",public),("private",private)):
             for name,file in files.items():
                 path=stage/directory/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(file.content)

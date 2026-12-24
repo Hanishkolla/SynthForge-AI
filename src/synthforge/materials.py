@@ -46,3 +46,4 @@ class Blueprint:
     instructions: str
     difficulty: int
     evaluator: SqlMaterial | PythonMaterial
+    context: str | None = None

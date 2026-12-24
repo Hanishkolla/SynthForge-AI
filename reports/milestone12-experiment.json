@@ -1,0 +1,1043 @@
+{
+  "mutation_attempted": 63,
+  "mutation_accepted": 63,
+  "mutation_rejected": 0,
+  "negative_controls_rejected": 150,
+  "mutations": [
+    {
+      "family": "analytics.customer_segments",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-045b559090aaeaeea66d21cb",
+      "child": "sf2-dad836794a47d6bb1ed915a6",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.customer_segments",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-045b559090aaeaeea66d21cb",
+      "child": "sf2-8f8db9603087c22455f0eeb8",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.customer_segments",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-045b559090aaeaeea66d21cb",
+      "child": "sf2-2738a3aaed0e628cf1016dbb",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.customer_segments",
+      "operator": "shuffle_rows",
+      "accepted": true,
+      "parent": "sf2-045b559090aaeaeea66d21cb",
+      "child": "sf2-4000ad8118f398d9d30e9edd",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.duplicate_events",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-85eec026fd14e470007a3802",
+      "child": "sf2-c0757346bbf57a26bb24e294",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.duplicate_events",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-85eec026fd14e470007a3802",
+      "child": "sf2-814ad874c1c8a876d5803b5d",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.duplicate_events",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-85eec026fd14e470007a3802",
+      "child": "sf2-986754c96659ebdfcd3a4b0c",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.duplicate_events",
+      "operator": "shuffle_rows",
+      "accepted": true,
+      "parent": "sf2-85eec026fd14e470007a3802",
+      "child": "sf2-a7f0728b0397446eb2c40849",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.payment_reconciliation",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-c542c64e595bd7249d436c6f",
+      "child": "sf2-d7604305a4f1104cee5b431f",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.payment_reconciliation",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-c542c64e595bd7249d436c6f",
+      "child": "sf2-e81e0a9027311f8bdfec10aa",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.payment_reconciliation",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-c542c64e595bd7249d436c6f",
+      "child": "sf2-599ef8a673323630c061ba33",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.payment_reconciliation",
+      "operator": "shuffle_rows",
+      "accepted": true,
+      "parent": "sf2-c542c64e595bd7249d436c6f",
+      "child": "sf2-f4ab1ed1363049a3d80a34a9",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.ranked_orders",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-220ac9a4ff0b40248a97d84b",
+      "child": "sf2-1543cdad3a463e09917307d2",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.ranked_orders",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-220ac9a4ff0b40248a97d84b",
+      "child": "sf2-528d6ecbe4d51f60d3dee012",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.ranked_orders",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-220ac9a4ff0b40248a97d84b",
+      "child": "sf2-6e0ccdbe8a84093e456aced9",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.ranked_orders",
+      "operator": "shuffle_rows",
+      "accepted": true,
+      "parent": "sf2-220ac9a4ff0b40248a97d84b",
+      "child": "sf2-1c7d68cd401a362b6fdd44b1",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.regional_average",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-5f9198e6b2dde40bdaffb88f",
+      "child": "sf2-3d352114be33438d071e711a",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.regional_average",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-5f9198e6b2dde40bdaffb88f",
+      "child": "sf2-f03d4921a4d63c3456e3c085",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.regional_average",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-5f9198e6b2dde40bdaffb88f",
+      "child": "sf2-36737caf7d7cb51ede1c6e8c",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.regional_average",
+      "operator": "shuffle_rows",
+      "accepted": true,
+      "parent": "sf2-5f9198e6b2dde40bdaffb88f",
+      "child": "sf2-940e21935c37c7a8792895d1",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.running_revenue",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-dd32e2f231666b89dc558262",
+      "child": "sf2-bba53b5098f541b1adf64a27",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.running_revenue",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-dd32e2f231666b89dc558262",
+      "child": "sf2-d03398bbae25e06b62e59fa5",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.running_revenue",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-dd32e2f231666b89dc558262",
+      "child": "sf2-32b6b18142a10496ca757f29",
+      "controls_rejected": 3
+    },
+    {
+      "family": "analytics.running_revenue",
+      "operator": "shuffle_rows",
+      "accepted": true,
+      "parent": "sf2-dd32e2f231666b89dc558262",
+      "child": "sf2-28d5a12408474560e3e34bc3",
+      "controls_rejected": 3
+    },
+    {
+      "family": "data.incremental_upsert",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-73ee5d4cc07cab7c111edd38",
+      "child": "sf2-c85cfc01c83f5f7042e7d468",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.incremental_upsert",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-73ee5d4cc07cab7c111edd38",
+      "child": "sf2-dfdfdbf54fdf243783a96615",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.incremental_upsert",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-73ee5d4cc07cab7c111edd38",
+      "child": "sf2-f8dbaae88d69689d3a63f9fb",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.incremental_upsert",
+      "operator": "expand_cases",
+      "accepted": true,
+      "parent": "sf2-73ee5d4cc07cab7c111edd38",
+      "child": "sf2-60590137593cc41f18c45a81",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.latest_record_dedup",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "child": "sf2-33d39ec2deab92cbef49ecba",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.latest_record_dedup",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "child": "sf2-7902af857cf8ea3fc62e33a2",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.latest_record_dedup",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "child": "sf2-763c8c38a2f4d293d8868a82",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.latest_record_dedup",
+      "operator": "expand_cases",
+      "accepted": true,
+      "parent": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "child": "sf2-2bd95673bcaf6ae74d26472c",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.quality_quarantine",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-146c3c66f1dbcdb63282af1e",
+      "child": "sf2-a80a79b39805f4b201e7679d",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.quality_quarantine",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-146c3c66f1dbcdb63282af1e",
+      "child": "sf2-e962cc7ec81dee9f0bc7b6cb",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.quality_quarantine",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-146c3c66f1dbcdb63282af1e",
+      "child": "sf2-ed34b3d73f622b8c29229e3b",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.quality_quarantine",
+      "operator": "expand_cases",
+      "accepted": true,
+      "parent": "sf2-146c3c66f1dbcdb63282af1e",
+      "child": "sf2-a1392351c400bb428703304c",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.reconciliation_report",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-a67dd999767100a038af2027",
+      "child": "sf2-ba19fee68f36e0741b75c44d",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.reconciliation_report",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-a67dd999767100a038af2027",
+      "child": "sf2-4e2314416d2a26f69dc1e277",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.reconciliation_report",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-a67dd999767100a038af2027",
+      "child": "sf2-7d34c95292d0ff7ed3bb7b17",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.schema_evolution",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-5c0d33e60752fb2c7c74ed92",
+      "child": "sf2-abc8469df531a6f2b0bdb6cb",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.schema_evolution",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-5c0d33e60752fb2c7c74ed92",
+      "child": "sf2-42226b33566adfa33a5854af",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.schema_evolution",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-5c0d33e60752fb2c7c74ed92",
+      "child": "sf2-d4989373230348cbc0faca52",
+      "controls_rejected": 2
+    },
+    {
+      "family": "data.schema_evolution",
+      "operator": "expand_cases",
+      "accepted": true,
+      "parent": "sf2-5c0d33e60752fb2c7c74ed92",
+      "child": "sf2-a23b1f3a3e204ba81e88e91a",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.api_response",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-cceb2c9b056fc761418b3676",
+      "child": "sf2-73ccec33b3ebb99ea081d3bb",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.api_response",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-cceb2c9b056fc761418b3676",
+      "child": "sf2-e206c27315e7b44b7d0210f6",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.api_response",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-cceb2c9b056fc761418b3676",
+      "child": "sf2-88e13a197395cce6cf427279",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.api_response",
+      "operator": "expand_cases",
+      "accepted": true,
+      "parent": "sf2-cceb2c9b056fc761418b3676",
+      "child": "sf2-303255f9d232a03f6f994755",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.discount_rounding",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-fbb7ea2163806834cbe09fd3",
+      "child": "sf2-80a9daf7f046e12637f334e2",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.discount_rounding",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-fbb7ea2163806834cbe09fd3",
+      "child": "sf2-44f03e3003aeb0effba72fb9",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.discount_rounding",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-fbb7ea2163806834cbe09fd3",
+      "child": "sf2-671cc543f74ebde0756a3c34",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.discount_rounding",
+      "operator": "expand_cases",
+      "accepted": true,
+      "parent": "sf2-fbb7ea2163806834cbe09fd3",
+      "child": "sf2-df2f175485800db69d456071",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.event_idempotency",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-28c09d45c164e2c5e6847f2d",
+      "child": "sf2-6cf2341d21fd82a033647fa9",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.event_idempotency",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-28c09d45c164e2c5e6847f2d",
+      "child": "sf2-7c0e6e7294fc11fb6fcf0386",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.event_idempotency",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-28c09d45c164e2c5e6847f2d",
+      "child": "sf2-e8e942aa5cef5609f5e61417",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.event_idempotency",
+      "operator": "expand_cases",
+      "accepted": true,
+      "parent": "sf2-28c09d45c164e2c5e6847f2d",
+      "child": "sf2-2b6426822c072ef4683e2dd5",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.inventory_reservation",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-42d9ac24c778856b3ffa06a6",
+      "child": "sf2-bec17d56e99c1aecf7159da5",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.inventory_reservation",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-42d9ac24c778856b3ffa06a6",
+      "child": "sf2-2985eda1b323558b88055fb7",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.inventory_reservation",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-42d9ac24c778856b3ffa06a6",
+      "child": "sf2-a9b177864a5f0ec67829bf15",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.inventory_reservation",
+      "operator": "expand_cases",
+      "accepted": true,
+      "parent": "sf2-42d9ac24c778856b3ffa06a6",
+      "child": "sf2-b148bd132788f43557137b03",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.pagination",
+      "operator": "reseed",
+      "accepted": true,
+      "parent": "sf2-45e1ad0c5ce33ce897a959d2",
+      "child": "sf2-0baf5ac999bf355cc9a1a258",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.pagination",
+      "operator": "context_variant",
+      "accepted": true,
+      "parent": "sf2-45e1ad0c5ce33ce897a959d2",
+      "child": "sf2-ed085bbbbbf32f96a430a379",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.pagination",
+      "operator": "tighten_budget",
+      "accepted": true,
+      "parent": "sf2-45e1ad0c5ce33ce897a959d2",
+      "child": "sf2-46a40dcd701d1d0622a52e69",
+      "controls_rejected": 2
+    },
+    {
+      "family": "software.pagination",
+      "operator": "expand_cases",
+      "accepted": true,
+      "parent": "sf2-45e1ad0c5ce33ce897a959d2",
+      "child": "sf2-fbfeca2f70a04a7b996f8253",
+      "controls_rejected": 2
+    }
+  ],
+  "registry": {
+    "verified": [
+      {
+        "version": "1.0",
+        "accepted": true,
+        "objects_verified": 4,
+        "snapshot_sha256": "2fe209a5ce7971dcd184c1de4c59e661c10adac07cd06f706155c3571bf80de7"
+      },
+      {
+        "version": "1.1",
+        "accepted": true,
+        "objects_verified": 4,
+        "snapshot_sha256": "f905ba83a4db8ab8b5282694e0231b9df4e9c24de831ff45f27d0e4f4abbe702"
+      }
+    ],
+    "diff": {
+      "before": "1.0",
+      "after": "1.1",
+      "added": [
+        "sf2-dad836794a47d6bb1ed915a6"
+      ],
+      "removed": [
+        "sf2-045b559090aaeaeea66d21cb"
+      ],
+      "unchanged": [
+        "sf2-220ac9a4ff0b40248a97d84b",
+        "sf2-85eec026fd14e470007a3802",
+        "sf2-c542c64e595bd7249d436c6f"
+      ],
+      "changed": [],
+      "objects_reused": 3
+    },
+    "after_rollback": {
+      "active_version": "1.0",
+      "versions": [
+        "1.0",
+        "1.1"
+      ],
+      "object_count": 5
+    }
+  },
+  "baseline": {
+    "agent": "deterministic_public_rules_v1",
+    "attempted": 16,
+    "scored": 12,
+    "passed": 3,
+    "abstained": 4,
+    "unscored_other": 0,
+    "mean_score_scored_only": 0.5944444444444444,
+    "pass_fraction_all_attempted": 0.1875,
+    "runs": [
+      {
+        "task_id": "sf2-045b559090aaeaeea66d21cb",
+        "family": "analytics.customer_segments",
+        "agent": "deterministic_public_rules_v1",
+        "status": "abstained",
+        "proposal_kind": "abstain",
+        "proposal_sha256": null,
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "no baseline SQL rule",
+        "score": null,
+        "trace": [
+          {
+            "action": "read",
+            "path": "schema.json",
+            "bytes": 437
+          }
+        ],
+        "elapsed_ms": 6.55
+      },
+      {
+        "task_id": "sf2-85eec026fd14e470007a3802",
+        "family": "analytics.duplicate_events",
+        "agent": "deterministic_public_rules_v1",
+        "status": "scored",
+        "proposal_kind": "sql",
+        "proposal_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5",
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "",
+        "score": {
+          "passed": true,
+          "score": 1.0,
+          "points": 1,
+          "max_points": 1,
+          "reason": "correct",
+          "cases_passed": 1,
+          "cases_total": 1
+        },
+        "trace": [
+          {
+            "action": "read",
+            "path": "schema.json",
+            "bytes": 437
+          }
+        ],
+        "elapsed_ms": 10.01
+      },
+      {
+        "task_id": "sf2-c542c64e595bd7249d436c6f",
+        "family": "analytics.payment_reconciliation",
+        "agent": "deterministic_public_rules_v1",
+        "status": "abstained",
+        "proposal_kind": "abstain",
+        "proposal_sha256": null,
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "no baseline SQL rule",
+        "score": null,
+        "trace": [
+          {
+            "action": "read",
+            "path": "schema.json",
+            "bytes": 437
+          }
+        ],
+        "elapsed_ms": 8.75
+      },
+      {
+        "task_id": "sf2-220ac9a4ff0b40248a97d84b",
+        "family": "analytics.ranked_orders",
+        "agent": "deterministic_public_rules_v1",
+        "status": "abstained",
+        "proposal_kind": "abstain",
+        "proposal_sha256": null,
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "no baseline SQL rule",
+        "score": null,
+        "trace": [
+          {
+            "action": "read",
+            "path": "schema.json",
+            "bytes": 437
+          }
+        ],
+        "elapsed_ms": 7.74
+      },
+      {
+        "task_id": "sf2-5f9198e6b2dde40bdaffb88f",
+        "family": "analytics.regional_average",
+        "agent": "deterministic_public_rules_v1",
+        "status": "abstained",
+        "proposal_kind": "abstain",
+        "proposal_sha256": null,
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "no baseline SQL rule",
+        "score": null,
+        "trace": [
+          {
+            "action": "read",
+            "path": "schema.json",
+            "bytes": 437
+          }
+        ],
+        "elapsed_ms": 6.96
+      },
+      {
+        "task_id": "sf2-dd32e2f231666b89dc558262",
+        "family": "analytics.running_revenue",
+        "agent": "deterministic_public_rules_v1",
+        "status": "scored",
+        "proposal_kind": "sql",
+        "proposal_sha256": "b47693f6279936eb9a3f88e83d9d9e10202eda0b4c4f563146d350ff09cb92da",
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "",
+        "score": {
+          "passed": true,
+          "score": 1.0,
+          "points": 1,
+          "max_points": 1,
+          "reason": "correct",
+          "cases_passed": 1,
+          "cases_total": 1
+        },
+        "trace": [
+          {
+            "action": "read",
+            "path": "schema.json",
+            "bytes": 437
+          }
+        ],
+        "elapsed_ms": 9.67
+      },
+      {
+        "task_id": "sf2-73ee5d4cc07cab7c111edd38",
+        "family": "data.incremental_upsert",
+        "agent": "deterministic_public_rules_v1",
+        "status": "scored_trusted_starter_control",
+        "proposal_kind": "python",
+        "proposal_sha256": "b7b7438af2701da47f61855efad136911007d1a82688c22c3fa2ab279dff97f2",
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "unchanged public starter control",
+        "score": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "trace": [
+          {
+            "action": "read",
+            "path": "solution.py",
+            "bytes": 233
+          }
+        ],
+        "elapsed_ms": 168.36
+      },
+      {
+        "task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+        "family": "data.latest_record_dedup",
+        "agent": "deterministic_public_rules_v1",
+        "status": "scored_trusted_starter_control",
+        "proposal_kind": "python",
+        "proposal_sha256": "aa317d5aa8a0daee50f932cf63ea8d85ea30c2f0319b5db692c9e04aa4c88fce",
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "unchanged public starter control",
+        "score": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "trace": [
+          {
+            "action": "read",
+            "path": "solution.py",
+            "bytes": 116
+          }
+        ],
+        "elapsed_ms": 169.64
+      },
+      {
+        "task_id": "sf2-146c3c66f1dbcdb63282af1e",
+        "family": "data.quality_quarantine",
+        "agent": "deterministic_public_rules_v1",
+        "status": "scored_trusted_starter_control",
+        "proposal_kind": "python",
+        "proposal_sha256": "77115b3ec34fa7435f938d4ed1b4dc7bd4243350428dfa41e194e992a528d0a3",
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "unchanged public starter control",
+        "score": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "trace": [
+          {
+            "action": "read",
+            "path": "solution.py",
+            "bytes": 117
+          }
+        ],
+        "elapsed_ms": 168.66
+      },
+      {
+        "task_id": "sf2-a67dd999767100a038af2027",
+        "family": "data.reconciliation_report",
+        "agent": "deterministic_public_rules_v1",
+        "status": "scored",
+        "proposal_kind": "json",
+        "proposal_sha256": "03d5488d2301ef998b7259680555648b98c341692f36c1b8a7a3fe495c188a88",
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "",
+        "score": {
+          "passed": true,
+          "score": 1.0,
+          "points": 1,
+          "max_points": 1,
+          "reason": "correct",
+          "cases_passed": 1,
+          "cases_total": 1
+        },
+        "trace": [
+          {
+            "action": "read",
+            "path": "input.json",
+            "bytes": 457
+          }
+        ],
+        "elapsed_ms": 103.64
+      },
+      {
+        "task_id": "sf2-5c0d33e60752fb2c7c74ed92",
+        "family": "data.schema_evolution",
+        "agent": "deterministic_public_rules_v1",
+        "status": "scored_trusted_starter_control",
+        "proposal_kind": "python",
+        "proposal_sha256": "34a6381fb8d85e09de30dc72524635dc89fc0d10bfcddd399991c0c473e0970f",
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "unchanged public starter control",
+        "score": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "trace": [
+          {
+            "action": "read",
+            "path": "solution.py",
+            "bytes": 253
+          }
+        ],
+        "elapsed_ms": 171.26
+      },
+      {
+        "task_id": "sf2-cceb2c9b056fc761418b3676",
+        "family": "software.api_response",
+        "agent": "deterministic_public_rules_v1",
+        "status": "scored_trusted_starter_control",
+        "proposal_kind": "python",
+        "proposal_sha256": "cb8986a31d06ce57606134deccedbf9339826da7ae8af788c44735ec31ece5ac",
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "unchanged public starter control",
+        "score": {
+          "passed": false,
+          "score": 0.3333333333333333,
+          "points": 2,
+          "max_points": 6,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 6
+        },
+        "trace": [
+          {
+            "action": "read",
+            "path": "solution.py",
+            "bytes": 241
+          }
+        ],
+        "elapsed_ms": 167.97
+      },
+      {
+        "task_id": "sf2-fbb7ea2163806834cbe09fd3",
+        "family": "software.discount_rounding",
+        "agent": "deterministic_public_rules_v1",
+        "status": "scored_trusted_starter_control",
+        "proposal_kind": "python",
+        "proposal_sha256": "b186acec990a27ffcef5960c383084f27792e54ddb4b7088fa9973e336b16231",
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "unchanged public starter control",
+        "score": {
+          "passed": false,
+          "score": 0.8,
+          "points": 4,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 4,
+          "cases_total": 5
+        },
+        "trace": [
+          {
+            "action": "read",
+            "path": "solution.py",
+            "bytes": 250
+          }
+        ],
+        "elapsed_ms": 166.88
+      },
+      {
+        "task_id": "sf2-28c09d45c164e2c5e6847f2d",
+        "family": "software.event_idempotency",
+        "agent": "deterministic_public_rules_v1",
+        "status": "scored_trusted_starter_control",
+        "proposal_kind": "python",
+        "proposal_sha256": "c2edfc84182d150e5fe5bdf9e0313eb3e1e3d981d380fa5611dcd273e8f4530d",
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "unchanged public starter control",
+        "score": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "trace": [
+          {
+            "action": "read",
+            "path": "solution.py",
+            "bytes": 207
+          }
+        ],
+        "elapsed_ms": 168.69
+      },
+      {
+        "task_id": "sf2-42d9ac24c778856b3ffa06a6",
+        "family": "software.inventory_reservation",
+        "agent": "deterministic_public_rules_v1",
+        "status": "scored_trusted_starter_control",
+        "proposal_kind": "python",
+        "proposal_sha256": "3d2ff741a5e43ed09f33f9bf92f647c136f97251f0bb3baf2b502857c709c338",
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "unchanged public starter control",
+        "score": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "trace": [
+          {
+            "action": "read",
+            "path": "solution.py",
+            "bytes": 361
+          }
+        ],
+        "elapsed_ms": 167.86
+      },
+      {
+        "task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+        "family": "software.pagination",
+        "agent": "deterministic_public_rules_v1",
+        "status": "scored_trusted_starter_control",
+        "proposal_kind": "python",
+        "proposal_sha256": "f37f8103fbc4cee3a3ef835906ec550a42d156bc84e1669e53660ec64dbc1541",
+        "model": null,
+        "usage": null,
+        "cost": null,
+        "reason": "unchanged public starter control",
+        "score": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "trace": [
+          {
+            "action": "read",
+            "path": "solution.py",
+            "bytes": 180
+          }
+        ],
+        "elapsed_ms": 168.36
+      }
+    ]
+  },
+  "docker": {
+    "preflight": {
+      "available": false,
+      "reason": "docker CLI not installed"
+    },
+    "plan": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "sf-plan",
+      "--pull=never",
+      "--network",
+      "none",
+      "--read-only",
+      "--user",
+      "65532:65532",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--pids-limit",
+      "64",
+      "--memory",
+      "128m",
+      "--memory-swap",
+      "128m",
+      "--cpus",
+      "0.5",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,noexec,size=16m",
+      "--ipc",
+      "private",
+      "--ulimit",
+      "nofile=64:64",
+      "--init",
+      "--stop-timeout",
+      "1",
+      "--log-driver",
+      "none",
+      "-i",
+      "synthforge-worker:0.12"
+    ]
+  },
+  "provider_live_calls": 0,
+  "provider_tests": "mock HTTP fixtures only"
+}

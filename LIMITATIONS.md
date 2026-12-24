@@ -1,4 +1,4 @@
-# Limitations — v0.7.0
+# Limitations — v0.12.0
 
 - 17 executable families across three professional domains; DevOps, document intelligence,
   AI engineering domains remain schema-only.
@@ -20,13 +20,9 @@
 - Checks verify deterministic registered templates, not arbitrary natural-language
   ambiguity, external dependencies, expert validity or malicious user-created DBs.
   Canonical regeneration uses the same runtime, not cross-platform binary equivalence.
-- Quarantine and exact fingerprint duplicate rejection are batch-local. Lexical overlap
-  is not semantic similarity or global dataset contamination prevention.
-- v0.2 supports pedigree contracts but no mutation engine, dataset registry, feedback
-  loop or actual held-out training/evaluation dataset.
-- No model calls, trajectories, training, learning claims, leaderboard, deployment,
-  REST API/dashboard, Docker runner, Redis or distributed evaluation.
-- 219 automated tests, 128 new accepted instances and previous 24 pilot instances
-  are verified current results. 300 tests and 10,000 tasks remain targets.
+- Batch admission and the single-writer local registry reject exact and order-insensitive SQL structural duplicates inside snapshots; semantic/cross-family contamination remains unmeasured.
+- Five mutation operators and a versioned registry are implemented; no feedback-driven learning loop or truly held-out benchmark. Repeated templates are not independent workflows.
+- Public-only traces and provider interfaces exist; no live model calls, training, learning claims, leaderboard, deployment, REST API/dashboard, Redis or distributed evaluation. Docker execution remains live-unverified.
+- 247 passing tests and one skipped Docker test, 128 previously accepted root catalog instances, 63 validated derivatives and 24 legacy pilot tasks. 300 tests and 10,000 tasks remain targets.
 - Windows and Python 3.11 are CI targets; only the Linux 3.12 environment has been
   executed. GitHub Actions has not run in this workspace.

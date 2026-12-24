@@ -1,0 +1,49 @@
+{
+  "mutation_attempted": 63,
+  "mutation_accepted": 63,
+  "mutation_rejected": 0,
+  "negative_controls_rejected": 150,
+  "registry": {
+    "verified": [
+      {
+        "version": "1.0",
+        "accepted": true,
+        "objects_verified": 4,
+        "snapshot_sha256": "2fe209a5ce7971dcd184c1de4c59e661c10adac07cd06f706155c3571bf80de7"
+      },
+      {
+        "version": "1.1",
+        "accepted": true,
+        "objects_verified": 4,
+        "snapshot_sha256": "f905ba83a4db8ab8b5282694e0231b9df4e9c24de831ff45f27d0e4f4abbe702"
+      }
+    ],
+    "diff": {
+      "before": "1.0",
+      "after": "1.1",
+      "added": [
+        "sf2-dad836794a47d6bb1ed915a6"
+      ],
+      "removed": [
+        "sf2-045b559090aaeaeea66d21cb"
+      ],
+      "unchanged": [
+        "sf2-220ac9a4ff0b40248a97d84b",
+        "sf2-85eec026fd14e470007a3802",
+        "sf2-c542c64e595bd7249d436c6f"
+      ],
+      "changed": [],
+      "objects_reused": 3
+    },
+    "after_rollback": {
+      "active_version": "1.0",
+      "versions": [
+        "1.0",
+        "1.1"
+      ],
+      "object_count": 5
+    }
+  },
+  "provider_live_calls": 0,
+  "provider_tests": "mock HTTP fixtures only"
+}

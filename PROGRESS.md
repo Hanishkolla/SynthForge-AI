@@ -106,3 +106,17 @@ as implemented. The project remains a local research pipeline, not an agent plat
    model results.
 
 Secure runner acceptance is a prerequisite before executing untrusted agent code.
+
+## Milestones 8–12 — v0.12.0
+
+| Milestone | Implemented and verified scope | Pending |
+|---|---|---|
+| M8 mutation engine | 5 operators, deterministic lineage/replay, 63/63 derivatives accepted, 150 incorrect controls rejected | Learned mutations, expert realism |
+| M9 dataset registry | 2 local snapshots verified, 3 objects reused in version change, rollback, duplicate/split rejection | Semantic dedup, signed/distributed storage |
+| M10 isolated worker | Dockerfile, constrained command, timeout/output/cleanup simulation and fail-closed no-fallback | Real Docker test skipped (CLI absent); adversarial verification |
+| M11 baseline | Public-only 16-task pilot, 12 scored, 3 fully correct, 4 abstained, 0 blocked, trace reports | Broader agent loops and calibration |
+| M12 model adapters | OpenAI-compatible and Anthropic mock HTTP end-to-end, explicit consent, validated structured output, observed-use fields | Live credential-backed test and measured model metrics |
+
+248 tests discovered: 247 passed, one skipped, zero failed. All 219 previous tests
+retained. 63 children derive from 16 parent seeds; they are not independent benchmark
+tasks. See reports/milestone12-experiment.json and docs/MILESTONES_8_12.md.

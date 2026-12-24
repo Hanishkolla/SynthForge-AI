@@ -45,7 +45,7 @@ Before integrating an untrusted agent, implement containerized non-root workers,
 public artifact mounts, network restriction, CPU/memory/process/time limits, lifecycle
 cleanup, trusted evaluator service, defense against symlinks/hard links and host
 credentials, and adversarial security tests. Docker CLI was unavailable for this run;
-there is no Docker implementation to claim today.
+a Docker worker implementation is now present but not live-verified in this workspace.
 
 Report vulnerabilities privately to the repository maintainer; do not publish secrets
 or exploit details in a public issue. Future deployment must define an appropriate
@@ -67,3 +67,21 @@ coordinated disclosure channel.
   deadline and token enforcement are not implemented.
 - Within-manifest family-disjoint checks only. Authentic lineage/global cross-dataset
   contamination and process isolation remain future milestones.
+
+## M10–12 boundaries
+The Docker CLI plan uses a local explicitly selected trusted image, non-root user,
+read-only root, no host mounts, no network, no extra capabilities, no-new-privileges,
+memory/CPU/PID limits, bounded stdout, and a named container cleanup check. CLI and
+daemon trust are prerequisites. The user must verify a local context and image;
+a compromised daemon/image or kernel is outside this prototype's guarantees.
+The worker receives candidate source and inputs, never expected answers. It is
+not a hardened adversarial grader: code can inspect or interfere with its own
+container process. Timeout includes launch overhead; this may reduce effective
+candidate time. Genuine isolation, resource behavior, adversarial and cleanup
+testing on Docker-capable hosts remain prerequisites for production use.
+Provider agents receive only declared public text, with a bounded prompt, explicit
+network opt-in, no redirects, environment-based keys and sanitized failures. A
+provider may retain sent synthetic data. PublicWorkspace is a capability-style
+interface for trusted in-process adapters, not a sandbox for arbitrary plugins.
+Local registry digests detect inconsistency, not malicious rewriting of all
+checksums; it is single-writer and not a signed or access-controlled store.

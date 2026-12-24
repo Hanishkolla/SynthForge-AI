@@ -1,2 +1,2 @@
-"""SynthForge AI milestones 1–7."""
-__version__ = "0.7.0"
+"""SynthForge AI milestones 1–12."""
+__version__ = "0.12.0"
