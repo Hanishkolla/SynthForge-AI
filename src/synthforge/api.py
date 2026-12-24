@@ -19,6 +19,7 @@ from fastapi import FastAPI,HTTPException,Request,Query
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse,JSONResponse,Response
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.exceptions import HTTPException as StarletteHTTPException
 from pydantic import BaseModel,ConfigDict,Field
 from . import __version__
 from .catalog import CATALOG_FAMILIES,generate_family
@@ -244,7 +245,7 @@ def create_app(root:Path,*,token:str,source:Path|None=None,reports:Path|None=Non
         response.headers["X-Frame-Options"]="DENY";response.headers["Referrer-Policy"]="no-referrer"
         if request.url.path=="/":response.headers["Content-Security-Policy"]="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
         return response
-    @app.exception_handler(HTTPException)
+    @app.exception_handler(StarletteHTTPException)
     async def http_error(request,exc):
         return JSONResponse({"error":{"code":str(exc.status_code),"message":exc.detail}},exc.status_code)
     @app.exception_handler(RequestValidationError)
@@ -282,6 +283,16 @@ def create_app(root:Path,*,token:str,source:Path|None=None,reports:Path|None=Non
         if not validate_catalog(p).accepted:raise HTTPException(409,"task failed validation")
         t,_=load_catalog(p)
         return t.model_dump(mode="json")
+    @app.get("/api/tasks/{task_id}/artifact/{name:path}")
+    def artifact(task_id:str,name:str):
+        p=ws.path(task_id)
+        if not validate_catalog(p).accepted:raise HTTPException(409,"task failed validation")
+        t,_=load_catalog(p)
+        a=next((a for a in t.artifacts if a.path==name),None)
+        if a is None:raise HTTPException(404,"artifact not declared public")
+        raw=(p/"public"/a.path).read_bytes()
+        if len(raw)!=a.size_bytes or hashlib.sha256(raw).hexdigest()!=a.sha256:raise HTTPException(409,"artifact integrity failure")
+        return Response(raw,media_type="application/octet-stream",headers={"Content-Disposition":'attachment; filename="public-artifact"'})
     @app.post("/api/tasks/generate",status_code=202)
     def generate(d:Generate):
         if d.family not in CATALOG_FAMILIES:raise HTTPException(422,"unknown family")
@@ -301,6 +312,24 @@ def create_app(root:Path,*,token:str,source:Path|None=None,reports:Path|None=Non
     @app.get("/api/experiments")
     def experiments():
         p=ws.root/"experiments.sqlite";return {"items":ExperimentStore(p).list() if p.is_file() else []}
+    @app.get("/api/experiments/{ident}")
+    def experiment(ident:str):
+        p=ws.root/"experiments.sqlite"
+        if not p.is_file() or not re.fullmatch(r"exp-[a-f0-9]{32}",ident):raise HTTPException(404,"experiment not found")
+        try:r=ExperimentStore(p).report(ident)
+        except ValueError:raise HTTPException(404,"experiment not found or integrity failure") from None
+        return {"experiment_id":ident,"status":r["status"],"outcomes":[_public_result(x) for x in r["outcomes"]],
+                "events":r["events"]}
+    @app.get("/api/experiments/{ident}/trajectories")
+    def trajectories(ident:str):
+        p=ws.root/"experiments.sqlite"
+        if not p.is_file() or not re.fullmatch(r"exp-[a-f0-9]{32}",ident):raise HTTPException(404,"experiment not found")
+        try:r=ExperimentStore(p).report(ident)
+        except ValueError:raise HTTPException(404,"experiment not found or integrity failure") from None
+        rows=[{"task_id":x["task_id"],"agent":x["agent"],"status":x["status"],
+          "trace":[{k:e[k] for k in ("sequence","action","path","bytes","kind","status","candidate_sha256") if k in e} for e in x["trace"]]} for x in r["outcomes"]]
+        return Response("".join(json.dumps(x,allow_nan=False)+"\n" for x in rows),media_type="application/x-ndjson",
+                        headers={"Content-Disposition":'attachment; filename="trajectories.jsonl"'})
     @app.get("/api/datasets")
     def datasets():
         p=ws.root/"registry";return registry_status(p) if (p/"versions").is_dir() else {"active_version":None,"versions":[],"object_count":0}

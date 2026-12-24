@@ -1,0 +1,46 @@
+{
+  "catalog_validated": 380,
+  "total_validation_ms": 40323.86,
+  "median_validation_ms": 107.82,
+  "p95_validation_ms": 171.36,
+  "export_sample": 32,
+  "exports": {
+    "json": {
+      "records": 32,
+      "elapsed_ms": 3029.77,
+      "sha256": "51c32694ed29cdb0ef015708ef6bb96af9c54af9c8821dd5bcb1e18c3f87a023"
+    },
+    "jsonl": {
+      "records": 32,
+      "elapsed_ms": 3002.85,
+      "sha256": "35e0c2fac3c01cf2626463e0e5b67008acd2454c29ab9218edf80e5b74d4a6c1"
+    },
+    "csv": {
+      "records": 32,
+      "elapsed_ms": 3252.9,
+      "sha256": "5543d5e07fe477487aac5f9d298efaf866c06e286ebac59e4c87b645a6a57d50"
+    },
+    "parquet": {
+      "records": 32,
+      "elapsed_ms": 3883.81,
+      "sha256": "c4bfae8691f662198905e63539b4cb24ae866ebdc4e2ce274e8466503a5234ca"
+    },
+    "huggingface": {
+      "records": 32,
+      "elapsed_ms": 3234.1,
+      "sha256": "35e0c2fac3c01cf2626463e0e5b67008acd2454c29ab9218edf80e5b74d4a6c1"
+    },
+    "instruction": {
+      "records": 32,
+      "elapsed_ms": 3373.14,
+      "sha256": "af0baf566b4fcb85ab0d6dd17f6ac65b745dd8a2e5d9fc37a76be85ac0da0318"
+    }
+  },
+  "trajectory_records": 108,
+  "dashboard": {
+    "catalog_tasks_validated": 380,
+    "median_validation_ms": 107.82,
+    "p95_validation_ms": 171.36,
+    "live_provider_calls": 0
+  }
+}
