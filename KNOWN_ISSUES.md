@@ -12,6 +12,13 @@
 | Unmeasured realism/learnability | No model or expert metric claims | Model experiments and expert rubric |
 | CI matrix not executed | Windows/Python 3.11 unverified | Run after GitHub push |
 
-No failing automated tests or rejected generated instances were observed in the final
-verified catalog run. Quarantine and duplicate admission were exercised by controlled
-negative tests, not by artificially labeling valid instances rejected.
+The final regression has zero failing tests and one live-Docker skip. An initial duplicate and one no-op mutation were correctly rejected in M26; see prior reports.
+
+| Final release issue | Follow-up |
+|---|---|
+| Chromium launch wrapper present but executable missing | Run scripts/dashboard_smoke.py on a host with real Chromium; Node adapter and HTTP API passed, visual UI not verified |
+| No live model weights or PEFT installed | Run optional training and actual held-out model evaluations |
+| Dependency vulnerability scan unavailable | Run GitHub Actions pip-audit; local pip check confirms consistency only |
+| No external GitHub remote | User creates a repository and pushes local Git bundle or extracted source |
+| Single-process local authenticated API | Do not expose publicly; concurrency, TLS, process isolation and externally verified security required for production |
+| 404 correlated IDs, 326 public and 310 logical fingerprints in catalog | Use separate audited splits; do not treat cumulative collection as independent workflows |

@@ -163,3 +163,24 @@ across splits. The SFT export uses validated refs only for training/validation.
 Held-out target data remains in the researcher-only scorer; no training on
 evaluation files. Optional causal LM weights must be user-supplied safetensors.
 The actual factor-only linear smoke is separate from this unexecuted LLM path.
+
+## v0.35.0 local operator surface
+
+```mermaid
+flowchart LR
+  UI[Local research dashboard] --> API[Authenticated REST API]
+  API --> J[SQLite job states and audit]
+  J --> W[Bounded single worker]
+  W --> G[Generator and mutation]
+  W --> V[Canonical validation]
+  W --> E[Public-only evaluation]
+  V --> R[Researcher registry]
+  E --> X[SQLite experiments]
+  API --> P[Public exports]
+  R --> P
+```
+
+The operator starts the service on loopback with an environment token and
+explicit local source path. The read source and writable workspace are separate.
+Public exports include only verified public contracts/artifacts. Training jobs
+run the local CPU curriculum proxy; actual model training is explicit CLI only.

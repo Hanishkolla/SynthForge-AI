@@ -160,3 +160,22 @@ Cumulative: 248 root catalog tasks, 90 derivative/composed IDs, 24 earlier
 legacy pilot tasks (362 total distinct IDs across releases, not independent workflows).
 Full suite: 374 discovered, 373 passing, one optional Docker skipped.
 See docs/MILESTONES_20_26.md. Next batch: M27–33.
+
+## Milestones 27–35 — final local release v0.35.0
+
+| Milestone | Objective and verified implementation | Deferred/external |
+|---|---|---|
+| M27 curriculum | Equal-budget CPU softmax routing: three orders x five seeds, 16/6/10 split; mean heldout 100/100/96%; optional LoRA ordering | Actual LLM comparison |
+| M28 generalization | 16 distinct new-seed, 10 unseen-family, 10 paired tightened-budget tasks x 3 fixed controls = 108 executions; each scored 2/16,0/10,0/10 full passes | Novel environments and model generalization |
+| M29 ablations | 16 corrupt/valid pairs, 16 reseeds, 4 public-memorization probes; gate 0/16 corrupt admitted, full harness 0/4 shortcuts passed | LLM filtered/unfiltered comparison |
+| M30 dashboard | Responsive real data UI; Node DOM adapter against live HTTP, task inspect/export/generate successful | Visual/browser test blocked by missing Chromium |
+| M31 API/export | Loopback FastAPI, Bearer auth, structured errors, bounded SQLite job queue, registry, evaluation, six actual data formats and trajectory JSONL | Production deployment / model training via API |
+| M32 security/performance | 380 actual validations median 107.82 ms, p95 171.36 ms; auth, body limit, origin/host, retry and integrity controls; pip check passed | Docker isolation, external vulnerability scan, 10k scale |
+| M33 reproducibility | 380 catalog + 24 legacy tasks revalidated; 32 family representatives byte-identical; 414 tests, 413 passed, 1 skipped | Windows/CI and cross-runtime bytes |
+| M34 paper | Actual findings, limitations, 5 verified scholarly references, benchmark card, technical report and portfolio notes | Peer review |
+| M35 release preparation | Local milestones committed, source archive, researcher archive, Git bundle and demo guide | No Git remote connected; actual GitHub push/tag publication pending |
+
+All 35 milestone implementation deliverables exist at local prototype scope. The
+cumulative data contains 404 distinct IDs, not independent workflows; 326 exact
+public and 310 logical fingerprints in catalog. External acceptance and optional
+live experiments remain open. See raw reports, final paper and known issues.

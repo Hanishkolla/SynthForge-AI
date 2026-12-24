@@ -109,3 +109,17 @@ Python submissions remain trusted-only unless the Docker isolation backend is
 available and verified. Local model loading requires explicit local safetensors
 weights and disables remote code and downloads; optional training dependencies
 and actual model execution were not available in the verified environment.
+
+## Final release local API controls
+
+The server binds only 127.0.0.1. Set a unique 24+-character local token; all API
+operations require Bearer authentication. It validates host/origin, caps body
+size, blocks transfer encoding for writes, bounds queue/tasks/export sizes,
+and rate limits the local caller. Jobs persist SQLite states and events,
+fail interrupted jobs on restart, and allow one failed-job retry. User inputs
+accept registered families and strict task IDs, not arbitrary filesystem paths.
+Declared public artifact downloads are validated and hash checked; complete
+private bundles are not served. No user Python or provider invocation from the
+API. These controls are not a production multi-tenant security boundary.
+Local dependency consistency passed; pip-audit advisory scan is a CI step,
+not executed here. No real Docker, remote CI or browser isolation run occurred.

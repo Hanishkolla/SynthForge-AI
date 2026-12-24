@@ -54,3 +54,18 @@
 - CPU smoke is real rank-factor training on synthetic linear targets only.
   Optional PEFT causal-LM train/eval paths are not executed; dependencies and
   weights unavailable. No LLM loss, checkpoint, or downstream improvement claimed.
+
+## Final release additions
+
+The final 404 distinct task IDs include related variants and 24 legacy IDs. The
+380 catalog IDs yield 326 unique public content and 310 logical fingerprints.
+Do not train/evaluate on the cumulative collection as one split. The 16/6/10
+split example is separate. The CPU routing curriculum proxy is not task solving
+and random order tied the easy-to-hard schedule. Handwritten policy held-out
+full pass was zero; budget comparison is at a performance floor. Ablations use
+authored controls, not natural error frequencies or actual model training.
+The API is local single-worker only. The Node client adapter and HTTP tests
+passed, but actual browser rendering could not run (Chromium binary missing).
+Dependency consistency passed; advisory scan not run. Docker, live providers,
+actual model fine-tuning, expert review, unseen environments and GitHub remote
+publication are not verified. 10,000-task capacity remains a target.

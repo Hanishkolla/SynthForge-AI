@@ -1,6 +1,6 @@
 # SynthForge AI
 
-**Milestones 1–26 — six professional task domains, advanced composition, contamination and reward-testing controls, train-only dataset improvement, split-safe SFT and optional LoRA (v0.26.0).**
+**Final local research release v0.35.0 — Milestones 1–35 implementation, 404 validated task IDs, executable experiments, authenticated dashboard and REST API, public data exports, reproducible technical report. External verification and publication remain pending.**
 
 SynthForge creates reproducible synthetic professional workflows, generates independent
 expected outputs, runs executable reference solutions and negative controls, and admits only
@@ -11,14 +11,19 @@ families across six domains, plus one separately composed report family. It rema
 
 | Measurement | Observed |
 |---|---:|
-| Automated tests (cumulative) | 373 passed, 0 failed, 1 skipped (live Docker) |
-| Prior milestones' tests retained | 308 (including optional live Docker test) |
+| Automated tests (cumulative) | 413 passed, 0 failed, 1 skipped (live Docker) |
+| Prior milestones' tests retained | 374 (including optional live Docker test) |
 | Catalog families added beyond legacy pilot | 31 root + 1 composed |
 | Directly generated families (including legacy) | 32 |
 | Catalog root task instances admitted (published M7 + M19 + M26) | 248/248 |
 | Catalog root executable references correct | 248/248 |
 | Catalog root incorrect solution controls rejected | 544/544 |
-| Distinct catalog task IDs (root + derived) | 338 |
+| Distinct catalog task IDs (root + derived) | 380 (326 public / 310 logical fingerprints) |
+| All distinct task IDs including legacy | 404 |
+| M28 executable generalization attempts | 108 |
+| Replayed catalog family representatives | 32/32 byte-identical |
+| Public export formats verified | 6 |
+| Curriculum CPU proxy (random / easy-to-hard / reverse) | 100% / 100% / 96% mean held-out routing accuracy |
 | Original SQL pilot revalidated | 24/24 |
 | Version migration query comparisons matched | 168/168 |
 | Newly validated mutated instances | 63/63 |
@@ -44,6 +49,10 @@ The combined catalog roots have 48 SQL analytics, 40 software repair, 40 data en
 catalog families. These are procedural convenience samples, not independent real-world workflows. See raw reports and [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md).
 The separately downloadable dataset snapshot contains the actual catalog bundles, validation
 receipts, manifest, and experiment report, including **researcher-only** private answer files.
+
+## Start the research dashboard
+
+Install with `python -m pip install -e ".[web,parquet]"`, then follow the Windows/Linux launch commands in [docs/FINAL_RELEASE.md](docs/FINAL_RELEASE.md). The API binds to localhost and requires a locally configured bearer token. The researcher archive is optional for an empty generation workspace, but required to populate previous release experiments.
 
 ## What works
 
@@ -190,6 +199,6 @@ python -m synthforge compatibility --count 24 --output runs/compatibility
 
 ## Next milestone batch
 
-M27–33: curriculum, generalization and ablation experiments, research dashboard, API/export completion, security/performance and full reproducibility. Live Docker, expert realism, real provider comparisons and actual LLM fine-tuning remain pending. See [M20–26 guide](docs/MILESTONES_20_26.md).
+M27–35 implementation is delivered. See [Final release guide](docs/FINAL_RELEASE.md), [Research paper](docs/RESEARCH_PAPER.md), [Benchmark card](docs/BENCHMARK_CARD.md), [Portfolio guide](docs/PORTFOLIO.md). Live Docker, expert realism, actual provider/LLM experiments, visual Chromium test and GitHub publication remain pending.
 
 MIT license; see LICENSE.

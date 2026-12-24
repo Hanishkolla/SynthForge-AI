@@ -100,3 +100,17 @@ public messages, while evaluator data remains in the researcher-only registry.
 The improvement registry is separate train-only; held-out data is not used in
 improvement selection. No model training on this dataset has taken place.
 MIT terms remain applicable to generated artifacts and code.
+
+## v0.35.0 cumulative researcher archive
+
+380 catalog task IDs and 24 original legacy SQL bundles were revalidated (404
+total IDs); 326 distinct public and 310 logical signatures in the catalog.
+Includes original roots plus mutated, composed, improved and stress/control
+variants, with source labels and parent IDs in the manifest. These related
+samples are not independent workflows. This complete archive has private
+answers and must remain researcher-only for any held-out evaluation. For
+split-safe supervised use, use the separate audited 16/6/10 snapshot and
+prepared training records; evaluation JSONL has no solution targets. Sample
+public export files include JSON, JSONL, CSV, Parquet, Hugging Face-style
+JSONL, instruction prompt JSONL and sanitized trajectory events. License: MIT.
+No real patient, financial, user or company records are included.
