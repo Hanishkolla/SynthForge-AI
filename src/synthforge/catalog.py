@@ -15,13 +15,17 @@ from .contracts import (
 )
 from .data_families import DATA_FAMILIES, data_blueprint
 from .devops_families import DEVOPS_FAMILIES, devops_blueprint
+from .document_families import DOCUMENT_FAMILIES, document_blueprint
+from .ai_families import AI_FAMILIES, ai_blueprint
 from .materials import Blueprint, FileData, PythonMaterial, SqlMaterial
 from .software_families import SOFTWARE_FAMILIES, software_blueprint
 from .sql_families import SQL_FAMILIES, sql_blueprint
 from .schema import FAMILY
 
-CATALOG_FAMILIES = SQL_FAMILIES+SOFTWARE_FAMILIES+DATA_FAMILIES+DEVOPS_FAMILIES
+CATALOG_FAMILIES = SQL_FAMILIES+SOFTWARE_FAMILIES+DATA_FAMILIES+DEVOPS_FAMILIES+DOCUMENT_FAMILIES+AI_FAMILIES
 ALL_FAMILIES = (FAMILY,)+CATALOG_FAMILIES
+COMPOSED_FAMILY = 'composition.report_pair'
+SUPPORTED_CATALOG_FAMILIES = CATALOG_FAMILIES+(COMPOSED_FAMILY,)
 DATASET_ID="synthforge.catalog.pilot"
 DATASET_VERSION="0.7.0"
 
@@ -31,6 +35,8 @@ def blueprint(family: str, seed: int) -> Blueprint:
     if family in SOFTWARE_FAMILIES:return software_blueprint(family,seed)
     if family in DATA_FAMILIES:return data_blueprint(family,seed)
     if family in DEVOPS_FAMILIES:return devops_blueprint(family,seed)
+    if family in DOCUMENT_FAMILIES:return document_blueprint(family,seed)
+    if family in AI_FAMILIES:return ai_blueprint(family,seed)
     raise ValueError("unknown catalog task family")
 
 def budget_for(b: Blueprint) -> ResourceBudget:
@@ -86,6 +92,13 @@ def _materialize(b: Blueprint, staged: Path) -> tuple[dict[str,FileData],dict[st
              "hidden_cases.json":_json([x for x,c in zip(cases,m.cases) if not c.public],"hidden_test")}
     if m.submission=="json":
         public["input.json"]=_json(m.cases[0].input,"input")
+        if b.domain=="document_intelligence":
+            from .contracts import safe_relative_path
+            for document in m.cases[0].input["documents"]:
+                name="documents/"+document["doc_id"]+".txt"
+                safe_relative_path(name)
+                if name in public:raise ValueError("duplicate document id")
+                public[name]=FileData(document["text"].encode(),"input","text/plain")
         private["expected_output.json"]=_json(m.cases[0].expected,"expected_output")
     else:
         public["public_cases.json"]=_json([x for x,c in zip(cases,m.cases) if c.public],"public_test")
@@ -104,6 +117,7 @@ def _contracts(b: Blueprint, seed: int, public_files, private_files, *,
                dataset_version: str = DATASET_VERSION) -> tuple[PublicTaskV2,PrivateEvaluatorV2]:
     budget=budget_override or budget_for(b);m=b.evaluator
     if b.domain=="devops_reliability" and dataset_version==DATASET_VERSION:dataset_version="0.19.0"
+    if b.domain in ("document_intelligence","ai_engineering") and dataset_version==DATASET_VERSION:dataset_version="0.26.0"
     record=record_override or GenerationRecord(generator_id=b.family,generator_version="1.0",method="procedural",
                             seed=seed,parameters={},provenance="synthetic; no external data",synthetic_only=True)
     lineage=lineage_override or Lineage(parent_task_ids=(),mutations=())
@@ -133,7 +147,9 @@ def _contracts(b: Blueprint, seed: int, public_files, private_files, *,
                       professional_context=b.context or {"data_analytics":"Retail analytics team preparing auditable reports.",
                       "software_engineering":"Software developer fixing a regression in a small service module.",
                       "data_engineering":"Data engineer repairing a reproducible ETL or reconciliation workflow.",
-                      "devops_reliability":"Site reliability engineer investigating a synthetic incident with offline service evidence."}[b.domain],
+                      "devops_reliability":"Site reliability engineer investigating a synthetic incident with offline service evidence.",
+                      "document_intelligence":"An operations analyst extracts and reconciles information from synthetic documents.",
+                      "ai_engineering":"An AI engineer validates a reproducible offline retrieval or agent workflow."}[b.domain],
                       instructions=b.instructions,artifacts=artifacts,
                       initial_environment=tuple(x.path for x in artifacts if x.role in ("input","environment")),
                       available_tools=tools,constraints=constraints,public_tests=tuple(x.path for x in artifacts if x.role=="public_test"),

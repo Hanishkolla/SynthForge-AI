@@ -11,7 +11,7 @@ class CatalogCliTests(unittest.TestCase):
         with contextlib.redirect_stdout(out),contextlib.redirect_stderr(err):code=main(args)
         return code,out.getvalue(),err.getvalue()
     def test_catalog(self):
-        code,out,_=self.call(["catalog"]);self.assertEqual(code,0);self.assertEqual(json.loads(out)["count"],22)
+        code,out,_=self.call(["catalog"]);self.assertEqual(code,0);self.assertEqual(json.loads(out)["count"],32)
     def test_generate_validate_sql_catalog(self):
         path=self.root/"sql"
         self.assertEqual(self.call(["generate","--family","analytics.ranked_orders","--seed","42","--output",str(path)])[0],0)

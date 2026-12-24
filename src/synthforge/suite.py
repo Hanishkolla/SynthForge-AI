@@ -32,7 +32,7 @@ def run_suite(output: Path, families: tuple[str,...]=CATALOG_FAMILIES, seeds: tu
     if len(families)*len(seeds)>1000:raise ValueError("suite limited to 1000 tasks")
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     for folder in ("accepted","quarantine","validation-receipts","staging"):(output/folder).mkdir()
-    release_version="0.19.0" if any(f.startswith("devops.") for f in families) else DATASET_VERSION
+    release_version="0.26.0" if any(f.startswith(("document.","ai.")) for f in families) else "0.19.0" if any(f.startswith("devops.") for f in families) else DATASET_VERSION
     start=time.perf_counter();entries=[];runs=[];ids=set();fingerprints=set()
     domains=Counter();family_counts=Counter();difficulties=Counter();totals=Counter();instructions=[]
     for family in families:

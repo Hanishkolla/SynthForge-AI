@@ -9,7 +9,9 @@ from synthforge.materials import SqlMaterial
 class CatalogFamilyTests(unittest.TestCase):
     def test_registered_family_counts(self):
         records=list_families()
-        self.assertEqual(len(records),22)
+        self.assertEqual(len(records),32)
+        self.assertEqual(sum(r['domain']=='document_intelligence' for r in records),5)
+        self.assertEqual(sum(r['domain']=='ai_engineering' for r in records),5)
         self.assertEqual(sum(r["domain"]=="devops_reliability" for r in records),5)
         self.assertEqual(len(ALL_FAMILIES),len(set(ALL_FAMILIES)))
         self.assertEqual(sum(r["domain"]=="data_analytics" for r in records),7)
