@@ -230,3 +230,19 @@ linear low-rank smoke optimization reduced validation MSE from 0.281835 to
 0.017655 in 120 steps with the frozen base unchanged. This was not LLM training.
 No live provider, Docker, or LLM fine-tuning run occurred. Full test suite:
 374 discovered, 373 passed, one Docker-dependent skip.
+
+## Final M27–35 experiments
+
+See reports/milestone35-* for exact raw data. Curriculum: 5 seeds x 3 schedules
+x 80 updates, with 16 train, 6 validation, 10 held-out routing examples;
+random and easy-to-hard 100%, reverse 96% mean held-out accuracy. This is a
+routing classification proxy, not model task solving. Generalization: three
+fixed policies on 16 seen-family distinct seed, 10 unseen-family and 10
+paired tighter-budget tasks; each 2/16, 0/10, 0/10 full passes. Ablation:
+16 deliberately corrupted artifacts all caught by canonical gate, public-only
+memorization 4/4 vs full harness 0/4, 16/16 reseed mutations novel relative to
+parents. Revalidated 380 catalog IDs and 24 legacy bundles, 32/32 representative
+family byte-identical replays, median 107.82 ms / p95 171.36 ms catalog validation.
+All six public formats roundtripped or checksum-verified. 108 trajectory records.
+Final full discovery: 414 tests, 413 passed, one Docker skip, zero failed.
+No live LLM/provider, Docker, expert reviews or visual browser verification.
