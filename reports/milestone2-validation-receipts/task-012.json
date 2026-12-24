@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.2",
+  "kind": "validation_receipt",
+  "validator_version": "2.0",
+  "task_id": "sf2-d6f7c3dddebdc891b47ae55f",
+  "public_sha256": "cb495469d20e25f7dddac8d10db7e824611cf35520016305ae29ddb4be5309c0",
+  "private_sha256": "7a5d8119b41cb9836e6ffdb2ad28221d80614ff6b429f7d7711ebdfee1623cb2",
+  "accepted": true,
+  "checks": [
+    {
+      "name": "v2_layout_schema",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "v2_pair_binding",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "v2_pilot_contract",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "layout_and_schema",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "identity",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "artifact_integrity",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "instruction_contract",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "seed_reproducibility",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "database_consistency",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "independent_oracle",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "reference_correctness",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "repeatability",
+      "passed": true,
+      "detail": "ok"
+    }
+  ]
+}

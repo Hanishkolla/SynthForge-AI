@@ -1,0 +1,81 @@
+{
+  "schema_version": "0.2",
+  "kind": "public_task",
+  "task_id": "sf2-283dbdaf688c663c75cc799a",
+  "domain": "data_analytics",
+  "subdomain": "sql_analytics",
+  "family": "analytics.monthly_paid_revenue",
+  "title": "Calculate monthly paid revenue by region",
+  "professional_context": "A retail analytics team needs the month-end paid-order revenue report for the finance reconciliation process.",
+  "instructions": "Using the SQLite database, return one row per customer region with at least one paid order from 2025-01-01 inclusive to 2025-02-01 exclusive. Sum amount_cents for every matching order, including orders with equal amounts, and sort by region ascending. Return exactly the columns region and revenue_cents.",
+  "artifacts": [
+    {
+      "path": "customers.csv",
+      "role": "input",
+      "media_type": "text/csv",
+      "sha256": "17210cbd1a24183e90995ce2e448153d806856625d2dbdb305d3eb07bb5f424b",
+      "size_bytes": 112
+    },
+    {
+      "path": "orders.csv",
+      "role": "input",
+      "media_type": "text/csv",
+      "sha256": "57ab0c72c11ac08d0d0ad03dfa93d81a391f892c6297c364737a667820b97f0a",
+      "size_bytes": 1006
+    },
+    {
+      "path": "database.sqlite",
+      "role": "environment",
+      "media_type": "application/vnd.sqlite3",
+      "sha256": "ed2b857988628a2895e39ee2fe4436ad06d1b8896921f69c99f3a84d6234ba57",
+      "size_bytes": 12288
+    }
+  ],
+  "initial_environment": [
+    "database.sqlite"
+  ],
+  "available_tools": [
+    {
+      "name": "sqlite_select",
+      "description": "Read-only SQL query"
+    },
+    {
+      "name": "csv_inspection",
+      "description": "Inspect synthetic CSV inputs"
+    }
+  ],
+  "constraints": [
+    "Read-only SQL",
+    "Integer cents, not dollars",
+    "Sort by region ascending"
+  ],
+  "public_tests": [],
+  "expected_output": {
+    "kind": "sql_rows",
+    "description": "Exact paid revenue in integer cents grouped by region.",
+    "columns": [
+      {
+        "name": "region",
+        "data_type": "text"
+      },
+      {
+        "name": "revenue_cents",
+        "data_type": "integer"
+      }
+    ],
+    "ordered": true
+  },
+  "difficulty": {
+    "level": 1,
+    "calibration": "heuristic",
+    "evidence_ref": null
+  },
+  "resource_budget": {
+    "wall_time_ms": 1000,
+    "max_tool_calls": 1,
+    "max_input_bytes": 16384,
+    "max_result_rows": 100,
+    "max_memory_mib": null,
+    "max_tokens": null
+  }
+}

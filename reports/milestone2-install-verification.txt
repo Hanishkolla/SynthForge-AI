@@ -1,0 +1,145 @@
+Editable install verified with --no-build-isolation --no-deps and preinstalled dependencies.
+Installed version: 0.2.0
+Command: synthforge validate examples/pilot_task
+{
+  "task_id": "sf-2efc5c0b3da3248a1709dad7",
+  "accepted": true,
+  "checks": [
+    {
+      "name": "layout_and_schema",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "identity",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "artifact_integrity",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "instruction_contract",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "seed_reproducibility",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "database_consistency",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "independent_oracle",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "reference_correctness",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "repeatability",
+      "passed": true,
+      "detail": "ok"
+    }
+  ]
+}
+Command: synthforge validate examples/pilot_task_v2
+{
+  "schema_version": "0.2",
+  "kind": "validation_receipt",
+  "validator_version": "2.0",
+  "task_id": "sf2-283dbdaf688c663c75cc799a",
+  "public_sha256": "204b5368dfeaacd55fa73c26fb7f9b32d2c72628701e007814ed45b8501008e0",
+  "private_sha256": "0071a3793e51a72414a5832857286b8ccf223f7603e18a6a40640d3b6d2740e6",
+  "accepted": true,
+  "checks": [
+    {
+      "name": "v2_layout_schema",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "v2_pair_binding",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "v2_pilot_contract",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "layout_and_schema",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "identity",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "artifact_integrity",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "instruction_contract",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "seed_reproducibility",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "database_consistency",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "independent_oracle",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "reference_correctness",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "repeatability",
+      "passed": true,
+      "detail": "ok"
+    }
+  ]
+}
+Command: synthforge score examples/pilot_task_v2 --sql-file examples/solution.sql
+{
+  "passed": true,
+  "score": 1,
+  "reason": "correct"
+}
+Command: synthforge validate-manifest reports/milestone2-dataset-manifest.json
+{
+  "accepted": true,
+  "dataset_id": "synthforge.analytics.pilot",
+  "dataset_version": "0.2.0",
+  "entries": 24,
+  "scope": "manifest structure and within-manifest family splits only"
+}
+Command: python -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 147 tests in 0.617s
+
+OK

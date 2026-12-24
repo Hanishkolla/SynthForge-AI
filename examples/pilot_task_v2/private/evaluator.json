@@ -1,0 +1,117 @@
+{
+  "schema_version": "0.2",
+  "kind": "private_evaluator",
+  "task_id": "sf2-283dbdaf688c663c75cc799a",
+  "public_sha256": "204b5368dfeaacd55fa73c26fb7f9b32d2c72628701e007814ed45b8501008e0",
+  "generation": {
+    "generator_id": "analytics.monthly_paid_revenue",
+    "generator_version": "1.0",
+    "method": "procedural",
+    "seed": 42,
+    "parameters": {
+      "month": "2025-01",
+      "random_orders": 24
+    },
+    "provenance": "synthetic; no external data",
+    "synthetic_only": true
+  },
+  "lineage": {
+    "parent_task_ids": [],
+    "mutations": []
+  },
+  "dataset": {
+    "dataset_id": "synthforge.analytics.pilot",
+    "dataset_version": "0.2.0",
+    "family_group": "analytics.monthly_paid_revenue",
+    "split": "pilot"
+  },
+  "private_artifacts": [],
+  "hidden_tests": [],
+  "oracle": {
+    "kind": "sql_exact_rows",
+    "reference_sql": "SELECT c.region AS region, SUM(o.amount_cents) AS revenue_cents\nFROM orders o JOIN customers c ON c.customer_id = o.customer_id\nWHERE o.status = 'paid' AND o.order_date >= '2025-01-01' AND o.order_date < '2025-02-01'\nGROUP BY c.region ORDER BY c.region ASC;",
+    "columns": [
+      "region",
+      "revenue_cents"
+    ],
+    "rows": [
+      [
+        "East",
+        63434
+      ],
+      [
+        "North",
+        13925
+      ],
+      [
+        "South",
+        88820
+      ],
+      [
+        "West",
+        59107
+      ]
+    ]
+  },
+  "rubric": {
+    "criteria": [
+      {
+        "criterion_id": "exact_result",
+        "description": "Exact ordered columns, types and rows",
+        "points": 1
+      }
+    ],
+    "passing_points": 1,
+    "policy": "all_or_nothing"
+  },
+  "estimated_cost": {
+    "external_api_usd_micros": 0,
+    "note": "No paid API calls; local compute cost not measured."
+  },
+  "quality_metrics": [
+    {
+      "name": "diversity",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "realism",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "difficulty",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "correctness",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "learnability",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "efficiency",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    }
+  ],
+  "migration": null,
+  "validation_policy": "pilot_sql_v2"
+}

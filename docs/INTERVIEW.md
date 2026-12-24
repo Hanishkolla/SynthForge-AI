@@ -28,3 +28,33 @@ Resume-ready claim (only after you run and understand it):
 "Implemented a reproducible synthetic SQL task pilot with seeded artifacts, independent
 executable ground truth, validation and read-only scoring; verified 24 task instances
 and 144 positive/negative controls across 64 automated tests."
+
+
+## Milestone 2 questions
+
+1. **Why distinguish task identity from dataset membership?** A task can occur in a
+   new versioned dataset without changing its semantic identity. The pilot hashes
+   generator, family, lineage, schema and budget; dataset version is separate metadata.
+2. **How is a private evaluator bound to the public task?** Canonical JSON SHA-256
+   plus matching task IDs. Validation recomputes the binding and supported task metadata,
+   then executes the independent oracle check. Digests are not signatures.
+3. **Why keep seeds private?** Public generation seeds expose reproducibility shortcuts.
+   Agent-facing docs omit them, but the known source and family mean this pilot still
+   cannot be treated as a hidden benchmark.
+4. **What is a schema migration versus a generator change?** Migration preserves
+   task artifacts and scoring while transforming metadata. A changed generator changes
+   data/semantics and requires versioning and independent regression evidence.
+5. **How did you prove migration compatibility?** Ran legacy, direct v2 and migrated
+   v2 versions on 24 fixed configurations and seven query controls per configuration;
+   all 168 paired comparisons matched. This is one-family evidence, not global proof.
+6. **Why is validation a separate receipt?** A task cannot certify itself. Receipts
+   record validator version, bound contract digests and observed check results.
+7. **How do you avoid family leakage?** Reject family groups crossing splits within a
+   supplied manifest; future work needs registry-level lineage and semantic contamination.
+8. **What is not implemented yet?** Additional task families, mutation execution,
+   arbitrary agent sandbox, LLM models and calibration/training research.
+
+Resume-ready claim after personally reproducing and understanding the release:
+"Extended a versioned synthetic task pipeline with strict public/private lifecycle
+contracts, digest-bound validation receipts, non-destructive migration and split
+invariants; verified 147 tests, 24 migrations and 168 cross-version query comparisons."

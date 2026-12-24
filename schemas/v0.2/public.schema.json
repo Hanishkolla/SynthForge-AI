@@ -1,0 +1,367 @@
+{
+  "$defs": {
+    "Difficulty": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Level",
+          "type": "integer"
+        },
+        "calibration": {
+          "enum": [
+            "heuristic",
+            "empirical"
+          ],
+          "title": "Calibration",
+          "type": "string"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evidence Ref"
+        }
+      },
+      "required": [
+        "level",
+        "calibration",
+        "evidence_ref"
+      ],
+      "title": "Difficulty",
+      "type": "object"
+    },
+    "OutputColumn": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "data_type": {
+          "enum": [
+            "text",
+            "integer",
+            "number",
+            "boolean"
+          ],
+          "title": "Data Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "data_type"
+      ],
+      "title": "OutputColumn",
+      "type": "object"
+    },
+    "OutputSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "sql_rows",
+            "file_state",
+            "structured_json",
+            "api_response",
+            "text"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "$ref": "#/$defs/OutputColumn"
+          },
+          "title": "Columns",
+          "type": "array"
+        },
+        "ordered": {
+          "title": "Ordered",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "description",
+        "columns",
+        "ordered"
+      ],
+      "title": "OutputSpec",
+      "type": "object"
+    },
+    "PublicArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "input",
+            "environment",
+            "public_test",
+            "supporting_material"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "media_type": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "role",
+        "media_type",
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "PublicArtifact",
+      "type": "object"
+    },
+    "ResourceBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "wall_time_ms": {
+          "maximum": 3600000,
+          "minimum": 1,
+          "title": "Wall Time Ms",
+          "type": "integer"
+        },
+        "max_tool_calls": {
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Max Tool Calls",
+          "type": "integer"
+        },
+        "max_input_bytes": {
+          "maximum": 100000000,
+          "minimum": 1,
+          "title": "Max Input Bytes",
+          "type": "integer"
+        },
+        "max_result_rows": {
+          "maximum": 1000000,
+          "minimum": 1,
+          "title": "Max Result Rows",
+          "type": "integer"
+        },
+        "max_memory_mib": {
+          "anyOf": [
+            {
+              "maximum": 1048576,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Memory Mib"
+        },
+        "max_tokens": {
+          "anyOf": [
+            {
+              "maximum": 10000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Tokens"
+        }
+      },
+      "required": [
+        "wall_time_ms",
+        "max_tool_calls",
+        "max_input_bytes",
+        "max_result_rows",
+        "max_memory_mib",
+        "max_tokens"
+      ],
+      "title": "ResourceBudget",
+      "type": "object"
+    },
+    "ToolSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "title": "ToolSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "public_task",
+      "title": "Kind",
+      "type": "string"
+    },
+    "task_id": {
+      "pattern": "^sf2-[0-9a-f]{24}$",
+      "title": "Task Id",
+      "type": "string"
+    },
+    "domain": {
+      "enum": [
+        "software_engineering",
+        "data_engineering",
+        "data_analytics",
+        "devops_reliability",
+        "document_intelligence",
+        "ai_engineering"
+      ],
+      "title": "Domain",
+      "type": "string"
+    },
+    "subdomain": {
+      "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+      "title": "Subdomain",
+      "type": "string"
+    },
+    "family": {
+      "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+      "title": "Family",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "professional_context": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Professional Context",
+      "type": "string"
+    },
+    "instructions": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "title": "Instructions",
+      "type": "string"
+    },
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/PublicArtifact"
+      },
+      "minItems": 1,
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "initial_environment": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Initial Environment",
+      "type": "array"
+    },
+    "available_tools": {
+      "items": {
+        "$ref": "#/$defs/ToolSpec"
+      },
+      "minItems": 1,
+      "title": "Available Tools",
+      "type": "array"
+    },
+    "constraints": {
+      "items": {
+        "maxLength": 20000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Constraints",
+      "type": "array"
+    },
+    "public_tests": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Public Tests",
+      "type": "array"
+    },
+    "expected_output": {
+      "$ref": "#/$defs/OutputSpec"
+    },
+    "difficulty": {
+      "$ref": "#/$defs/Difficulty"
+    },
+    "resource_budget": {
+      "$ref": "#/$defs/ResourceBudget"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "task_id",
+    "domain",
+    "subdomain",
+    "family",
+    "title",
+    "professional_context",
+    "instructions",
+    "artifacts",
+    "initial_environment",
+    "available_tools",
+    "constraints",
+    "public_tests",
+    "expected_output",
+    "difficulty",
+    "resource_budget"
+  ],
+  "title": "PublicTaskV2",
+  "type": "object"
+}

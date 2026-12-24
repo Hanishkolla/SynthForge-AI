@@ -20,3 +20,13 @@ queries as competing agents or leaderboard entries.
 A correct hard-coded answer would pass this exact-output scorer. Counterfactual datasets,
 cross-instance checks, family-disjoint evaluation, and process-level isolation will be
 required to evaluate and mitigate reward hacking. See SECURITY.md.
+
+
+## v0.2 compatibility and resource contracts
+
+The pilot now explicitly binds the evaluation rubric and private oracle to the
+public contract digest. The reference and candidate SQL use the same declared,
+supported SQL-byte/result-row/nominal-time budget; memory and token limits are
+rejected for this runner. The generic rubric can represent partial credit, but
+the implemented pilot requires all-or-nothing exact scoring. The migration study
+compares legacy/current/migrated scores on fixed queries; it is not an agent benchmark.

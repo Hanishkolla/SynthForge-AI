@@ -1,0 +1,595 @@
+{
+  "$defs": {
+    "ArtifactOracle": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "artifact_evaluator",
+          "title": "Kind",
+          "type": "string"
+        },
+        "reference_solution_path": {
+          "title": "Reference Solution Path",
+          "type": "string"
+        },
+        "evaluator_path": {
+          "title": "Evaluator Path",
+          "type": "string"
+        },
+        "expected_output_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Expected Output Path"
+        }
+      },
+      "required": [
+        "kind",
+        "reference_solution_path",
+        "evaluator_path",
+        "expected_output_path"
+      ],
+      "title": "ArtifactOracle",
+      "type": "object"
+    },
+    "CostEstimate": {
+      "additionalProperties": false,
+      "properties": {
+        "external_api_usd_micros": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "External Api Usd Micros"
+        },
+        "note": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "external_api_usd_micros",
+        "note"
+      ],
+      "title": "CostEstimate",
+      "type": "object"
+    },
+    "DatasetMembership": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+          "title": "Dataset Id",
+          "type": "string"
+        },
+        "dataset_version": {
+          "pattern": "^[0-9]+(?:\\.[0-9]+){1,2}$",
+          "title": "Dataset Version",
+          "type": "string"
+        },
+        "family_group": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+          "title": "Family Group",
+          "type": "string"
+        },
+        "split": {
+          "enum": [
+            "pilot",
+            "train",
+            "validation",
+            "evaluation"
+          ],
+          "title": "Split",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset_id",
+        "dataset_version",
+        "family_group",
+        "split"
+      ],
+      "title": "DatasetMembership",
+      "type": "object"
+    },
+    "GenerationRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "generator_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+          "title": "Generator Id",
+          "type": "string"
+        },
+        "generator_version": {
+          "pattern": "^[0-9]+(?:\\.[0-9]+){1,2}$",
+          "title": "Generator Version",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "template",
+            "procedural",
+            "constraint",
+            "llm_assisted",
+            "mutation",
+            "composition",
+            "curriculum",
+            "failure_driven"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "seed": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Parameters",
+          "type": "object"
+        },
+        "provenance": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Provenance",
+          "type": "string"
+        },
+        "synthetic_only": {
+          "title": "Synthetic Only",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "generator_id",
+        "generator_version",
+        "method",
+        "seed",
+        "parameters",
+        "provenance",
+        "synthetic_only"
+      ],
+      "title": "GenerationRecord",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "Lineage": {
+      "additionalProperties": false,
+      "properties": {
+        "parent_task_ids": {
+          "items": {
+            "pattern": "^sf2-[0-9a-f]{24}$",
+            "type": "string"
+          },
+          "title": "Parent Task Ids",
+          "type": "array"
+        },
+        "mutations": {
+          "items": {
+            "$ref": "#/$defs/MutationRecord"
+          },
+          "title": "Mutations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "parent_task_ids",
+        "mutations"
+      ],
+      "title": "Lineage",
+      "type": "object"
+    },
+    "MigrationRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "source_schema_version": {
+          "const": "0.1",
+          "title": "Source Schema Version",
+          "type": "string"
+        },
+        "source_task_id": {
+          "pattern": "^sf-[0-9a-f]{24}$",
+          "title": "Source Task Id",
+          "type": "string"
+        },
+        "source_public_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Public Sha256",
+          "type": "string"
+        },
+        "source_private_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Private Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_schema_version",
+        "source_task_id",
+        "source_public_sha256",
+        "source_private_sha256"
+      ],
+      "title": "MigrationRecord",
+      "type": "object"
+    },
+    "MutationRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "parent_task_id": {
+          "pattern": "^sf2-[0-9a-f]{24}$",
+          "title": "Parent Task Id",
+          "type": "string"
+        },
+        "operator": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+          "title": "Operator",
+          "type": "string"
+        },
+        "operator_version": {
+          "pattern": "^[0-9]+(?:\\.[0-9]+){1,2}$",
+          "title": "Operator Version",
+          "type": "string"
+        },
+        "parameters": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Parameters",
+          "type": "object"
+        }
+      },
+      "required": [
+        "parent_task_id",
+        "operator",
+        "operator_version",
+        "parameters"
+      ],
+      "title": "MutationRecord",
+      "type": "object"
+    },
+    "PrivateArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "reference_solution",
+            "hidden_test",
+            "evaluator",
+            "expected_output"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "media_type": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Media Type",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "role",
+        "media_type",
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "PrivateArtifact",
+      "type": "object"
+    },
+    "QualityMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "diversity",
+            "realism",
+            "difficulty",
+            "correctness",
+            "learnability",
+            "efficiency"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "unmeasured",
+            "measured"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Unit"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Evidence Ref"
+        }
+      },
+      "required": [
+        "name",
+        "status",
+        "value",
+        "unit",
+        "evidence_ref"
+      ],
+      "title": "QualityMetric",
+      "type": "object"
+    },
+    "RubricCriterion": {
+      "additionalProperties": false,
+      "properties": {
+        "criterion_id": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+          "title": "Criterion Id",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "points": {
+          "maximum": 1000,
+          "minimum": 1,
+          "title": "Points",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "criterion_id",
+        "description",
+        "points"
+      ],
+      "title": "RubricCriterion",
+      "type": "object"
+    },
+    "ScoringRubric": {
+      "additionalProperties": false,
+      "properties": {
+        "criteria": {
+          "items": {
+            "$ref": "#/$defs/RubricCriterion"
+          },
+          "maxItems": 100,
+          "minItems": 1,
+          "title": "Criteria",
+          "type": "array"
+        },
+        "passing_points": {
+          "minimum": 1,
+          "title": "Passing Points",
+          "type": "integer"
+        },
+        "policy": {
+          "enum": [
+            "all_or_nothing",
+            "partial_credit"
+          ],
+          "title": "Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "criteria",
+        "passing_points",
+        "policy"
+      ],
+      "title": "ScoringRubric",
+      "type": "object"
+    },
+    "SqlOracle": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "sql_exact_rows",
+          "title": "Kind",
+          "type": "string"
+        },
+        "reference_sql": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Reference Sql",
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "$ref": "#/$defs/JsonValue"
+            },
+            "type": "array"
+          },
+          "title": "Rows",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "reference_sql",
+        "columns",
+        "rows"
+      ],
+      "title": "SqlOracle",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "private_evaluator",
+      "title": "Kind",
+      "type": "string"
+    },
+    "task_id": {
+      "pattern": "^sf2-[0-9a-f]{24}$",
+      "title": "Task Id",
+      "type": "string"
+    },
+    "public_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Public Sha256",
+      "type": "string"
+    },
+    "generation": {
+      "$ref": "#/$defs/GenerationRecord"
+    },
+    "lineage": {
+      "$ref": "#/$defs/Lineage"
+    },
+    "dataset": {
+      "$ref": "#/$defs/DatasetMembership"
+    },
+    "private_artifacts": {
+      "items": {
+        "$ref": "#/$defs/PrivateArtifact"
+      },
+      "title": "Private Artifacts",
+      "type": "array"
+    },
+    "hidden_tests": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Hidden Tests",
+      "type": "array"
+    },
+    "oracle": {
+      "discriminator": {
+        "mapping": {
+          "artifact_evaluator": "#/$defs/ArtifactOracle",
+          "sql_exact_rows": "#/$defs/SqlOracle"
+        },
+        "propertyName": "kind"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/SqlOracle"
+        },
+        {
+          "$ref": "#/$defs/ArtifactOracle"
+        }
+      ],
+      "title": "Oracle"
+    },
+    "rubric": {
+      "$ref": "#/$defs/ScoringRubric"
+    },
+    "estimated_cost": {
+      "$ref": "#/$defs/CostEstimate"
+    },
+    "quality_metrics": {
+      "items": {
+        "$ref": "#/$defs/QualityMetric"
+      },
+      "title": "Quality Metrics",
+      "type": "array"
+    },
+    "migration": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MigrationRecord"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "validation_policy": {
+      "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+      "title": "Validation Policy",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "task_id",
+    "public_sha256",
+    "generation",
+    "lineage",
+    "dataset",
+    "private_artifacts",
+    "hidden_tests",
+    "oracle",
+    "rubric",
+    "estimated_cost",
+    "quality_metrics",
+    "migration",
+    "validation_policy"
+  ],
+  "title": "PrivateEvaluatorV2",
+  "type": "object"
+}

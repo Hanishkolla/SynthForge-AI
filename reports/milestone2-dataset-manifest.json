@@ -1,0 +1,128 @@
+{
+  "schema_version": "0.2",
+  "kind": "dataset_manifest",
+  "dataset_id": "synthforge.analytics.pilot",
+  "dataset_version": "0.2.0",
+  "entries": [
+    {
+      "task_id": "sf2-e42e91279da898bdae7999cb",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-52d6c42aa2e1cfc30145eed8",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-a5bbe092435614f12633542e",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-e962dcf2621ec7b31469e7e2",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d00fb6068152ae9bd19ddfd4",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-8a30827c70200897b34317ce",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b24b2e3ddae224b12ea72f55",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-30fd1581d81ce2dd56130a2d",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-7e7cf8c3e72ce84b4ae24303",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-3481015716e9332781e3c9ca",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-26ce45e1c5ca6a423a990996",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-f668a135664b46d62d4c5890",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d6f7c3dddebdc891b47ae55f",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-56065940efbb23987b846246",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-4848c19bc058926d85df0df5",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-f4ba825eb514dac3928618cb",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-65ab889b3686df8925a41050",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-ea7cf38b4abcdf60db955160",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-acde40b11086a644427b8590",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-5924aa4f59aa7138b1569039",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-e2f489e202a6cc0d17978668",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-bd14b1b4fbdfa23c73a72762",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-733337be0930e68bf9b99611",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-077ce353b53775322210c595",
+      "family_group": "analytics.monthly_paid_revenue",
+      "split": "pilot"
+    }
+  ]
+}

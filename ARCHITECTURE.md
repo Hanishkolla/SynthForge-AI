@@ -1,6 +1,18 @@
-# Architecture — milestone 1
+# Architecture — milestone 2 (building on milestone 1)
 
-## Scope and design decisions
+## Milestone 2 extensions
+
+`contracts.py` adds five strict v0.2 documents and canonical binding/identity
+functions. `v2_bundle.py` adapts the verified SQL pilot to the current contract,
+runs version-specific structural, pair-binding and pilot metadata checks, and then
+delegates to the nine original executable checks with the declared supported budget.
+A validation receipt is written outside the bundle. The CLI automatically dispatches
+by explicit matching schemas; migration stages a validated non-destructive copy. The
+compatibility experiment checks the original, direct v2 and migrated variants.
+No model provider, server, container or additional task generator has been added.
+See docs/SCHEMA_V2.md for field visibility and compatibility rules.
+
+## Original vertical slice: scope and design decisions
 
 A local-first vertical slice minimizes confounders: no network, model provider, distributed
 worker or web frontend. Files and SQLite are adequate for a tiny validated dataset. Pydantic
@@ -36,8 +48,8 @@ Future agent environment (not implemented)
 | pilot | Generate independent instances, run fixed controls, store per-task JSON results |
 | cli | Argument validation, local commands, JSON output, deterministic exit status |
 
-The stable identity uses the family, schema version, generator version and canonical
-configuration. Artifact manifests separately hash actual bytes. Byte-identical SQLite
+The legacy stable identity uses the family, schema version, generator version and canonical
+configuration. v0.2 has an explicit new identity namespace and includes lineage and resource budget. Artifact manifests separately hash actual bytes. Byte-identical SQLite
 files are demonstrated in one runtime; different SQLite versions can legitimately
 produce different database bytes. The validator checks the logical rows as well.
 Generator changes that alter data or semantics require a generator-version bump.
@@ -48,7 +60,7 @@ and ordering. The reference is checked against the Python result. The fixture in
 equal matching amounts (catching DISTINCT), cancelled/pending orders, and orders on
 both sides of the month boundary. This is a dual implementation, not formal proof.
 
-Public and private files have separate strict schemas. Layout checks reject unknown
+Public and private files have separate strict schemas; v0.2 additionally binds their canonical digests and keeps seeds in private metadata. Layout checks reject unknown
 files and symlinks. Private evaluator fields are forbidden in the public schema. These
 are local data-model boundaries; filesystem separation is not process isolation.
 

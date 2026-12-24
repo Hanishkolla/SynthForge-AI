@@ -6,6 +6,7 @@ import sqlite3
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from .contracts import ResourceBudget
 from .generator import (
     CUSTOMER_COLUMNS, ORDER_COLUMNS, build_public, make_records, manifest_entry,
     python_ground_truth,
@@ -90,17 +91,21 @@ def _db_matches(path: Path, customers: list[tuple], orders: list[tuple]) -> bool
 
 def validate(bundle: Path) -> ValidationReport:
     """Validate locally generated, trusted pilot bundles. Never run arbitrary OS commands."""
-    checks: list[Check] = []
-    ident = None
-
-    def record(name: str, passed: bool, failure: str) -> bool:
-        checks.append(Check(name, passed, "ok" if passed else failure))
-        return passed
-
     try:
         task, evaluator = load_bundle(bundle)
     except (OSError, ValueError) as exc:
         return ValidationReport(None, (Check("layout_and_schema", False, str(exc)),))
+    return validate_loaded(bundle, task, evaluator)
+
+
+def validate_loaded(bundle: Path, task: PublicTask, evaluator: PrivateEvaluator,
+                    *, budget: ResourceBudget | None = None) -> ValidationReport:
+    """Internal shared executable pilot checks, after layout and schema verification."""
+    checks: list[Check] = []
+
+    def record(name: str, passed: bool, failure: str) -> bool:
+        checks.append(Check(name, passed, "ok" if passed else failure))
+        return passed
 
     ident = task.task_id
     record("layout_and_schema", True, "")
@@ -143,8 +148,8 @@ def validate(bundle: Path) -> ValidationReport:
     try:
         if identity_ok and manifest_ok and db_ok and oracle_ok:
             db = bundle / "public/database.sqlite"
-            result1 = run_query(db, evaluator.reference_sql)
-            result2 = run_query(db, evaluator.reference_sql)
+            result1 = run_query(db, evaluator.reference_sql, budget=budget)
+            result2 = run_query(db, evaluator.reference_sql, budget=budget)
             record("reference_correctness", grade(result1, task, evaluator).passed,
                    "reference query disagrees with independent oracle")
             record("repeatability", result1 == result2, "reference results differed")

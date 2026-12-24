@@ -1,94 +1,100 @@
 # SynthForge AI
 
-**Milestone 1 — verified offline synthetic task pipeline (v0.1.0)**
+**Milestone 2 — versioned task contracts and schema compatibility (v0.2.0)**
 
-SynthForge AI is a research-engineering portfolio project exploring how procedural task
-generation and executable evaluation can create reliable training and evaluation data
-for AI agents. This release demonstrates a small end-to-end system, not a trained model
-or multi-domain benchmark.
+SynthForge AI explores how reproducible procedural task generation and executable
+evaluation can create reliable training and evaluation data for AI agents.
+Milestone 2 extends the verified Milestone 1 SQL vertical slice with a versioned
+public/private lifecycle contract, configurable resource bounds, strict validation,
+backward-compatible migration, and researcher-only validation receipts.
 
-## Research problem
+## Verified results
 
-Generated tasks should have clear instructions, reproducible artifacts, correct solutions
-and objective scoring. Generating large datasets before verifying these properties risks
-training or evaluating agents on defective tasks. The first milestone establishes a
-correctness baseline using a professional SQL analytics workflow.
+| Measurement | Executed result |
+|---|---:|
+| Automated tests (cumulative) | 147 passed, 0 failed, 0 skipped |
+| Original Milestone 1 regression tests | 64 passed |
+| New Milestone 2 tests | 83 passed |
+| Current pilot tasks accepted / reference correct | 24/24 each |
+| Positive/negative control outcomes matched | 144/144 |
+| Legacy, directly generated v2 and migrated v2 bundles valid | 24/24 each |
+| Artifact bytes, v2 IDs and public contracts preserved in compatibility study | 24/24 each |
+| Query outcome parity across all three bundle variants | 168/168 |
+
+These are deterministic single-family correctness and migration experiments, not
+AI model evaluation or training results. Raw reports, manifests, and validation
+receipts are included in `reports/`. See [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md).
 
 ## What works
 
-- Seeded monthly retail revenue tasks with synthetic customers and orders, including
-  calendar boundaries, non-paid orders, and equal paid amounts.
-- Public Pydantic task contract, private evaluator contract, and generated JSON Schemas.
-- CSV and SQLite materialization, SHA-256 artifact manifests, stable task identities.
-- Independent Python integer-arithmetic oracle and executable SQL reference.
-- Nine validation checks, including seed reproduction, artifact integrity, database
-  agreement and reference repeatability.
-- Read-only, bounded SQL scoring accepting equivalent SQL solutions.
-- CLI generation, validation, scoring, schema export and pilot controls.
-- A sample generated task, a seeded pilot report, and unit/integration tests.
-
-### Verified results
-
-| Check | Observed result |
-|---|---:|
-| Automated tests | 64 passed, 0 failed, 0 skipped |
-| Pilot task instances | 24 |
-| Accepted by validator | 24/24 |
-| Reference SQL correct | 24/24 |
-| Alternative correct CTE accepted | 24/24 |
-| Incorrect/restricted control queries rejected | 120/120 |
-| All control outcomes | 144/144 |
-
-Actual execution logs are in `reports/`. These are one-family deterministic correctness
-controls, not model success rates, statistical significance, difficulty calibration,
-expert realism or evidence of learning.
+- Seeded monthly retail revenue tasks with synthetic customers/orders, calendar
+  boundaries, excluded statuses and equal paid amounts.
+- Public instructions, safe artifact references and expected output; private generator
+  configuration, seed, provenance, lineage, split, oracle, rubric, cost and quality metadata.
+- Strict Pydantic 0.2 contracts and five JSON Schemas; v0.1 schema and execution support.
+- Canonical public contract SHA-256 bound to the private evaluator; distinct v2 identity.
+- Family-disjoint manifest checking within a supplied manifest; no production registry.
+- Explicit schema migration that validates old bundles, copies data unchanged, and
+  records source identity without overwriting the source.
+- Twelve v2 validation checks on the valid pilot path; typed validation receipt.
+- Read-only bounded SQL scoring accepting equivalent SQL solutions.
+- Configurable pilot time, SQL length and row limits, one candidate query at a time.
+- CLI generation, validation, scoring, schemas, manifests, migration, experiments.
 
 ## Quick start
 
-Python 3.11+ is required; Pydantic is the only direct runtime dependency. No API keys,
-GPU, Redis, Docker or external database are required for this milestone.
+Python 3.11+ required. Pydantic is the only direct runtime dependency. No API key, GPU,
+Docker, Redis or external database is required in this milestone.
 
 ### Windows PowerShell
 
-Extract the project ZIP and open a terminal in the `SynthForge-AI` folder.
+Extract the project ZIP and open the terminal in the `SynthForge-AI` folder.
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
-.\.venv\Scripts\python.exe -m synthforge generate --seed 42 --output runs/demo
-.\.venv\Scripts\python.exe -m synthforge validate runs/demo
-.\.venv\Scripts\python.exe -m synthforge score runs/demo --sql-file examples/solution.sql
+.\.venv\Scripts\python.exe -m synthforge generate --config examples/pilot-config-v2.json --output runs/demo-v2
+.\.venv\Scripts\python.exe -m synthforge validate runs/demo-v2 --report runs/demo-v2-receipt.json
+.\.venv\Scripts\python.exe -m synthforge score runs/demo-v2 --sql-file examples/solution.sql
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -m synthforge pilot --count 24 --output runs/pilot
+.\.venv\Scripts\python.exe -m synthforge pilot --count 24 --output runs/pilot-v2
+.\.venv\Scripts\python.exe -m synthforge migrate examples/pilot_task --output runs/migrated-v2
+.\.venv\Scripts\python.exe -m synthforge compatibility --count 24 --output runs/compatibility-v2
+.\.venv\Scripts\python.exe -m synthforge validate-manifest runs/pilot-v2/dataset-manifest.json
 ```
 
-If Python 3.12 is not installed, use `py -3.11` with the same remaining commands.
-No PowerShell activation is needed. An existing output directory is intentionally rejected;
-choose a new path for another run, e.g. `runs/demo-2`.
+If Python 3.12 is unavailable, use `py -3.11`. No activation is required. Use fresh
+output paths for reruns; existing bundles or reports are not overwritten.
 
 ### Linux/macOS
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -e .
-.venv/bin/python -m synthforge generate --seed 42 --output runs/demo
-.venv/bin/python -m synthforge validate runs/demo
-.venv/bin/python -m synthforge score runs/demo --sql-file examples/solution.sql
+.venv/bin/python -m synthforge generate --config examples/pilot-config-v2.json --output runs/demo-v2
+.venv/bin/python -m synthforge validate runs/demo-v2 --report runs/demo-v2-receipt.json
+.venv/bin/python -m synthforge score runs/demo-v2 --sql-file examples/solution.sql
 .venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python -m synthforge pilot --count 24 --output runs/pilot
+.venv/bin/python -m synthforge pilot --count 24 --output runs/pilot-v2
+.venv/bin/python -m synthforge migrate examples/pilot_task --output runs/migrated-v2
+.venv/bin/python -m synthforge compatibility --count 24 --output runs/compatibility-v2
+.venv/bin/python -m synthforge validate-manifest runs/pilot-v2/dataset-manifest.json
 ```
 
-The verified runtime was Linux x86-64, Python 3.12.16, SQLite 3.55.0 and Pydantic
-2.13.4. `requirements-verified.txt` records dependency versions from that run.
-When available, reproduce exact dependencies with `python -m pip install -r
-requirements-verified.txt` before editable install. Python 3.11 and Windows are CI
-targets, not yet observed passes in this workspace. The GitHub Actions workflow is defined
-but not executed here.
+Verified runtime: Linux x86-64, Python 3.12.16, SQLite 3.55.0, Pydantic 2.13.4.
+See `reports/milestone2-environment.json`. Windows and Python 3.11 are defined in
+the CI matrix, not observed passes in this workspace. The editable install was verified
+locally with preinstalled dependencies, not a clean internet dependency resolution.
 
-## Inspect the example
+## Inspect the examples
+
+- `examples/pilot_task/`: original v0.1 bundle, retained unchanged.
+- `examples/pilot_task_v2/`: current v0.2 bundle.
+- `examples/pilot-config-v2.json`: researcher-only generation configuration.
+- `examples/solution.sql`: researcher-only reference example for January 2025.
 
 ```text
-examples/pilot_task/
+pilot_task_v2/
 ├── public/
 │   ├── task.json
 │   ├── customers.csv
@@ -98,53 +104,63 @@ examples/pilot_task/
     └── evaluator.json
 ```
 
-The public task asks for integer-cent paid revenue per region within a specified month.
-The candidate writes a SELECT query against the public database. The researcher grades
-the query using the private oracle. **Only the public folder belongs in an eventual agent
-workspace.** The private folder, this repository's solutions, and pilot logs are
-researcher material. This pilot is open and not a hidden benchmark.
-
-Use `python -m synthforge --help` for commands. Exit codes: 0 success, 1
-validation/scoring/pilot failure, 2 invalid arguments or operational error.
+Only the public folder is meant for eventual agent environments. v2 omits the seed,
+generation parameters, split, lineage, reference, expected rows, hidden-test references,
+and rubric from the public document. Private metadata, receipts, configs, solutions
+and the repository's generator source stay in the research process. This is logical
+separation, not an OS sandbox or secret benchmark.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    C[Versioned seed + config] --> G[Procedural generator]
-    G --> P[Public instructions + CSV + SQLite]
+    C[Strict v2 pilot configuration] --> G[Verified procedural generator]
+    G --> A[Public artifacts]
     G --> O[Independent Python oracle]
-    O --> E[Private evaluator]
-    P --> V[Validation pipeline]
+    A --> P[Public task v0.2]
+    O --> E[Private lifecycle evaluator v0.2]
+    P --> E
+    P --> V[Contract binding and executable validation]
     E --> V
-    V --> Q{Accepted?}
-    Q -->|Yes| S[Bounded read-only SQL scoring]
-    Q -->|No| R[Structured rejection report]
-    S --> T[Control outcome report]
+    V --> R[Private validation receipt]
+    V --> S[Read-only SQL scoring]
+    L[Valid v0.1 bundle] --> M[Non-destructive migration]
+    M --> P
+    M --> E
 ```
+
+Version v0.2 is now the CLI default. Legacy behavior remains available using
+`generate --schema-version 0.1`, `pilot --schema-version 0.1` and
+`schema public --schema-version 0.1`. Validation and scoring dispatch automatically
+by matching explicit bundle versions. See [docs/SCHEMA_V2.md](docs/SCHEMA_V2.md) for
+identity and versioning semantics.
 
 ## Repository map
 
 | Path | Purpose |
 |---|---|
-| `src/synthforge/` | Typed Python implementation |
-| `tests/` | Schema, generator, validation, scoring and CLI tests |
-| `schemas/` | Versioned generated JSON Schemas |
-| `examples/` | One validated bundle and researcher-only SQL |
-| `reports/` | Actual test log, pilot report, and runtime metadata |
-| `docs/` | Setup, CLI and interview guide |
-| `PROGRESS.md` | Milestone acceptance and forward roadmap |
-| `KNOWN_ISSUES.md` | Honest remaining limitations |
-| `.github/workflows/ci.yml` | Planned cross-platform verification in GitHub Actions |
+| `src/synthforge/schema.py` | Legacy v0.1 models and generation config |
+| `src/synthforge/contracts.py` | Generic v0.2 lifecycle models and invariants |
+| `src/synthforge/v2_bundle.py` | SQL pilot adapter, migration and typed receipts |
+| `src/synthforge/compatibility.py` | Reproducible version parity study |
+| `src/synthforge/` | Existing generator, validation, scoring, pilot and CLI |
+| `tests/` | Original 64 tests plus 83 M2 tests |
+| `schemas/v0.2/` | Public, private, receipt, config, dataset JSON Schemas |
+| `schemas/` | Original v0.1 public/private schemas |
+| `examples/` | Legacy/current task bundles and sample config |
+| `reports/` | Actual versioned test logs, experiment reports, receipts, manifest |
+| `docs/` | CLI, schema and interview reference |
+| `PROGRESS.md` | Milestone status and roadmap |
+| `KNOWN_ISSUES.md` | Remaining limitations |
 
 Read [ARCHITECTURE.md](ARCHITECTURE.md), [RESEARCH_METHODOLOGY.md](RESEARCH_METHODOLOGY.md),
-[EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md), [SECURITY.md](SECURITY.md),
-[DATASET_CARD.md](DATASET_CARD.md), and [LIMITATIONS.md](LIMITATIONS.md).
+[DATASET_CARD.md](DATASET_CARD.md), [BENCHMARK_METHODOLOGY.md](BENCHMARK_METHODOLOGY.md),
+[SECURITY.md](SECURITY.md), and [LIMITATIONS.md](LIMITATIONS.md).
 
 ## Next milestone
 
-Milestone 2 will expand the task schema into full versioned lifecycle contracts,
-including lineage, splits, scoring rubrics, artifact references, validation status and
-migration policy. It must retain all pilot behavior and regression tests.
+Milestone 3 will expand the SQL generator beyond one monthly revenue family with
+new independently scored SQL task families, deterministic edge cases and designed
+negative controls. It must preserve both supported schemas and all regression tests.
 
 MIT license; see LICENSE.

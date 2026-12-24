@@ -32,3 +32,20 @@ there is no Docker implementation to claim today.
 Report vulnerabilities privately to the repository maintainer; do not publish secrets
 or exploit details in a public issue. Future deployment must define an appropriate
 coordinated disclosure channel.
+
+
+## Additional v0.2 safeguards
+
+- Explicit version dispatch and duplicate JSON-key rejection at CLI boundary.
+- Portable relative artifact path rules, visibility-specific artifact roles and
+  reference validation. The pilot still requires its exact flat bundle layout.
+- Private seed, lineage, dataset/split, oracle and rubric; no private fields in the
+  public task schema. This does not detect arbitrary semantic leakage in free text,
+  guarantee seed secrecy, or protect against a person with the full repository.
+- Public/private canonical digest binding, task identity checks and separate
+  researcher-only validation receipts. Receipts and metadata are not signed;
+  rerun validation before scoring, and protect them as private.
+- Configurable SQL-byte/result-row/nominal progress timeout bounds. Memory, hard OS
+  deadline and token enforcement are not implemented.
+- Within-manifest family-disjoint checks only. Authentic lineage/global cross-dataset
+  contamination and process isolation remain future milestones.

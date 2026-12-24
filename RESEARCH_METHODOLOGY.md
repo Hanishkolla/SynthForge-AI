@@ -66,3 +66,27 @@ Before real model experiments, preregister configurations, model versions, split
 seed lists, exclusion criteria, budgets, and analysis. Report failed runs and uncertainty
 alongside results. Curriculum improvement and learnability require actual training and
 before/after held-out evaluation. No model claims are made here.
+
+
+## Milestone 2: schema compatibility hypothesis
+
+**Question:** Can task lifecycle contracts be upgraded without changing the
+underlying task artifacts or scoring behavior?
+
+**Hypothesis:** For each of 24 predefined configurations, legacy v0.1, direct v0.2,
+and migrated v0.2 validate; the three versions' public input artifacts are byte
+identical on the same runtime; direct and migrated v0.2 identity/public documents
+match; seven candidate queries produce equal outcomes across versions and match
+the expected positive/negative control labels.
+
+**Independent variables:** schema/migration variant, seed, month and query.
+**Dependent variables:** validation acceptance, byte/identity/public-contract parity,
+and exact score parity. The legacy implementation is the baseline. Seed list and
+control strategies are unchanged from the first milestone; this controls for data
+generation rather than introducing new tasks. Report counts by paired configuration
+and query. Because the sample is deterministic and all share one family, no p-value
+or confidence interval is appropriate. Time is observational, not a scale benchmark.
+
+The compatibility experiment and v2 pilot were executed. See EXPERIMENT_RESULTS.md
+and raw JSON. Schema shape support does not establish the feasibility of the five
+future professional task generators.

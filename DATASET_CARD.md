@@ -1,4 +1,4 @@
-# Dataset card — synthetic analytics pilot v0.1
+# Dataset card — synthetic analytics pilot v0.2
 
 **Developer:** SynthForge AI contributors
 **Language:** English instructions; SQLite SQL; UTF-8 CSV
@@ -14,15 +14,18 @@ configurable number of random orders (default 24). Each order has an artificial 
 customer ID, ISO date, paid/pending/cancelled status, and positive integer amount in cents.
 The goal is to aggregate paid amounts grouped by region for an exact calendar month.
 
-The public bundle contains task ID, version, configuration, instructions, expected column
-names, artifacts and integrity hashes. The researcher-only private evaluator contains a
-reference query and expected ordered rows. This release ships one example bundle; the
-24 pilot instances can be reproduced from seeds 0–23 and the month cycle in the raw report.
-Every pilot instance was accepted by the nine-check validator.
+The v0.2 public bundle contains task ID, schema version, instructions, expected output
+contract, artifact references and integrity hashes, tools, uncalibrated difficulty and
+resource budget. The researcher-only private evaluator contains seed and generator
+parameters, reference query, expected ordered rows, lineage, dataset membership,
+rubric and provenance. This release ships a legacy example and a current example.
+The 24 pilot instances can be reproduced from seeds 0–23 and the month cycle in the
+raw v2 report. Every v2 pilot instance was accepted by the twelve-check validator;
+the 24-entry manifest and private validation receipts are in reports/.
 
 ## Split and intended use
 
-All generated tasks have split **pilot**, not train/validation/test. Use for developing
+All executed pilot tasks have split **pilot**, not train/validation/evaluation. A v2 manifest validates within-manifest family disjointness; no held-out dataset was generated. Use for developing
 and verifying local generation/evaluation infrastructure. Do not use this openly specified
 family as a held-out benchmark. For future training experiments, partition on task family
 and lineage, safeguard private evaluator artifacts, and version datasets.

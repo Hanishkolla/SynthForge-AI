@@ -1,0 +1,76 @@
+{
+  "$defs": {
+    "DatasetEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "pattern": "^sf2-[0-9a-f]{24}$",
+          "title": "Task Id",
+          "type": "string"
+        },
+        "family_group": {
+          "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+          "title": "Family Group",
+          "type": "string"
+        },
+        "split": {
+          "enum": [
+            "pilot",
+            "train",
+            "validation",
+            "evaluation"
+          ],
+          "title": "Split",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "family_group",
+        "split"
+      ],
+      "title": "DatasetEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "dataset_manifest",
+      "title": "Kind",
+      "type": "string"
+    },
+    "dataset_id": {
+      "pattern": "^[a-z][a-z0-9_.-]{0,79}$",
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "dataset_version": {
+      "pattern": "^[0-9]+(?:\\.[0-9]+){1,2}$",
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/DatasetEntry"
+      },
+      "minItems": 1,
+      "title": "Entries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "dataset_id",
+    "dataset_version",
+    "entries"
+  ],
+  "title": "DatasetManifest",
+  "type": "object"
+}
