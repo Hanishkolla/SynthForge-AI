@@ -1,0 +1,30 @@
+{
+  "name": "opt_in_provider_comparison",
+  "seed": 42,
+  "bootstrap_replicates": 1000,
+  "docker_image": "synthforge-worker:0.12",
+  "agents": [
+    {
+      "name": "provider_openai_example",
+      "kind": "provider_actions",
+      "provider": "openai",
+      "model": "REPLACE_WITH_OPENAI_MODEL",
+      "base_url": "https://api.openai.com/v1",
+      "key_env": "OPENAI_API_KEY",
+      "max_tokens": 1024,
+      "max_steps": 4,
+      "max_total_output_tokens": 4096
+    },
+    {
+      "name": "provider_anthropic_example",
+      "kind": "provider_actions",
+      "provider": "anthropic",
+      "model": "REPLACE_WITH_ANTHROPIC_MODEL",
+      "base_url": "https://api.anthropic.com/v1",
+      "key_env": "ANTHROPIC_API_KEY",
+      "max_tokens": 1024,
+      "max_steps": 4,
+      "max_total_output_tokens": 4096
+    }
+  ]
+}
