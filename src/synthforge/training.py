@@ -118,11 +118,12 @@ def training_preflight(model_dir:Path|None=None)->dict:
 def _transcript(messages):
     return "SYSTEM:\n"+messages[0]["content"]+"\nUSER:\n"+messages[1]["content"]+"\nASSISTANT:\n"
 
-def lora_train(prepared:Path,model_dir:Path,output:Path,*,rank=4,steps=50,lr=1e-4,seed=42,max_length=2048,target_modules=("q_proj","v_proj"),device="cpu"):
+def lora_train(prepared:Path,model_dir:Path,output:Path,*,rank=4,steps=50,lr=1e-4,seed=42,max_length=2048,target_modules=("q_proj","v_proj"),device="cpu",schedule="random"):
     if not 1<=rank<=64 or not 1<=steps<=10000 or not 0<lr<=.01 or not 32<=max_length<=8192 or device not in ("cpu","cuda"):
         raise ValueError("invalid LoRA training parameters")
     if not target_modules or any(not re.fullmatch(r"[A-Za-z0-9_.]+",x) for x in target_modules):
         raise ValueError("invalid target modules")
+    if schedule not in ("random","easy_to_hard","hard_to_easy"):raise ValueError("unknown schedule")
     manifest,rows=load_prepared(prepared)
     readiness=training_preflight(model_dir)
     if not readiness["ready"]:raise ValueError("LoRA unavailable: install optional dependencies and provide local safetensors model weights")
@@ -166,11 +167,13 @@ def lora_train(prepared:Path,model_dir:Path,output:Path,*,rank=4,steps=50,lr=1e-
         return sum(losses)/len(losses)
     before={s:loss_on(s) for s in batches}
     opt=torch.optim.AdamW(trainable,lr=lr)
-    rng=random.Random(seed);order=[];history=[]
+    order=[];history=[];epoch=0
+    from .curriculum import epoch_order
     model.train()
     for update in range(steps):
         if not order:
-            order=list(range(len(batches["train"])));rng.shuffle(order)
+            order=epoch_order([r["difficulty"] for r in rows["train"]],seed+epoch,schedule);epoch+=1
+            order.reverse()
         batch=batches["train"][order.pop()]
         opt.zero_grad();loss=model(**batch).loss
         if not torch.isfinite(loss):raise ValueError("nonfinite training loss")
@@ -182,7 +185,7 @@ def lora_train(prepared:Path,model_dir:Path,output:Path,*,rank=4,steps=50,lr=1e-
     report={"kind":"local_peft_lora","status":"completed","dataset_version":manifest["dataset_version"],
             "prepared_manifest_sha256":_sha(Path(prepared)/"manifest.json"),"model_identity":identity,
             "versions":{"torch":torch.__version__,"transformers":transformers.__version__,"peft":peft.__version__},
-            "rank":rank,"steps":steps,"seed":seed,"lr":lr,"device":device,"max_length":max_length,"target_modules":list(target_modules),
+            "rank":rank,"steps":steps,"seed":seed,"lr":lr,"device":device,"schedule":schedule,"max_length":max_length,"target_modules":list(target_modules),
             "trainable_parameters":sum(p.numel() for p in trainable),"total_parameters":sum(p.numel() for p in model.parameters()),
             "teacher_forced_loss_before":before,"teacher_forced_loss_after":after,"training_history":history,
             "held_out_task_performance":None,"scope":"teacher-forced train/validation loss; not executable task success or generalization"}
