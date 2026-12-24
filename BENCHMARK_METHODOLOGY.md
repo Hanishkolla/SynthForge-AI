@@ -1,0 +1,22 @@
+# Evaluation methodology — pilot
+
+Evaluation compares the exact ordered SQL result to the independently generated Python
+oracle. Both column names must match the public contract; regions must be text and cents
+must be integers. Rows must match the oracle exactly. Multiple SQL formulations are
+accepted if they return the correct result. Score = 1 for a correct result, otherwise 0.
+No partial credit is implemented in this release.
+
+Candidate SQL is executed in read-only SQLite using a restricted authorizer, selected
+function allowlist, progress handler, SQL length limit, SQLite value length limit and row
+cap. The reference is scored using the same query path. Independent controls test specified
+faults; the result contains a generic reason and does not reveal expected rows.
+
+Future benchmarking must evaluate independent agent submissions in isolated environments
+and record model provider/version, task IDs, dataset snapshot, agent trajectories, tool
+budgets, run seed, time, tokens and costs. Use paired task comparisons and report uncertainty
+appropriately. Do not treat known-correct reference and deliberately incorrect control
+queries as competing agents or leaderboard entries.
+
+A correct hard-coded answer would pass this exact-output scorer. Counterfactual datasets,
+cross-instance checks, family-disjoint evaluation, and process-level isolation will be
+required to evaluate and mitigate reward hacking. See SECURITY.md.

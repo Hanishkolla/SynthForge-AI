@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1",
+  "task_id": "sf-2efc5c0b3da3248a1709dad7",
+  "reference_sql": "SELECT c.region AS region, SUM(o.amount_cents) AS revenue_cents\nFROM orders o JOIN customers c ON c.customer_id = o.customer_id\nWHERE o.status = 'paid' AND o.order_date >= '2025-01-01' AND o.order_date < '2025-02-01'\nGROUP BY c.region ORDER BY c.region ASC;",
+  "expected_rows": [
+    {
+      "region": "East",
+      "revenue_cents": 63434
+    },
+    {
+      "region": "North",
+      "revenue_cents": 13925
+    },
+    {
+      "region": "South",
+      "revenue_cents": 88820
+    },
+    {
+      "region": "West",
+      "revenue_cents": 59107
+    }
+  ],
+  "scoring": "exact_ordered_integer_rows"
+}

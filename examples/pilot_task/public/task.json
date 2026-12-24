@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1",
+  "generator_version": "1",
+  "task_id": "sf-2efc5c0b3da3248a1709dad7",
+  "domain": "data_analytics",
+  "family": "analytics.monthly_paid_revenue",
+  "title": "Calculate monthly paid revenue by region",
+  "professional_context": "A retail analytics team needs the month-end paid-order revenue report for the finance reconciliation process.",
+  "instructions": "Using the SQLite database, return one row per customer region with at least one paid order from 2025-01-01 inclusive to 2025-02-01 exclusive. Sum amount_cents for every matching order, including orders with equal amounts, and sort by region ascending. Return exactly the columns region and revenue_cents.",
+  "available_tools": [
+    "SQLite SELECT",
+    "CSV inspection"
+  ],
+  "constraints": [
+    "Read-only SQL",
+    "Integer cents, not dollars",
+    "Sort by region ascending"
+  ],
+  "expected_columns": [
+    "region",
+    "revenue_cents"
+  ],
+  "difficulty": 1,
+  "difficulty_calibrated": false,
+  "split": "pilot",
+  "config": {
+    "seed": 42,
+    "month": "2025-01",
+    "random_orders": 24
+  },
+  "artifacts": [
+    {
+      "name": "customers.csv",
+      "sha256": "17210cbd1a24183e90995ce2e448153d806856625d2dbdb305d3eb07bb5f424b",
+      "size_bytes": 112
+    },
+    {
+      "name": "orders.csv",
+      "sha256": "57ab0c72c11ac08d0d0ad03dfa93d81a391f892c6297c364737a667820b97f0a",
+      "size_bytes": 1006
+    },
+    {
+      "name": "database.sqlite",
+      "sha256": "ed2b857988628a2895e39ee2fe4436ad06d1b8896921f69c99f3a84d6234ba57",
+      "size_bytes": 12288
+    }
+  ],
+  "generation_method": "procedural",
+  "provenance": "synthetic; no external data"
+}

@@ -1,0 +1,16 @@
+{
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "dependencies": {
+    "pydantic": "2.13.4",
+    "pydantic-core": "2.46.4",
+    "annotated-types": "0.8.0",
+    "typing-extensions": "4.16.0",
+    "typing-inspection": "0.4.3"
+  },
+  "visible_cpu_count": 9,
+  "docker_cli_available": false,
+  "nvidia_smi_available": false,
+  "execution_note": "Linux workspace; runtime and OS compatibility outside this workspace not tested."
+}

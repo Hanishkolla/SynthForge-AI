@@ -1,0 +1,181 @@
+{
+  "$defs": {
+    "GenerationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "seed": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "month": {
+          "default": "2025-01",
+          "title": "Month",
+          "type": "string"
+        },
+        "random_orders": {
+          "default": 24,
+          "maximum": 5000,
+          "minimum": 0,
+          "title": "Random Orders",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "seed"
+      ],
+      "title": "GenerationConfig",
+      "type": "object"
+    },
+    "ManifestEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "customers.csv",
+            "orders.csv",
+            "database.sqlite"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "exclusiveMinimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "sha256",
+        "size_bytes"
+      ],
+      "title": "ManifestEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "generator_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Generator Version",
+      "type": "string"
+    },
+    "task_id": {
+      "pattern": "^sf-[0-9a-f]{24}$",
+      "title": "Task Id",
+      "type": "string"
+    },
+    "domain": {
+      "const": "data_analytics",
+      "default": "data_analytics",
+      "title": "Domain",
+      "type": "string"
+    },
+    "family": {
+      "const": "analytics.monthly_paid_revenue",
+      "default": "analytics.monthly_paid_revenue",
+      "title": "Family",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "professional_context": {
+      "title": "Professional Context",
+      "type": "string"
+    },
+    "instructions": {
+      "title": "Instructions",
+      "type": "string"
+    },
+    "available_tools": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Available Tools",
+      "type": "array"
+    },
+    "constraints": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Constraints",
+      "type": "array"
+    },
+    "expected_columns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Expected Columns",
+      "type": "array"
+    },
+    "difficulty": {
+      "const": 1,
+      "default": 1,
+      "title": "Difficulty",
+      "type": "integer"
+    },
+    "difficulty_calibrated": {
+      "const": false,
+      "default": false,
+      "title": "Difficulty Calibrated",
+      "type": "boolean"
+    },
+    "split": {
+      "const": "pilot",
+      "default": "pilot",
+      "title": "Split",
+      "type": "string"
+    },
+    "config": {
+      "$ref": "#/$defs/GenerationConfig"
+    },
+    "artifacts": {
+      "items": {
+        "$ref": "#/$defs/ManifestEntry"
+      },
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "generation_method": {
+      "const": "procedural",
+      "default": "procedural",
+      "title": "Generation Method",
+      "type": "string"
+    },
+    "provenance": {
+      "const": "synthetic; no external data",
+      "default": "synthetic; no external data",
+      "title": "Provenance",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "title",
+    "professional_context",
+    "instructions",
+    "available_tools",
+    "constraints",
+    "expected_columns",
+    "config",
+    "artifacts"
+  ],
+  "title": "PublicTask",
+  "type": "object"
+}

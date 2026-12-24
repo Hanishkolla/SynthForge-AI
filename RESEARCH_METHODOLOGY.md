@@ -1,0 +1,68 @@
+# Research methodology
+
+## Research questions and hypotheses
+
+| ID | Research question | Hypothesis | Status |
+|---|---|---|---|
+| H1 | Can a deterministic professional task pipeline reproduce a solvable task and reject deliberate mistakes? | Seeded tasks reproduce and independent oracles match SQL references; predeclared negative controls fail scoring. | Evaluated on the single-family pilot |
+| H2 | Do mutation operators expand coverage without reducing correctness? | Constraint-preserving mutations increase structural/semantic coverage with high validity. | Planned |
+| H3 | Does predicted difficulty track agent performance? | Greater required operations correlate with lower success under fixed budgets. | Planned |
+| H4 | Does automated filtering improve dataset utility? | Filtered synthetic data improves held-out family success over unfiltered data at equal compute/sample budget. | Planned |
+| H5 | Does curriculum order affect sample efficiency? | A difficulty-ordered curriculum improves learning at matched training budgets. | Planned |
+| H6 | Can evaluation avoid contamination and gaming? | Family-disjoint splits, lineage and perturbation tests reduce leakage and shortcut scores. | Planned |
+
+H1 is only a correctness pilot. H2–H6 cannot be inferred from success of the reference SQL.
+
+## Pilot experiment design
+
+- **Question:** Can independently derived expected rows grade generated analytics tasks
+  and reject known wrong queries?
+- **Operational hypothesis:** All 24 predetermined task configurations validate; their
+  reference SQL and an alternative valid CTE agree with the oracle, while each of five
+  predeclared negative control queries fails.
+- **Dataset:** Seeds 0–23, cycled through February 2024 (leap year), January 2025 and
+  December 2025 (year boundary). Each task contains 12 synthetic customers and 33 orders
+  (nine designed fixtures and 24 pseudorandom orders).
+- **Independent variables:** Seed, month, candidate SQL strategy.
+- **Dependent variables:** Task validation acceptance, reference correctness, match of
+  observed positive/negative control outcomes, total elapsed pilot wall time.
+- **Positive controls:** Reference join/aggregate; logically equivalent CTE.
+- **Negative controls:** Omitted paid-status filter, omitted date filter, inappropriate
+  DISTINCT aggregation, wrong sort direction, and destructive SQL.
+- **Additional tests:** Schema and artifact tampering, corrupt databases, invalid SQL,
+  private data separation, deterministic replay, row and SQL size bounds, and query
+  progress-handler interruption.
+- **Execution:** Each candidate evaluated against its task's same SQLite snapshot. No LLM
+  judge, agent, model training or external data is involved.
+- **Baseline:** The independently coded reference solution. It is a known-correct
+  control, not an agent baseline.
+- **Acceptance:** 24/24 valid and reference-correct; all 144 control results match
+  expected pass/fail. See EXPERIMENT_RESULTS.md.
+
+## Uncertainty and limitations
+
+The instances are deterministic, convenience-selected, share the same task family, and
+use deliberate controls. Counts are descriptive; they are not independent draws from
+real professional tasks. No confidence interval or p-value is claimed. The control sample
+does not justify sweeping claims about validator reliability or security. An additional
+family-disjoint sample and independent review are needed for generalization.
+
+## Later experiment plan
+
+| Experiment | Comparison | Required evidence |
+|---|---|---|
+| Template vs LLM | Matched domain and budget | Validity, cost, diversity, expert realism rubric |
+| Mutation | Parent tasks vs variants | Acceptance, distinct signatures, semantic similarity, skill coverage |
+| Difficulty | Predicted vs empirical | Success by fixed model/budget; uncertainty and sample sizes |
+| Cross-model | Same tasks and budgets | Versioned models, trajectories, per-task paired outcomes |
+| Quality filtering | Filtered vs unfiltered | Equal-size data, held-out families, matched training |
+| Curriculum | Random vs ordered | Same examples and optimizer budget, learning curves |
+| Contamination | Exact, near and family splits | Exact hashes, semantic and structural duplicate audit |
+| Reward hacking | Correct vs shortcut submissions | Counterexample/mutation scoring and manual review |
+| Generalization | Seen vs held-out families | Family-disjoint evaluation; no feedback optimization |
+| Ablation | Disable one component | Matched configurations, paired effects, limitations |
+
+Before real model experiments, preregister configurations, model versions, split policy,
+seed lists, exclusion criteria, budgets, and analysis. Report failed runs and uncertainty
+alongside results. Curriculum improvement and learnability require actual training and
+before/after held-out evaluation. No model claims are made here.

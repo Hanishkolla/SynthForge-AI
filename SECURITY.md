@@ -1,0 +1,34 @@
+# Security — local pilot threat model
+
+Use only locally generated and trusted task bundles in this milestone. The project is not
+a hardened sandbox or exposed service.
+
+Controls implemented:
+- Public/private contract split and strict Pydantic extra-field rejection.
+- Fixed artifact names, regular file checks, symlink rejection and input-size bounds.
+- SHA-256 artifact integrity checks and logical seed reproduction.
+- SQLite URI read-only mode, query_only, trusted_schema off, restrictive authorization
+  of table reads and a limited built-in function list.
+- Single SQL statement, result-row ceiling, SQL/value limits, progress callback for
+  a one-second nominal deadline, and connection cleanup.
+- No provider keys, arbitrary subprocesses, OS shell tools, network use or host mounts.
+
+Security limits:
+- Same OS process, same user's filesystem permissions. Never give an untrusted agent
+  access to the full repo or private bundle.
+- The evaluator and validator accept trusted local paths only. No strong protection
+  from concurrent tampering, malicious SQLite binaries, process resource exhaustion,
+  or filesystem hard links. The nominal SQLite deadline is not a hard OS timeout.
+- Hash manifests are not digital signatures. A malicious party with source-code and
+  file access can regenerate artifacts. The grader checks output, not reasoning.
+- Candidate query restrictions are defense in depth, not a proof about SQLite itself.
+
+Before integrating an untrusted agent, implement containerized non-root workers, separate
+public artifact mounts, network restriction, CPU/memory/process/time limits, lifecycle
+cleanup, trusted evaluator service, defense against symlinks/hard links and host
+credentials, and adversarial security tests. Docker CLI was unavailable for this run;
+there is no Docker implementation to claim today.
+
+Report vulnerabilities privately to the repository maintainer; do not publish secrets
+or exploit details in a public issue. Future deployment must define an appropriate
+coordinated disclosure channel.

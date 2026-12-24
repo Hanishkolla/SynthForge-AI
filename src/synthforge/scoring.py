@@ -1,0 +1,104 @@
+"""Bounded read-only query scoring for trusted local research use.
+
+SQLite controls are defense in depth, not a general-purpose agent sandbox.
+"""
+from __future__ import annotations
+
+import sqlite3
+import time
+from dataclasses import dataclass
+from pathlib import Path
+
+from .schema import PrivateEvaluator, PublicTask
+
+_ALLOWED_FUNCTIONS = frozenset({
+    "sum", "count", "min", "max", "avg", "total", "coalesce", "ifnull", "nullif",
+    "abs", "round", "lower", "upper", "trim", "substr", "substring", "date",
+    "strftime", "length", "case", "typeof", "iif",
+})
+_ALLOWED_COLUMNS = {
+    "customers": {"customer_id", "region", ""},
+    "orders": {"order_id", "customer_id", "order_date", "status", "amount_cents", ""},
+}
+_TIMEOUT_SECONDS = 1.0
+_MAX_ROWS = 100
+_MAX_SQL_BYTES = 16_384
+
+
+class QueryRejected(ValueError):
+    """Query violated an execution constraint or is invalid."""
+
+
+@dataclass(frozen=True)
+class QueryResult:
+    columns: tuple[str, ...]
+    rows: tuple[tuple[object, ...], ...]
+
+
+@dataclass(frozen=True)
+class Score:
+    passed: bool
+    score: int
+    reason: str
+
+
+def _authorize(action: int, arg1: str | None, arg2: str | None,
+               db: str | None, source: str | None) -> int:
+    if action == sqlite3.SQLITE_SELECT:
+        return sqlite3.SQLITE_OK
+    if action == sqlite3.SQLITE_READ:
+        if db == "main" and arg1 in _ALLOWED_COLUMNS and arg2 in _ALLOWED_COLUMNS[arg1]:
+            return sqlite3.SQLITE_OK
+    if action == sqlite3.SQLITE_FUNCTION and (arg2 or "").lower() in _ALLOWED_FUNCTIONS:
+        return sqlite3.SQLITE_OK
+    return sqlite3.SQLITE_DENY
+
+
+def run_query(db: Path, sql: str) -> QueryResult:
+    if not sql.strip() or len(sql.encode("utf-8")) > _MAX_SQL_BYTES:
+        raise QueryRejected("empty or oversized SQL")
+    if not db.is_file() or db.is_symlink():
+        raise QueryRejected("database missing or not a regular file")
+    con = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
+    deadline = time.monotonic() + _TIMEOUT_SECONDS
+    try:
+        con.execute("PRAGMA query_only=ON")
+        con.execute("PRAGMA trusted_schema=OFF")
+        con.setlimit(sqlite3.SQLITE_LIMIT_SQL_LENGTH, _MAX_SQL_BYTES)
+        con.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 1_000_000)
+        con.setlimit(sqlite3.SQLITE_LIMIT_COMPOUND_SELECT, 20)
+        con.set_authorizer(_authorize)
+        con.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
+        cursor = con.execute(sql)
+        if cursor.description is None:
+            raise QueryRejected("expected a tabular result")
+        rows = cursor.fetchmany(_MAX_ROWS + 1)
+        if len(rows) > _MAX_ROWS:
+            raise QueryRejected("result row limit exceeded")
+        return QueryResult(tuple(col[0] for col in cursor.description), tuple(rows))
+    except (sqlite3.Error, UnicodeError) as exc:
+        # Avoid disclosing SQL or private evaluator content in score feedback.
+        raise QueryRejected("invalid, restricted, or timed-out SQL") from exc
+    finally:
+        con.close()
+
+
+def grade(result: QueryResult, task: PublicTask, evaluator: PrivateEvaluator) -> Score:
+    if task.task_id != evaluator.task_id:
+        raise ValueError("task/evaluator mismatch")
+    if list(result.columns) != task.expected_columns:
+        return Score(False, 0, "incorrect output columns")
+    expected = tuple((row.region, row.revenue_cents) for row in evaluator.expected_rows)
+    if any(len(row) != 2 or type(row[0]) is not str or type(row[1]) is not int
+           for row in result.rows):
+        return Score(False, 0, "incorrect output types")
+    if result.rows != expected:
+        return Score(False, 0, "incorrect result")
+    return Score(True, 1, "correct")
+
+
+def score_sql(db: Path, sql: str, task: PublicTask, evaluator: PrivateEvaluator) -> Score:
+    try:
+        return grade(run_query(db, sql), task, evaluator)
+    except QueryRejected:
+        return Score(False, 0, "query rejected")

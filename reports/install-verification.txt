@@ -1,0 +1,58 @@
+Editable install verified with --no-build-isolation --no-deps and existing dependencies.
+Command: synthforge validate examples/pilot_task
+{
+  "task_id": "sf-2efc5c0b3da3248a1709dad7",
+  "accepted": true,
+  "checks": [
+    {
+      "name": "layout_and_schema",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "identity",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "artifact_integrity",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "instruction_contract",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "seed_reproducibility",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "database_consistency",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "independent_oracle",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "reference_correctness",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "repeatability",
+      "passed": true,
+      "detail": "ok"
+    }
+  ]
+}
+Command: python -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 64 tests in 0.115s
+
+OK

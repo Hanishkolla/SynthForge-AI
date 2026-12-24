@@ -1,0 +1,68 @@
+{
+  "$defs": {
+    "RevenueRow": {
+      "additionalProperties": false,
+      "properties": {
+        "region": {
+          "enum": [
+            "East",
+            "North",
+            "South",
+            "West"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "revenue_cents": {
+          "exclusiveMinimum": 0,
+          "title": "Revenue Cents",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "region",
+        "revenue_cents"
+      ],
+      "title": "RevenueRow",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "task_id": {
+      "pattern": "^sf-[0-9a-f]{24}$",
+      "title": "Task Id",
+      "type": "string"
+    },
+    "reference_sql": {
+      "title": "Reference Sql",
+      "type": "string"
+    },
+    "expected_rows": {
+      "items": {
+        "$ref": "#/$defs/RevenueRow"
+      },
+      "title": "Expected Rows",
+      "type": "array"
+    },
+    "scoring": {
+      "const": "exact_ordered_integer_rows",
+      "default": "exact_ordered_integer_rows",
+      "title": "Scoring",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "reference_sql",
+    "expected_rows"
+  ],
+  "title": "PrivateEvaluator",
+  "type": "object"
+}
