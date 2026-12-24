@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "prior_catalog": 128,
+    "prior_devops": 40,
+    "prior_mutations": 63,
+    "new_roots": 80,
+    "advanced": 14,
+    "compositions": 6,
+    "improvement_children": 7
+  },
+  "distinct_catalog_task_ids": 338,
+  "prior_legacy_pilot": 24,
+  "total_including_legacy_pilot": 362,
+  "scope": "distinct IDs, not independent workflows; registry snapshots and SFT partitions reuse objects"
+}

@@ -1,0 +1,104 @@
+{
+  "kind": "synthforge_sft_manifest",
+  "schema_version": "1.0",
+  "dataset_id": "synthforge.local.registry",
+  "dataset_version": "0.26.0",
+  "registry_snapshot_sha256": "feb10830bf7e5b02f9b96105de109e9d800dfad2bb56587bf0b6195bbe0387fd",
+  "records": {
+    "evaluation": {
+      "file": "evaluation_public.jsonl",
+      "count": 10,
+      "sha256": "0f36d74922f71a6bb15f77290da0d5c6dbbc5e001bd855b9a07585902a05f2b6",
+      "task_ids": [
+        "sf2-1e5ad36c7b3ae7ede0bd5055",
+        "sf2-342f9a9a64a0520917108bc4",
+        "sf2-56c9910f0db1a83f60b108b6",
+        "sf2-7c708c74b0f583a40fe1f2c3",
+        "sf2-a2f88f4562008b4e4a590a71",
+        "sf2-b93f07a3bd7f2cfc85e64d3f",
+        "sf2-e168ecc22ed27c7f96899877",
+        "sf2-ed098ffeaf7a46f6fab2df62",
+        "sf2-ef88ba74cab4b452e5c6985f",
+        "sf2-f415e9f75f9bc2725101c473"
+      ],
+      "families": [
+        "ai.citation_audit",
+        "ai.tool_routing",
+        "devops.telemetry_regression",
+        "document.classification",
+        "document.policy_version"
+      ]
+    },
+    "train": {
+      "file": "train.jsonl",
+      "count": 16,
+      "sha256": "9a11d0cc014f7dc42204d3ec9b737c41dd662c213b5605a565a742493b9fc1c3",
+      "task_ids": [
+        "sf2-0bb80ca5d3697ec92f7792e8",
+        "sf2-45e1ad0c5ce33ce897a959d2",
+        "sf2-57c6a79ec02bac6012279abb",
+        "sf2-6fa97eff920d174f1e95520c",
+        "sf2-70b24b3639e304caf79fa34f",
+        "sf2-747469d461503d93bf356786",
+        "sf2-7f0777934ade71dc7356b104",
+        "sf2-7fc3f5dd00a1129e6d67c66f",
+        "sf2-85eec026fd14e470007a3802",
+        "sf2-881c89526eeae9cb6721b141",
+        "sf2-996451e5a9d2ade3d238ffbc",
+        "sf2-bb62f80cb157dbba95278457",
+        "sf2-c176605fee84015bfa2bfd8e",
+        "sf2-c6fc60b3ed70e89685017318",
+        "sf2-d30cd581962fa047e1fdb772",
+        "sf2-e33de575cd17e73943cf8f61"
+      ],
+      "families": [
+        "ai.retrieval_ranking",
+        "ai.structured_response",
+        "analytics.duplicate_events",
+        "data.latest_record_dedup",
+        "devops.dependency_impact",
+        "document.invoice_extract",
+        "document.table_normalization",
+        "software.pagination"
+      ]
+    },
+    "validation": {
+      "file": "validation.jsonl",
+      "count": 6,
+      "sha256": "2633957ef9525e80486ec6c6277db9428b2632cffe2acb3a94f1840470cde7c9",
+      "task_ids": [
+        "sf2-097eda9f45a489adfe95ebdf",
+        "sf2-0ca06d643aa68330e15d7a43",
+        "sf2-68ba81b0eb549dc96d2da3fd",
+        "sf2-bf663db72636145c8d1deb33",
+        "sf2-fbb7ea2163806834cbe09fd3",
+        "sf2-fbe46d6b290a086ead23533a"
+      ],
+      "families": [
+        "ai.context_budget",
+        "document.purchase_reconciliation",
+        "software.discount_rounding"
+      ]
+    }
+  },
+  "contamination_audit": {
+    "split_counts": {
+      "validation": 6,
+      "train": 16,
+      "evaluation": 10
+    },
+    "cross_split_pairs_checked": 316,
+    "blocked_pairs": 0,
+    "review_flagged_pairs": 0,
+    "within_split_duplicate_tasks": 0,
+    "counts": {},
+    "findings": [],
+    "findings_truncated": false,
+    "accepted": true,
+    "lexical_threshold": 0.9,
+    "external_embedding_model": null,
+    "scope": "all cross-split pairs; structural/lineage blockers and lexical/external-vector review flags, not proof of zero contamination"
+  },
+  "review_flags_explicitly_allowed": false,
+  "scope": "Validated synthetic SFT train/validation labels; evaluation public prompts only. Private references stay in researcher registry."
+}

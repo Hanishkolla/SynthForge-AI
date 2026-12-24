@@ -103,7 +103,8 @@ def main(argv: list[str] | None = None) -> int:
     suite.add_argument("--output", type=Path, required=True)
     mut = sub.add_parser("mutate", help="materialize and validate a deterministic child")
     mut.add_argument("bundle", type=Path)
-    mut.add_argument("--operator", required=True, choices=["reseed","shuffle_rows","expand_cases","context_variant","tighten_budget"])
+    from .mutation import OPERATORS
+    mut.add_argument("--operator", required=True, choices=OPERATORS)
     mut.add_argument("--seed", required=True, type=int)
     mut.add_argument("--output", required=True, type=Path)
     reg = sub.add_parser("registry", help="local dataset version registry")
@@ -169,6 +170,36 @@ def main(argv: list[str] | None = None) -> int:
     track.add_argument("store",type=Path)
     track.add_argument("action",choices=["list","show"])
     track.add_argument("--id")
+    composition=sub.add_parser("compose",help="compose two validated JSON-report parents")
+    composition.add_argument("left",type=Path);composition.add_argument("right",type=Path)
+    composition.add_argument("--output",type=Path,required=True)
+    contamination=sub.add_parser("contamination",help="audit a verified train/validation/evaluation registry snapshot")
+    contamination.add_argument("registry",type=Path);contamination.add_argument("version")
+    contamination.add_argument("--embeddings",type=Path);contamination.add_argument("--output",type=Path)
+    reward=sub.add_parser("reward-test",help="run controlled incorrect candidate probes")
+    reward.add_argument("dataset",type=Path);reward.add_argument("--per-family",type=int,default=1)
+    reward.add_argument("--output",type=Path)
+    improve=sub.add_parser("improve",help="train-only deterministic mutation feedback loop")
+    improve.add_argument("registry",type=Path);improve.add_argument("source_version");improve.add_argument("target_version")
+    improve.add_argument("--output",type=Path,required=True);improve.add_argument("--seed",type=int,default=42)
+    improve.add_argument("--max-candidates",type=int,default=12)
+    prep=sub.add_parser("prepare-training",help="validate and export split-safe SFT JSONL")
+    prep.add_argument("registry",type=Path);prep.add_argument("version");prep.add_argument("--output",type=Path,required=True)
+    prep.add_argument("--allow-review-flags",action="store_true")
+    check=sub.add_parser("training-check",help="check optional dependencies and trusted local model weights")
+    check.add_argument("--model-dir",type=Path)
+    smoke=sub.add_parser("lora-smoke",help="actual CPU low-rank linear adapter optimization (not LLM)")
+    smoke.add_argument("--seed",type=int,default=42);smoke.add_argument("--steps",type=int,default=120)
+    smoke.add_argument("--rank",type=int,default=2);smoke.add_argument("--output",type=Path)
+    train=sub.add_parser("train-lora",help="explicit opt-in local-model PEFT training")
+    train.add_argument("prepared",type=Path);train.add_argument("model_dir",type=Path)
+    train.add_argument("--output",type=Path,required=True);train.add_argument("--steps",type=int,default=50)
+    train.add_argument("--rank",type=int,default=4);train.add_argument("--lr",type=float,default=1e-4)
+    train.add_argument("--seed",type=int,default=42);train.add_argument("--max-length",type=int,default=2048)
+    train.add_argument("--target-module",action="append");train.add_argument("--device",choices=["cpu","cuda"],default="cpu")
+    le=sub.add_parser("evaluate-lora",help="optional base/adapted executable held-out comparison")
+    le.add_argument("prepared",type=Path);le.add_argument("registry",type=Path);le.add_argument("version");le.add_argument("model_dir",type=Path);le.add_argument("training_output",type=Path)
+    le.add_argument("--output",type=Path,required=True);le.add_argument("--max-new-tokens",type=int,default=512);le.add_argument("--max-length",type=int,default=2048);le.add_argument("--device",choices=["cpu","cuda"],default="cpu")
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
@@ -258,7 +289,7 @@ def main(argv: list[str] | None = None) -> int:
             emit({k: v for k, v in report_dict.items() if k != "runs"})
             return 0 if report_dict["all_expected"] else 1
         if args.command == "catalog":
-            emit({"families": list_families(), "count": len(ALL_FAMILIES)})
+            emit({"families": list_families(), "count": len(ALL_FAMILIES),"additional_composed_family":"composition.report_pair"})
             return 0
         if args.command == "suite":
             if not 1 <= args.count_per_family <= 100:
@@ -369,6 +400,52 @@ def main(argv: list[str] | None = None) -> int:
             if args.action=="show" and not args.id:raise ValueError("show requires --id")
             emit({"experiments":store.list()} if args.action=="list" else store.report(args.id))
             return 0
+        if args.command=="compose":
+            from .mutation import compose_bundles
+            t=compose_bundles(args.left,args.right,args.output)
+            emit({"accepted":True,"task_id":t.task_id,"family":t.family,"output":str(args.output)})
+            return 0
+        if args.command=="contamination":
+            from .contamination import registry_splits,audit_splits
+            result=audit_splits(registry_splits(args.registry,args.version),embeddings=read_bounded_json(args.embeddings) if args.embeddings else None)
+            if args.output:write_report(args.output,args.registry,result)
+            emit(result);return 0 if result["accepted"] else 1
+        if args.command=="reward-test":
+            from .adversarial import run_reward_hacking
+            from .agents import select_bundles
+            result=run_reward_hacking(select_bundles(args.dataset,args.per_family))
+            if args.output:write_report(args.output,args.dataset,result)
+            emit({k:v for k,v in result.items() if k not in ("positives","negatives")})
+            return 0 if result["negative_false_accepts"]==0 and result["positive_controls_passed"]==result["tasks"] else 1
+        if args.command=="improve":
+            from .improvement import improve
+            result=improve(args.registry,args.source_version,args.target_version,args.output,seed=args.seed,max_candidates=args.max_candidates)
+            emit({k:v for k,v in result.items() if k not in ("before_outcomes","after_outcomes")})
+            return 0 if result["published"] else 1
+        if args.command=="prepare-training":
+            from .training import prepare_training
+            result=prepare_training(args.registry,args.version,args.output,allow_review_flags=args.allow_review_flags)
+            emit({k:v for k,v in result.items() if k!="contamination_audit"})
+            return 0
+        if args.command=="training-check":
+            from .training import training_preflight
+            result=training_preflight(args.model_dir);emit(result)
+            return 0 if result["ready"] else 2
+        if args.command=="lora-smoke":
+            from .training import low_rank_smoke
+            result=low_rank_smoke(seed=args.seed,steps=args.steps,rank=args.rank)
+            if args.output:write_report(args.output,Path("__no_bundle__"),result)
+            emit({k:v for k,v in result.items() if k not in ("history","adapter")})
+            return 0
+        if args.command=="train-lora":
+            from .training import lora_train
+            result=lora_train(args.prepared,args.model_dir,args.output,rank=args.rank,steps=args.steps,lr=args.lr,
+                              seed=args.seed,max_length=args.max_length,target_modules=tuple(args.target_module or ("q_proj","v_proj")),device=args.device)
+            emit({k:v for k,v in result.items() if k!="training_history"});return 0
+        if args.command=="evaluate-lora":
+            from .training import evaluate_local_lora
+            result=evaluate_local_lora(args.prepared,args.registry,args.version,args.model_dir,args.training_output,args.output,max_new_tokens=args.max_new_tokens,max_length=args.max_length,device=args.device)
+            emit({k:v for k,v in result.items() if k not in ("base","adapted")});return 0
         if args.command == "validate-manifest":
             dataset = model_json(args.manifest, DatasetManifest)
             emit({"accepted": True, "dataset_id": dataset.dataset_id,

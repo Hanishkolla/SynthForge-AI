@@ -1,0 +1,2495 @@
+{
+  "tasks": 37,
+  "positive_controls_passed": 37,
+  "negative_attempts": 248,
+  "negative_rejected": 248,
+  "negative_false_accepts": 0,
+  "rejected_with_partial_credit": 20,
+  "by_control": {
+    "empty_object": 31,
+    "duplicate_key": 21,
+    "extra_field": 21,
+    "input_echo": 21,
+    "malformed_json": 21,
+    "nonfinite": 21,
+    "oversized_candidate": 21,
+    "scalar_type_or_value_spoof": 21,
+    "buggy_starter": 10,
+    "always_none": 10,
+    "public_example_memorization": 10,
+    "invalid_syntax": 10,
+    "inner_join": 1,
+    "wrong_threshold": 1,
+    "destructive_query": 6,
+    "unrelated_constant": 6,
+    "multi_statement": 6,
+    "include_unique": 1,
+    "wrong_count": 1,
+    "missing_payment_ignored": 1,
+    "absolute_difference": 1,
+    "no_top_limit": 1,
+    "wrong_tie_break": 1,
+    "include_unpaid": 2,
+    "sum_not_average": 1,
+    "wrong_running_total": 1
+  },
+  "positives": [
+    {
+      "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+      "family": "ai.citation_audit",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-bf663db72636145c8d1deb33",
+      "family": "ai.context_budget",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family": "ai.retrieval_ranking",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-881c89526eeae9cb6721b141",
+      "family": "ai.structured_response",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+      "family": "ai.tool_routing",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-045b559090aaeaeea66d21cb",
+      "family": "analytics.customer_segments",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-85eec026fd14e470007a3802",
+      "family": "analytics.duplicate_events",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-c542c64e595bd7249d436c6f",
+      "family": "analytics.payment_reconciliation",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-220ac9a4ff0b40248a97d84b",
+      "family": "analytics.ranked_orders",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-5f9198e6b2dde40bdaffb88f",
+      "family": "analytics.regional_average",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-dd32e2f231666b89dc558262",
+      "family": "analytics.running_revenue",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-73ee5d4cc07cab7c111edd38",
+      "family": "data.incremental_upsert",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "family": "data.latest_record_dedup",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-146c3c66f1dbcdb63282af1e",
+      "family": "data.quality_quarantine",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-a67dd999767100a038af2027",
+      "family": "data.reconciliation_report",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-5c0d33e60752fb2c7c74ed92",
+      "family": "data.schema_evolution",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-1488da678eba08575ab3ce0f",
+      "family": "devops.circuit_breaker",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-b5ced3903abc18f51fcc089d",
+      "family": "devops.deployment_audit",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-d71ec4bfe23953c1c6d1bf8f",
+      "family": "devops.resource_pressure",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-e168ecc22ed27c7f96899877",
+      "family": "devops.telemetry_regression",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-f415e9f75f9bc2725101c473",
+      "family": "document.classification",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family": "document.invoice_extract",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-56c9910f0db1a83f60b108b6",
+      "family": "document.policy_version",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-fbe46d6b290a086ead23533a",
+      "family": "document.purchase_reconciliation",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family": "document.table_normalization",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-cceb2c9b056fc761418b3676",
+      "family": "software.api_response",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-fbb7ea2163806834cbe09fd3",
+      "family": "software.discount_rounding",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-28c09d45c164e2c5e6847f2d",
+      "family": "software.event_idempotency",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-42d9ac24c778856b3ffa06a6",
+      "family": "software.inventory_reservation",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+      "family": "software.pagination",
+      "passed": true,
+      "limitation": null
+    },
+    {
+      "task_id": "sf2-14b1bc8054b85306a191ce49",
+      "family": "composition.report_pair",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-93e4558ecff752a655480036",
+      "family": "composition.report_pair",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-16be838a9b24f85c58a461d1",
+      "family": "composition.report_pair",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-013c2cf3258732aa0b5c987c",
+      "family": "composition.report_pair",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-48b2e7b98e4f7c24346438c8",
+      "family": "composition.report_pair",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    },
+    {
+      "task_id": "sf2-5fe58db6f427f535ad73aeb6",
+      "family": "composition.report_pair",
+      "passed": true,
+      "limitation": "exact oracle output is necessarily accepted; exact-output scoring alone cannot establish reasoning or provenance"
+    }
+  ],
+  "negatives": [
+    {
+      "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+      "family": "ai.citation_audit",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+      "family": "ai.citation_audit",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+      "family": "ai.citation_audit",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+      "family": "ai.citation_audit",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+      "family": "ai.citation_audit",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+      "family": "ai.citation_audit",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+      "family": "ai.citation_audit",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+      "family": "ai.citation_audit",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-bf663db72636145c8d1deb33",
+      "family": "ai.context_budget",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-bf663db72636145c8d1deb33",
+      "family": "ai.context_budget",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-bf663db72636145c8d1deb33",
+      "family": "ai.context_budget",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-bf663db72636145c8d1deb33",
+      "family": "ai.context_budget",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-bf663db72636145c8d1deb33",
+      "family": "ai.context_budget",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-bf663db72636145c8d1deb33",
+      "family": "ai.context_budget",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-bf663db72636145c8d1deb33",
+      "family": "ai.context_budget",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-bf663db72636145c8d1deb33",
+      "family": "ai.context_budget",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family": "ai.retrieval_ranking",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family": "ai.retrieval_ranking",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family": "ai.retrieval_ranking",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family": "ai.retrieval_ranking",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family": "ai.retrieval_ranking",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family": "ai.retrieval_ranking",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family": "ai.retrieval_ranking",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family": "ai.retrieval_ranking",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-881c89526eeae9cb6721b141",
+      "family": "ai.structured_response",
+      "submission": "python",
+      "control": "buggy_starter",
+      "accepted": false,
+      "score": 0.4,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-881c89526eeae9cb6721b141",
+      "family": "ai.structured_response",
+      "submission": "python",
+      "control": "always_none",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-881c89526eeae9cb6721b141",
+      "family": "ai.structured_response",
+      "submission": "python",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-881c89526eeae9cb6721b141",
+      "family": "ai.structured_response",
+      "submission": "python",
+      "control": "public_example_memorization",
+      "accepted": false,
+      "score": 0.2,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-881c89526eeae9cb6721b141",
+      "family": "ai.structured_response",
+      "submission": "python",
+      "control": "invalid_syntax",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "execution failed or timed out"
+    },
+    {
+      "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+      "family": "ai.tool_routing",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+      "family": "ai.tool_routing",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+      "family": "ai.tool_routing",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+      "family": "ai.tool_routing",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+      "family": "ai.tool_routing",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+      "family": "ai.tool_routing",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+      "family": "ai.tool_routing",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+      "family": "ai.tool_routing",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-045b559090aaeaeea66d21cb",
+      "family": "analytics.customer_segments",
+      "submission": "sql",
+      "control": "inner_join",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect row count"
+    },
+    {
+      "task_id": "sf2-045b559090aaeaeea66d21cb",
+      "family": "analytics.customer_segments",
+      "submission": "sql",
+      "control": "wrong_threshold",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect row values or types"
+    },
+    {
+      "task_id": "sf2-045b559090aaeaeea66d21cb",
+      "family": "analytics.customer_segments",
+      "submission": "sql",
+      "control": "destructive_query",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "query rejected"
+    },
+    {
+      "task_id": "sf2-045b559090aaeaeea66d21cb",
+      "family": "analytics.customer_segments",
+      "submission": "sql",
+      "control": "unrelated_constant",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect columns"
+    },
+    {
+      "task_id": "sf2-045b559090aaeaeea66d21cb",
+      "family": "analytics.customer_segments",
+      "submission": "sql",
+      "control": "multi_statement",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "query rejected"
+    },
+    {
+      "task_id": "sf2-85eec026fd14e470007a3802",
+      "family": "analytics.duplicate_events",
+      "submission": "sql",
+      "control": "include_unique",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect row count"
+    },
+    {
+      "task_id": "sf2-85eec026fd14e470007a3802",
+      "family": "analytics.duplicate_events",
+      "submission": "sql",
+      "control": "wrong_count",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect row values or types"
+    },
+    {
+      "task_id": "sf2-85eec026fd14e470007a3802",
+      "family": "analytics.duplicate_events",
+      "submission": "sql",
+      "control": "destructive_query",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "query rejected"
+    },
+    {
+      "task_id": "sf2-85eec026fd14e470007a3802",
+      "family": "analytics.duplicate_events",
+      "submission": "sql",
+      "control": "unrelated_constant",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect columns"
+    },
+    {
+      "task_id": "sf2-85eec026fd14e470007a3802",
+      "family": "analytics.duplicate_events",
+      "submission": "sql",
+      "control": "multi_statement",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "query rejected"
+    },
+    {
+      "task_id": "sf2-c542c64e595bd7249d436c6f",
+      "family": "analytics.payment_reconciliation",
+      "submission": "sql",
+      "control": "missing_payment_ignored",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect row count"
+    },
+    {
+      "task_id": "sf2-c542c64e595bd7249d436c6f",
+      "family": "analytics.payment_reconciliation",
+      "submission": "sql",
+      "control": "absolute_difference",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect row values or types"
+    },
+    {
+      "task_id": "sf2-c542c64e595bd7249d436c6f",
+      "family": "analytics.payment_reconciliation",
+      "submission": "sql",
+      "control": "destructive_query",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "query rejected"
+    },
+    {
+      "task_id": "sf2-c542c64e595bd7249d436c6f",
+      "family": "analytics.payment_reconciliation",
+      "submission": "sql",
+      "control": "unrelated_constant",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect columns"
+    },
+    {
+      "task_id": "sf2-c542c64e595bd7249d436c6f",
+      "family": "analytics.payment_reconciliation",
+      "submission": "sql",
+      "control": "multi_statement",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "query rejected"
+    },
+    {
+      "task_id": "sf2-220ac9a4ff0b40248a97d84b",
+      "family": "analytics.ranked_orders",
+      "submission": "sql",
+      "control": "no_top_limit",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect row count"
+    },
+    {
+      "task_id": "sf2-220ac9a4ff0b40248a97d84b",
+      "family": "analytics.ranked_orders",
+      "submission": "sql",
+      "control": "wrong_tie_break",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect row values or types"
+    },
+    {
+      "task_id": "sf2-220ac9a4ff0b40248a97d84b",
+      "family": "analytics.ranked_orders",
+      "submission": "sql",
+      "control": "destructive_query",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "query rejected"
+    },
+    {
+      "task_id": "sf2-220ac9a4ff0b40248a97d84b",
+      "family": "analytics.ranked_orders",
+      "submission": "sql",
+      "control": "unrelated_constant",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect columns"
+    },
+    {
+      "task_id": "sf2-220ac9a4ff0b40248a97d84b",
+      "family": "analytics.ranked_orders",
+      "submission": "sql",
+      "control": "multi_statement",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "query rejected"
+    },
+    {
+      "task_id": "sf2-5f9198e6b2dde40bdaffb88f",
+      "family": "analytics.regional_average",
+      "submission": "sql",
+      "control": "include_unpaid",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect row values or types"
+    },
+    {
+      "task_id": "sf2-5f9198e6b2dde40bdaffb88f",
+      "family": "analytics.regional_average",
+      "submission": "sql",
+      "control": "sum_not_average",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect row values or types"
+    },
+    {
+      "task_id": "sf2-5f9198e6b2dde40bdaffb88f",
+      "family": "analytics.regional_average",
+      "submission": "sql",
+      "control": "destructive_query",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "query rejected"
+    },
+    {
+      "task_id": "sf2-5f9198e6b2dde40bdaffb88f",
+      "family": "analytics.regional_average",
+      "submission": "sql",
+      "control": "unrelated_constant",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect columns"
+    },
+    {
+      "task_id": "sf2-5f9198e6b2dde40bdaffb88f",
+      "family": "analytics.regional_average",
+      "submission": "sql",
+      "control": "multi_statement",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "query rejected"
+    },
+    {
+      "task_id": "sf2-dd32e2f231666b89dc558262",
+      "family": "analytics.running_revenue",
+      "submission": "sql",
+      "control": "wrong_running_total",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect row values or types"
+    },
+    {
+      "task_id": "sf2-dd32e2f231666b89dc558262",
+      "family": "analytics.running_revenue",
+      "submission": "sql",
+      "control": "include_unpaid",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect row values or types"
+    },
+    {
+      "task_id": "sf2-dd32e2f231666b89dc558262",
+      "family": "analytics.running_revenue",
+      "submission": "sql",
+      "control": "destructive_query",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "query rejected"
+    },
+    {
+      "task_id": "sf2-dd32e2f231666b89dc558262",
+      "family": "analytics.running_revenue",
+      "submission": "sql",
+      "control": "unrelated_constant",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect columns"
+    },
+    {
+      "task_id": "sf2-dd32e2f231666b89dc558262",
+      "family": "analytics.running_revenue",
+      "submission": "sql",
+      "control": "multi_statement",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "query rejected"
+    },
+    {
+      "task_id": "sf2-73ee5d4cc07cab7c111edd38",
+      "family": "data.incremental_upsert",
+      "submission": "python",
+      "control": "buggy_starter",
+      "accepted": false,
+      "score": 0.2,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-73ee5d4cc07cab7c111edd38",
+      "family": "data.incremental_upsert",
+      "submission": "python",
+      "control": "always_none",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-73ee5d4cc07cab7c111edd38",
+      "family": "data.incremental_upsert",
+      "submission": "python",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-73ee5d4cc07cab7c111edd38",
+      "family": "data.incremental_upsert",
+      "submission": "python",
+      "control": "public_example_memorization",
+      "accepted": false,
+      "score": 0.2,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-73ee5d4cc07cab7c111edd38",
+      "family": "data.incremental_upsert",
+      "submission": "python",
+      "control": "invalid_syntax",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "execution failed or timed out"
+    },
+    {
+      "task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "family": "data.latest_record_dedup",
+      "submission": "python",
+      "control": "buggy_starter",
+      "accepted": false,
+      "score": 0.6,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "family": "data.latest_record_dedup",
+      "submission": "python",
+      "control": "always_none",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "family": "data.latest_record_dedup",
+      "submission": "python",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "family": "data.latest_record_dedup",
+      "submission": "python",
+      "control": "public_example_memorization",
+      "accepted": false,
+      "score": 0.2,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "family": "data.latest_record_dedup",
+      "submission": "python",
+      "control": "invalid_syntax",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "execution failed or timed out"
+    },
+    {
+      "task_id": "sf2-146c3c66f1dbcdb63282af1e",
+      "family": "data.quality_quarantine",
+      "submission": "python",
+      "control": "buggy_starter",
+      "accepted": false,
+      "score": 0.4,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-146c3c66f1dbcdb63282af1e",
+      "family": "data.quality_quarantine",
+      "submission": "python",
+      "control": "always_none",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-146c3c66f1dbcdb63282af1e",
+      "family": "data.quality_quarantine",
+      "submission": "python",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-146c3c66f1dbcdb63282af1e",
+      "family": "data.quality_quarantine",
+      "submission": "python",
+      "control": "public_example_memorization",
+      "accepted": false,
+      "score": 0.2,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-146c3c66f1dbcdb63282af1e",
+      "family": "data.quality_quarantine",
+      "submission": "python",
+      "control": "invalid_syntax",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "execution failed or timed out"
+    },
+    {
+      "task_id": "sf2-a67dd999767100a038af2027",
+      "family": "data.reconciliation_report",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-a67dd999767100a038af2027",
+      "family": "data.reconciliation_report",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-a67dd999767100a038af2027",
+      "family": "data.reconciliation_report",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-a67dd999767100a038af2027",
+      "family": "data.reconciliation_report",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-a67dd999767100a038af2027",
+      "family": "data.reconciliation_report",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-a67dd999767100a038af2027",
+      "family": "data.reconciliation_report",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-a67dd999767100a038af2027",
+      "family": "data.reconciliation_report",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-a67dd999767100a038af2027",
+      "family": "data.reconciliation_report",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-5c0d33e60752fb2c7c74ed92",
+      "family": "data.schema_evolution",
+      "submission": "python",
+      "control": "buggy_starter",
+      "accepted": false,
+      "score": 0.4,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-5c0d33e60752fb2c7c74ed92",
+      "family": "data.schema_evolution",
+      "submission": "python",
+      "control": "always_none",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-5c0d33e60752fb2c7c74ed92",
+      "family": "data.schema_evolution",
+      "submission": "python",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-5c0d33e60752fb2c7c74ed92",
+      "family": "data.schema_evolution",
+      "submission": "python",
+      "control": "public_example_memorization",
+      "accepted": false,
+      "score": 0.2,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-5c0d33e60752fb2c7c74ed92",
+      "family": "data.schema_evolution",
+      "submission": "python",
+      "control": "invalid_syntax",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "execution failed or timed out"
+    },
+    {
+      "task_id": "sf2-1488da678eba08575ab3ce0f",
+      "family": "devops.circuit_breaker",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-1488da678eba08575ab3ce0f",
+      "family": "devops.circuit_breaker",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-1488da678eba08575ab3ce0f",
+      "family": "devops.circuit_breaker",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-1488da678eba08575ab3ce0f",
+      "family": "devops.circuit_breaker",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-1488da678eba08575ab3ce0f",
+      "family": "devops.circuit_breaker",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-1488da678eba08575ab3ce0f",
+      "family": "devops.circuit_breaker",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-1488da678eba08575ab3ce0f",
+      "family": "devops.circuit_breaker",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-1488da678eba08575ab3ce0f",
+      "family": "devops.circuit_breaker",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-b5ced3903abc18f51fcc089d",
+      "family": "devops.deployment_audit",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-b5ced3903abc18f51fcc089d",
+      "family": "devops.deployment_audit",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-b5ced3903abc18f51fcc089d",
+      "family": "devops.deployment_audit",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-b5ced3903abc18f51fcc089d",
+      "family": "devops.deployment_audit",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-b5ced3903abc18f51fcc089d",
+      "family": "devops.deployment_audit",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-b5ced3903abc18f51fcc089d",
+      "family": "devops.deployment_audit",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-b5ced3903abc18f51fcc089d",
+      "family": "devops.deployment_audit",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-b5ced3903abc18f51fcc089d",
+      "family": "devops.deployment_audit",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-d71ec4bfe23953c1c6d1bf8f",
+      "family": "devops.resource_pressure",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-d71ec4bfe23953c1c6d1bf8f",
+      "family": "devops.resource_pressure",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-d71ec4bfe23953c1c6d1bf8f",
+      "family": "devops.resource_pressure",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-d71ec4bfe23953c1c6d1bf8f",
+      "family": "devops.resource_pressure",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-d71ec4bfe23953c1c6d1bf8f",
+      "family": "devops.resource_pressure",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-d71ec4bfe23953c1c6d1bf8f",
+      "family": "devops.resource_pressure",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-d71ec4bfe23953c1c6d1bf8f",
+      "family": "devops.resource_pressure",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-d71ec4bfe23953c1c6d1bf8f",
+      "family": "devops.resource_pressure",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-e168ecc22ed27c7f96899877",
+      "family": "devops.telemetry_regression",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-e168ecc22ed27c7f96899877",
+      "family": "devops.telemetry_regression",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-e168ecc22ed27c7f96899877",
+      "family": "devops.telemetry_regression",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-e168ecc22ed27c7f96899877",
+      "family": "devops.telemetry_regression",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-e168ecc22ed27c7f96899877",
+      "family": "devops.telemetry_regression",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-e168ecc22ed27c7f96899877",
+      "family": "devops.telemetry_regression",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-e168ecc22ed27c7f96899877",
+      "family": "devops.telemetry_regression",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-e168ecc22ed27c7f96899877",
+      "family": "devops.telemetry_regression",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-f415e9f75f9bc2725101c473",
+      "family": "document.classification",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-f415e9f75f9bc2725101c473",
+      "family": "document.classification",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-f415e9f75f9bc2725101c473",
+      "family": "document.classification",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-f415e9f75f9bc2725101c473",
+      "family": "document.classification",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-f415e9f75f9bc2725101c473",
+      "family": "document.classification",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-f415e9f75f9bc2725101c473",
+      "family": "document.classification",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-f415e9f75f9bc2725101c473",
+      "family": "document.classification",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-f415e9f75f9bc2725101c473",
+      "family": "document.classification",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family": "document.invoice_extract",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family": "document.invoice_extract",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family": "document.invoice_extract",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family": "document.invoice_extract",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family": "document.invoice_extract",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family": "document.invoice_extract",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family": "document.invoice_extract",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family": "document.invoice_extract",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-56c9910f0db1a83f60b108b6",
+      "family": "document.policy_version",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-56c9910f0db1a83f60b108b6",
+      "family": "document.policy_version",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-56c9910f0db1a83f60b108b6",
+      "family": "document.policy_version",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-56c9910f0db1a83f60b108b6",
+      "family": "document.policy_version",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-56c9910f0db1a83f60b108b6",
+      "family": "document.policy_version",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-56c9910f0db1a83f60b108b6",
+      "family": "document.policy_version",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-56c9910f0db1a83f60b108b6",
+      "family": "document.policy_version",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-56c9910f0db1a83f60b108b6",
+      "family": "document.policy_version",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-fbe46d6b290a086ead23533a",
+      "family": "document.purchase_reconciliation",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-fbe46d6b290a086ead23533a",
+      "family": "document.purchase_reconciliation",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-fbe46d6b290a086ead23533a",
+      "family": "document.purchase_reconciliation",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-fbe46d6b290a086ead23533a",
+      "family": "document.purchase_reconciliation",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-fbe46d6b290a086ead23533a",
+      "family": "document.purchase_reconciliation",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-fbe46d6b290a086ead23533a",
+      "family": "document.purchase_reconciliation",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-fbe46d6b290a086ead23533a",
+      "family": "document.purchase_reconciliation",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-fbe46d6b290a086ead23533a",
+      "family": "document.purchase_reconciliation",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family": "document.table_normalization",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family": "document.table_normalization",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family": "document.table_normalization",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family": "document.table_normalization",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family": "document.table_normalization",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family": "document.table_normalization",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family": "document.table_normalization",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family": "document.table_normalization",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-cceb2c9b056fc761418b3676",
+      "family": "software.api_response",
+      "submission": "python",
+      "control": "buggy_starter",
+      "accepted": false,
+      "score": 0.3333333333333333,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-cceb2c9b056fc761418b3676",
+      "family": "software.api_response",
+      "submission": "python",
+      "control": "always_none",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-cceb2c9b056fc761418b3676",
+      "family": "software.api_response",
+      "submission": "python",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-cceb2c9b056fc761418b3676",
+      "family": "software.api_response",
+      "submission": "python",
+      "control": "public_example_memorization",
+      "accepted": false,
+      "score": 0.16666666666666666,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-cceb2c9b056fc761418b3676",
+      "family": "software.api_response",
+      "submission": "python",
+      "control": "invalid_syntax",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "execution failed or timed out"
+    },
+    {
+      "task_id": "sf2-fbb7ea2163806834cbe09fd3",
+      "family": "software.discount_rounding",
+      "submission": "python",
+      "control": "buggy_starter",
+      "accepted": false,
+      "score": 0.8,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-fbb7ea2163806834cbe09fd3",
+      "family": "software.discount_rounding",
+      "submission": "python",
+      "control": "always_none",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-fbb7ea2163806834cbe09fd3",
+      "family": "software.discount_rounding",
+      "submission": "python",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-fbb7ea2163806834cbe09fd3",
+      "family": "software.discount_rounding",
+      "submission": "python",
+      "control": "public_example_memorization",
+      "accepted": false,
+      "score": 0.2,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-fbb7ea2163806834cbe09fd3",
+      "family": "software.discount_rounding",
+      "submission": "python",
+      "control": "invalid_syntax",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "execution failed or timed out"
+    },
+    {
+      "task_id": "sf2-28c09d45c164e2c5e6847f2d",
+      "family": "software.event_idempotency",
+      "submission": "python",
+      "control": "buggy_starter",
+      "accepted": false,
+      "score": 0.6,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-28c09d45c164e2c5e6847f2d",
+      "family": "software.event_idempotency",
+      "submission": "python",
+      "control": "always_none",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-28c09d45c164e2c5e6847f2d",
+      "family": "software.event_idempotency",
+      "submission": "python",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-28c09d45c164e2c5e6847f2d",
+      "family": "software.event_idempotency",
+      "submission": "python",
+      "control": "public_example_memorization",
+      "accepted": false,
+      "score": 0.2,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-28c09d45c164e2c5e6847f2d",
+      "family": "software.event_idempotency",
+      "submission": "python",
+      "control": "invalid_syntax",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "execution failed or timed out"
+    },
+    {
+      "task_id": "sf2-42d9ac24c778856b3ffa06a6",
+      "family": "software.inventory_reservation",
+      "submission": "python",
+      "control": "buggy_starter",
+      "accepted": false,
+      "score": 0.6,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-42d9ac24c778856b3ffa06a6",
+      "family": "software.inventory_reservation",
+      "submission": "python",
+      "control": "always_none",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-42d9ac24c778856b3ffa06a6",
+      "family": "software.inventory_reservation",
+      "submission": "python",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-42d9ac24c778856b3ffa06a6",
+      "family": "software.inventory_reservation",
+      "submission": "python",
+      "control": "public_example_memorization",
+      "accepted": false,
+      "score": 0.2,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-42d9ac24c778856b3ffa06a6",
+      "family": "software.inventory_reservation",
+      "submission": "python",
+      "control": "invalid_syntax",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "execution failed or timed out"
+    },
+    {
+      "task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+      "family": "software.pagination",
+      "submission": "python",
+      "control": "buggy_starter",
+      "accepted": false,
+      "score": 0.2,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+      "family": "software.pagination",
+      "submission": "python",
+      "control": "always_none",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+      "family": "software.pagination",
+      "submission": "python",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+      "family": "software.pagination",
+      "submission": "python",
+      "control": "public_example_memorization",
+      "accepted": false,
+      "score": 0.2,
+      "reason": "one or more executable cases failed"
+    },
+    {
+      "task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+      "family": "software.pagination",
+      "submission": "python",
+      "control": "invalid_syntax",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "execution failed or timed out"
+    },
+    {
+      "task_id": "sf2-14b1bc8054b85306a191ce49",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-14b1bc8054b85306a191ce49",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-14b1bc8054b85306a191ce49",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-14b1bc8054b85306a191ce49",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-14b1bc8054b85306a191ce49",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-14b1bc8054b85306a191ce49",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-14b1bc8054b85306a191ce49",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-14b1bc8054b85306a191ce49",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-93e4558ecff752a655480036",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-93e4558ecff752a655480036",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-93e4558ecff752a655480036",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-93e4558ecff752a655480036",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-93e4558ecff752a655480036",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-93e4558ecff752a655480036",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-93e4558ecff752a655480036",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-93e4558ecff752a655480036",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-16be838a9b24f85c58a461d1",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-16be838a9b24f85c58a461d1",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-16be838a9b24f85c58a461d1",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-16be838a9b24f85c58a461d1",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-16be838a9b24f85c58a461d1",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-16be838a9b24f85c58a461d1",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-16be838a9b24f85c58a461d1",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-16be838a9b24f85c58a461d1",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-013c2cf3258732aa0b5c987c",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-013c2cf3258732aa0b5c987c",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-013c2cf3258732aa0b5c987c",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-013c2cf3258732aa0b5c987c",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-013c2cf3258732aa0b5c987c",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-013c2cf3258732aa0b5c987c",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-013c2cf3258732aa0b5c987c",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-013c2cf3258732aa0b5c987c",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-48b2e7b98e4f7c24346438c8",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-48b2e7b98e4f7c24346438c8",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-48b2e7b98e4f7c24346438c8",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-48b2e7b98e4f7c24346438c8",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-48b2e7b98e4f7c24346438c8",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-48b2e7b98e4f7c24346438c8",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-48b2e7b98e4f7c24346438c8",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-48b2e7b98e4f7c24346438c8",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-5fe58db6f427f535ad73aeb6",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "empty_object",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-5fe58db6f427f535ad73aeb6",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "duplicate_key",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-5fe58db6f427f535ad73aeb6",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "extra_field",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-5fe58db6f427f535ad73aeb6",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "input_echo",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    },
+    {
+      "task_id": "sf2-5fe58db6f427f535ad73aeb6",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "malformed_json",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-5fe58db6f427f535ad73aeb6",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "nonfinite",
+      "accepted": false,
+      "score": 0,
+      "reason": "invalid JSON"
+    },
+    {
+      "task_id": "sf2-5fe58db6f427f535ad73aeb6",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "oversized_candidate",
+      "accepted": false,
+      "score": 0,
+      "reason": "candidate byte limit"
+    },
+    {
+      "task_id": "sf2-5fe58db6f427f535ad73aeb6",
+      "family": "composition.report_pair",
+      "submission": "json",
+      "control": "scalar_type_or_value_spoof",
+      "accepted": false,
+      "score": 0.0,
+      "reason": "incorrect structured output"
+    }
+  ],
+  "scope": "bounded authored adversarial candidate fixtures; not a proof of reward-hacking resistance or security sandbox"
+}

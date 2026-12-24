@@ -1,0 +1,96 @@
+{
+  "split_counts": {
+    "train": 1,
+    "evaluation": 4
+  },
+  "cross_split_pairs_checked": 4,
+  "blocked_pairs": 4,
+  "review_flagged_pairs": 3,
+  "within_split_duplicate_tasks": 0,
+  "counts": {
+    "family_or_ancestor_family_overlap": 4,
+    "shared_ancestry": 3,
+    "lexical_similarity": 3,
+    "logical_signature": 2,
+    "same_task": 1,
+    "exact_public_signature": 1,
+    "same_complete_input_artifacts": 1
+  },
+  "findings": [
+    {
+      "left_task_id": "sf2-14b1bc8054b85306a191ce49",
+      "right_task_id": "sf2-c6fc60b3ed70e89685017318",
+      "left_split": "evaluation",
+      "right_split": "train",
+      "left_family": "composition.report_pair",
+      "right_family": "document.invoice_extract",
+      "blockers": [
+        "family_or_ancestor_family_overlap",
+        "shared_ancestry"
+      ],
+      "review_flags": [],
+      "lexical_cosine": 0.42587354078252654,
+      "embedding_cosine": null
+    },
+    {
+      "left_task_id": "sf2-57c6a79ec02bac6012279abb",
+      "right_task_id": "sf2-c6fc60b3ed70e89685017318",
+      "left_split": "evaluation",
+      "right_split": "train",
+      "left_family": "document.invoice_extract",
+      "right_family": "document.invoice_extract",
+      "blockers": [
+        "family_or_ancestor_family_overlap"
+      ],
+      "review_flags": [
+        "lexical_similarity"
+      ],
+      "lexical_cosine": 1,
+      "embedding_cosine": null
+    },
+    {
+      "left_task_id": "sf2-a6b84dbfc42faf337523ce25",
+      "right_task_id": "sf2-c6fc60b3ed70e89685017318",
+      "left_split": "evaluation",
+      "right_split": "train",
+      "left_family": "document.invoice_extract",
+      "right_family": "document.invoice_extract",
+      "blockers": [
+        "family_or_ancestor_family_overlap",
+        "shared_ancestry",
+        "logical_signature"
+      ],
+      "review_flags": [
+        "lexical_similarity"
+      ],
+      "lexical_cosine": 1,
+      "embedding_cosine": null
+    },
+    {
+      "left_task_id": "sf2-c6fc60b3ed70e89685017318",
+      "right_task_id": "sf2-c6fc60b3ed70e89685017318",
+      "left_split": "evaluation",
+      "right_split": "train",
+      "left_family": "document.invoice_extract",
+      "right_family": "document.invoice_extract",
+      "blockers": [
+        "same_task",
+        "family_or_ancestor_family_overlap",
+        "shared_ancestry",
+        "exact_public_signature",
+        "logical_signature",
+        "same_complete_input_artifacts"
+      ],
+      "review_flags": [
+        "lexical_similarity"
+      ],
+      "lexical_cosine": 1,
+      "embedding_cosine": null
+    }
+  ],
+  "findings_truncated": false,
+  "accepted": false,
+  "lexical_threshold": 0.9,
+  "external_embedding_model": null,
+  "scope": "all cross-split pairs; structural/lineage blockers and lexical/external-vector review flags, not proof of zero contamination"
+}

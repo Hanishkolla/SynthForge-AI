@@ -1,37 +1,46 @@
 # SynthForge AI
 
-**Milestones 1–19 — synthetic task generation, mutation, evaluation trajectories, research metrics, experiment tracking and DevOps tasks (v0.19.0).**
+**Milestones 1–26 — six professional task domains, advanced composition, contamination and reward-testing controls, train-only dataset improvement, split-safe SFT and optional LoRA (v0.26.0).**
 
 SynthForge creates reproducible synthetic professional workflows, generates independent
 expected outputs, runs executable reference solutions and negative controls, and admits only
-validated task instances. This release expands the original SQL pilot to 22 implemented task
-families across four domains. It remains a research prototype, not a validated model benchmark or production agent sandbox.
+validated task instances. This release expands the original SQL pilot to 32 directly generated task
+families across six domains, plus one separately composed report family. It remains a research prototype, not a validated model benchmark or production agent sandbox.
 
 ## Verified results
 
 | Measurement | Observed |
 |---|---:|
-| Automated tests (cumulative) | 307 passed, 0 failed, 1 skipped (live Docker) |
-| Prior milestones' tests retained | 248 (including the optional live Docker test) |
-| Catalog families added beyond legacy pilot | 21 |
-| Total executable task families (including legacy) | 22 |
-| Catalog root task instances admitted (M7 + M19) | 168/168 |
-| Catalog root executable references correct | 168/168 |
-| Catalog root incorrect solution controls rejected | 384/384 |
-| Exact catalog root content signatures | 168 (across distinct family groups) |
+| Automated tests (cumulative) | 373 passed, 0 failed, 1 skipped (live Docker) |
+| Prior milestones' tests retained | 308 (including optional live Docker test) |
+| Catalog families added beyond legacy pilot | 31 root + 1 composed |
+| Directly generated families (including legacy) | 32 |
+| Catalog root task instances admitted (published M7 + M19 + M26) | 248/248 |
+| Catalog root executable references correct | 248/248 |
+| Catalog root incorrect solution controls rejected | 544/544 |
+| Distinct catalog task IDs (root + derived) | 338 |
 | Original SQL pilot revalidated | 24/24 |
 | Version migration query comparisons matched | 168/168 |
 | Newly validated mutated instances | 63/63 |
 | Mutation negative controls rejected | 150/150 |
-| Verified local registry snapshots | 3 across two local registries |
+| Verified local registry snapshots | 7 across five local registries (including prior releases) |
 | M19 balanced registry snapshot | 84 tasks across 21 catalog families |
 | M19 deterministic control-policy evaluations | 252 |
 | M19 new DevOps instances | 40/40 validated |
 | M19 matched parent-child mutation pairs | 63 |
+| M26 new document/AI task instances | 80/80 admitted after initial duplicate correction |
+| M26 advanced mutation attempts | 14 accepted / 15 (1 no-op rejected) |
+| M26 composed tasks | 6/6 validated |
+| Reward-hacking negative probe controls | 248/248 rejected |
+| Clean split snapshot | 32 tasks, 316 cross-split pairs audited |
+| Train-only feedback | 4 unique additions, 3 stronger-case replacements, 6 extra private cases |
+| SFT prepared rows | 16 train, 6 validation, 10 public-only evaluation |
+| Actual CPU low-rank smoke validation MSE | 0.281835 to 0.017655 |
+| Actual LLM fine-tuning runs | 0 |
 | Live model API calls | 0 |
 
-The combined catalog roots have 48 SQL analytics, 40 software repair, 40 data engineering
-and 40 DevOps instances. The 84-entry M19 experiment uses four seeds per each of 21
+The combined catalog roots have 48 SQL analytics, 40 software repair, 40 data engineering,
+40 DevOps, 40 document intelligence and 40 AI engineering instances. The 84-entry M19 experiment uses four seeds per each of 21
 catalog families. These are procedural convenience samples, not independent real-world workflows. See raw reports and [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md).
 The separately downloadable dataset snapshot contains the actual catalog bundles, validation
 receipts, manifest, and experiment report, including **researcher-only** private answer files.
@@ -45,6 +54,10 @@ receipts, manifest, and experiment report, including **researcher-only** private
   upsert, schema normalization, quality rejection, and JSON reconciliation reporting.
 - Five offline DevOps/reliability report families: dependency impact, latency/error regression,
   deployment audit, circuit breaker replay, and sustained resource pressure.
+- Five document and five AI engineering families with actual synthetic text and offline evidence.
+- Advanced input transformations, two-parent compositions, transitive split audits and reward probes.
+- Train-only controlled dataset improvement and checksummed split-safe SFT preparation.
+- Optional local PEFT LoRA and held-out evaluation code; actual pure CPU low-rank smoke only.
 - v0.2 public/private contracts, SHA-256 artifacts, deterministic identities, and migration
   from the original v0.1 SQL pilot.
 - General executable SQL grading, strict structured JSON comparison, numeric tolerance for
@@ -162,7 +175,7 @@ python -m synthforge compatibility --count 24 --output runs/compatibility
 | `src/synthforge/catalog_validation.py` | Regeneration, integrity, executable validation |
 | `src/synthforge/suite.py` | Batch admission, quarantine, manifest, overlap diagnostics |
 | `src/synthforge/contracts.py` | Versioned task lifecycle contracts retained from M2 |
-| `tests/` | 308 automated tests including one optional live Docker test |
+| `tests/` | 374 automated tests including one optional live Docker test |
 | `src/synthforge/trajectory.py` | Public-only action loop |
 | `src/synthforge/quality_metrics.py` | Diversity, realism proxies, matched mutations |
 | `src/synthforge/calibration.py` | Difficulty diagnostics |
@@ -177,6 +190,6 @@ python -m synthforge compatibility --count 24 --output runs/compatibility
 
 ## Next milestone batch
 
-M20–26: document intelligence, AI engineering, advanced compositional mutation, contamination detection, reward hacking, dataset improvement, and optional LoRA training. Live Docker execution, actual model comparison, expert realism and real infrastructure verification remain pending. See [M13–19 guide](docs/MILESTONES_13_19.md).
+M27–33: curriculum, generalization and ablation experiments, research dashboard, API/export completion, security/performance and full reproducibility. Live Docker, expert realism, real provider comparisons and actual LLM fine-tuning remain pending. See [M20–26 guide](docs/MILESTONES_20_26.md).
 
 MIT license; see LICENSE.

@@ -96,3 +96,16 @@ The SQLite tracker stores local researcher-only contract digests and outcomes,
 not provider secrets. Checksums detect accidental inconsistency, not deliberate
 rewrites by somebody with database write access. Optional external review or
 embedding files are unverified inputs. DevOps fixtures never contact live services.
+
+## v0.26.0 additions
+
+The research archive includes private answers, cases, and executable references;
+do not distribute complete bundles to evaluation agents. Only the public view
+and unlabeled evaluation JSONL are appropriate agent inputs. The split registry
+requires direct-parent continuity and audits transitive lineage; lexical checks
+cannot guarantee semantic or external pretraining decontamination. The authored
+adversarial reward probes are regression controls, not a security guarantee.
+Python submissions remain trusted-only unless the Docker isolation backend is
+available and verified. Local model loading requires explicit local safetensors
+weights and disables remote code and downloads; optional training dependencies
+and actual model execution were not available in the verified environment.

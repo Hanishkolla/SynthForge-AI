@@ -1,8 +1,7 @@
-# Limitations — v0.19.0
+# Limitations — v0.26.0
 
-- 22 executable families across four professional domains; document intelligence and
-  AI engineering remain schema-only. DevOps tasks are offline incident reports, not live failures.
-- 21 catalog families with eight seeds each are a small procedural convenience sample.
+- 32 directly generated families across six professional domains plus one composed report family. Document tasks use synthetic text/CSV (no OCR); AI tasks are offline fixture analysis, not live RAG. DevOps tasks are offline reports.
+- 31 catalog families with eight seeds each are a small procedural convenience sample.
   Similar templates and public generator source mean no hidden professional benchmark.
   No verified expert realism validation or generated semantic embeddings. Exploratory agent-specific calibration uses observed outcomes, not universal difficulty levels.
 - Software repairs are function/module-level with public examples and hidden tests.
@@ -21,9 +20,9 @@
   ambiguity, external dependencies, expert validity or malicious user-created DBs.
   Canonical regeneration uses the same runtime, not cross-platform binary equivalence.
 - Batch admission and the single-writer local registry reject exact and order-insensitive SQL structural duplicates inside snapshots; semantic/cross-family contamination remains unmeasured.
-- Five mutation operators and a versioned registry are implemented; no feedback-driven learning loop or truly held-out benchmark. Repeated templates are not independent workflows.
+- Eight mutation operators, two-parent composition and train-only dataset feedback are implemented; no trained-model improvement or robust independent external benchmark. Repeated templates are not independent workflows.
 - Public-only traces and provider interfaces exist; no live model calls, training, learning claims, leaderboard, deployment, REST API/dashboard, Redis or distributed evaluation. Docker execution remains live-unverified.
-- 307 passing tests and one skipped Docker test, 168 accepted root catalog instances (128 prior + 40 DevOps), 63 validated derivatives and 24 legacy pilot tasks. 10,000 validated tasks remain a target.
+- 373 passing tests and one skipped Docker test, 248 accepted root catalog instances, 90 validated derived/composed task IDs and 24 earlier legacy pilot tasks. 10,000 validated tasks remain a target.
 - Windows and Python 3.11 are CI targets; only the Linux 3.12 environment has been
   executed. GitHub Actions has not run in this workspace.
 
@@ -40,3 +39,18 @@
   is not invented. Cost estimates require supplied rates and are not invoices.
 - SQLite tracking is local and checksum-bound, not signed, distributed or
   proof against malicious modification of the database and checksums together.
+
+- Contamination audit covers observed canonical tasks and known lineage, exact
+  fingerprints, complete input artifact equality and lexical proxies; no
+  guarantee of semantic novelty or absence of external data contamination.
+- Reward probes are authored controls, not comprehensive reward-hacking attacks.
+  Exact oracle answers are accepted by construction; scoring cannot prove reasoning.
+- Improvement changes dataset coverage (8 to 12 train objects) and hidden-case
+  breadth, not model performance. The baseline's full-pass count stayed one.
+- SFT split registry has 16/6/10 tasks with no evaluation targets in prepared
+  JSONL, but shared public templates/source code mean it is not a secret
+  generalization benchmark. Checksums detect accidental corruption, not
+  deliberate rewrites. Only user-provided trusted local model weights are allowed.
+- CPU smoke is real rank-factor training on synthetic linear targets only.
+  Optional PEFT causal-LM train/eval paths are not executed; dependencies and
+  weights unavailable. No LLM loss, checkpoint, or downstream improvement claimed.

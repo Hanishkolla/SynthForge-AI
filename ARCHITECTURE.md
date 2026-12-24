@@ -136,3 +136,30 @@ trusted starter control. Experiment rows bind task IDs, public/private digests,
 configuration, status and observed results. Provider requests require explicit
 network authorization. Docker is implemented but unverified on a live daemon
 here. The M19 DevOps tasks are offline report oracles, not cluster simulators.
+
+## M20–26: composition, safeguarding partitions, training interface
+
+```mermaid
+flowchart LR
+  A[Six domain generators] --> B[Canonical validation]
+  B --> C[Advanced mutation / composition]
+  C --> B
+  B --> D[Versioned registry with parent split continuity]
+  D --> E[Cross-split contamination audit]
+  E --> F[Prepared SFT train and validation JSONL]
+  E --> G[Public-only held-out prompts]
+  F --> H[Optional local PEFT adapter fit]
+  G --> I[Optional base vs adapted executable evaluation]
+  H --> I
+  D --> J[Train-only feedback loop]
+  J --> B
+  B --> K[Authored negative-candidate probes]
+```
+
+The composition recipe contains two validated parent generation descriptors,
+and both parent identities survive replay. The contamination audit rebuilds
+transitive ancestry from canonical records; the registry refuses lineage edges
+across splits. The SFT export uses validated refs only for training/validation.
+Held-out target data remains in the researcher-only scorer; no training on
+evaluation files. Optional causal LM weights must be user-supplied safetensors.
+The actual factor-only linear smoke is separate from this unexecuted LLM path.

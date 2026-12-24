@@ -140,3 +140,15 @@ limited. The small procedural sample and open oracle code prevent claims about
 model capability, statistical significance or real-world generalization.
 Report actual outcome values and grouped categories including unscored outcomes.
 Reproduction: docs/MILESTONES_13_19.md and scripts/release19_experiment.py.
+
+## v0.26.0 additions
+
+Report exact canonical acceptance separately from negative-control coverage.
+Use family- and lineage-disjoint registry splits before preparing any training
+data. Check public, logical, and full-input identities, then lexical similarity
+and optionally externally provided embeddings as diagnostics rather than proof
+of no leakage. Feedback-driven improvement consumes train-only baseline scores,
+and versioned publication reruns canonical validation; this is not evidence
+of learning gains. Compare before/after local LoRA performance only with
+held-out execution when an actual local checkpoint and dependencies are present.
+The linear factor-only smoke is reported separately from any LLM experiment.

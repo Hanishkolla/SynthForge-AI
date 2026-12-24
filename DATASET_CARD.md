@@ -80,3 +80,23 @@ passed to an evaluated agent. Original 24 legacy pilot bundles and 63 derivative
 are not added to this benchmark snapshot. All are convenience samples, not
 held-out model generalization data. MIT licensing retained. No actual LLM or
 expert review results included.
+
+## M26 expanded synthetic domains and training partition
+
+40 document and 40 AI root bundles (five families each, eight seeds). Text,
+CSV-like tables, structured JSON, synthetic service/retrieval records and
+Python validation cases only; no external corpora or personal information.
+Final 80 admitted; one pre-release duplicate was quarantined in the initial
+batch and generator public-example variation improved. Separately retain
+14 admitted advanced mutations, six two-parent reports, and seven verified
+train-only feedback children (four adds and three replacements).
+
+The split registry includes 32 selected roots: train 16 (8 families),
+validation 6 (3 families), evaluation 10 (5 families), audited over 316
+cross-split pairs. No structural blockers or lexical review flags were
+found in that particular partition. Prepared train/validation JSONL includes
+assistant targets from private canonical references. Evaluation JSONL has only
+public messages, while evaluator data remains in the researcher-only registry.
+The improvement registry is separate train-only; held-out data is not used in
+improvement selection. No model training on this dataset has taken place.
+MIT terms remain applicable to generated artifacts and code.

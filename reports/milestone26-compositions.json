@@ -1,0 +1,44 @@
+[
+  {
+    "left": "document.invoice_extract",
+    "right": "ai.retrieval_ranking",
+    "task_id": "sf2-14b1bc8054b85306a191ce49",
+    "accepted": true,
+    "negative_controls_rejected": 2
+  },
+  {
+    "left": "document.table_normalization",
+    "right": "ai.context_budget",
+    "task_id": "sf2-93e4558ecff752a655480036",
+    "accepted": true,
+    "negative_controls_rejected": 2
+  },
+  {
+    "left": "document.purchase_reconciliation",
+    "right": "ai.tool_routing",
+    "task_id": "sf2-16be838a9b24f85c58a461d1",
+    "accepted": true,
+    "negative_controls_rejected": 2
+  },
+  {
+    "left": "document.policy_version",
+    "right": "ai.citation_audit",
+    "task_id": "sf2-013c2cf3258732aa0b5c987c",
+    "accepted": true,
+    "negative_controls_rejected": 2
+  },
+  {
+    "left": "document.classification",
+    "right": "devops.deployment_audit",
+    "task_id": "sf2-48b2e7b98e4f7c24346438c8",
+    "accepted": true,
+    "negative_controls_rejected": 2
+  },
+  {
+    "left": "ai.citation_audit",
+    "right": "data.reconciliation_report",
+    "task_id": "sf2-5fe58db6f427f535ad73aeb6",
+    "accepted": true,
+    "negative_controls_rejected": 2
+  }
+]

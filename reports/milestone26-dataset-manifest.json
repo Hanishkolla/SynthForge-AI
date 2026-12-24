@@ -1,0 +1,408 @@
+{
+  "schema_version": "0.2",
+  "kind": "dataset_manifest",
+  "dataset_id": "synthforge.catalog.pilot",
+  "dataset_version": "0.26.0",
+  "entries": [
+    {
+      "task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family_group": "document.invoice_extract",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-57c6a79ec02bac6012279abb",
+      "family_group": "document.invoice_extract",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-8e20971f0c7219340cd62e4b",
+      "family_group": "document.invoice_extract",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-9b1d9d3fd0c616df4f89b466",
+      "family_group": "document.invoice_extract",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-ef30272800bd41e3540285aa",
+      "family_group": "document.invoice_extract",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-2dee3ed676fff9d75714d5cc",
+      "family_group": "document.invoice_extract",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-75292c24f9c1ae0bcb1d455e",
+      "family_group": "document.invoice_extract",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-9555231dc2fd2f65e248115d",
+      "family_group": "document.invoice_extract",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family_group": "document.table_normalization",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-747469d461503d93bf356786",
+      "family_group": "document.table_normalization",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d6d455b216bc2b8b54785551",
+      "family_group": "document.table_normalization",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-5642b0b5a5ff9c653d1f758d",
+      "family_group": "document.table_normalization",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-75f4d26c81c432f2c4072639",
+      "family_group": "document.table_normalization",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d32b84c8e950f543f1bdd1e3",
+      "family_group": "document.table_normalization",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-1364911191e070b8b179de67",
+      "family_group": "document.table_normalization",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-a8459d7aedbf7eb9b4c9882d",
+      "family_group": "document.table_normalization",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-fbe46d6b290a086ead23533a",
+      "family_group": "document.purchase_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-0ca06d643aa68330e15d7a43",
+      "family_group": "document.purchase_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-fab70388111119d16cd17acd",
+      "family_group": "document.purchase_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-00ed33853088b6f726dbc4d3",
+      "family_group": "document.purchase_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-088968fc910310d530844c70",
+      "family_group": "document.purchase_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-85347220806de6d5a239f4bc",
+      "family_group": "document.purchase_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-e901ff3b79705154577ad11e",
+      "family_group": "document.purchase_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-dba6c788e58b59974f67fef3",
+      "family_group": "document.purchase_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-f415e9f75f9bc2725101c473",
+      "family_group": "document.classification",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-ef88ba74cab4b452e5c6985f",
+      "family_group": "document.classification",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-f5e16b3b9272b8456a031163",
+      "family_group": "document.classification",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-5f2c3baabd1de6928bb1828c",
+      "family_group": "document.classification",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b90444f9bdcae7728ae00f7d",
+      "family_group": "document.classification",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-6321ac0eafa6e04a2305624e",
+      "family_group": "document.classification",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-cddc7e5cda6ea7d0c99559a6",
+      "family_group": "document.classification",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d936c19e32f3f507adc50c5b",
+      "family_group": "document.classification",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-56c9910f0db1a83f60b108b6",
+      "family_group": "document.policy_version",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-a2f88f4562008b4e4a590a71",
+      "family_group": "document.policy_version",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-9097fb301b8447f9ffd4688b",
+      "family_group": "document.policy_version",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b067af3f6842d8cf612788c4",
+      "family_group": "document.policy_version",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-a3690bf597ce577885562818",
+      "family_group": "document.policy_version",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-5cbaf4d49f8a34ed36520f8c",
+      "family_group": "document.policy_version",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-635fc42a9855e733f21ff193",
+      "family_group": "document.policy_version",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-4a8db2ceb28cbf1c5669c062",
+      "family_group": "document.policy_version",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family_group": "ai.retrieval_ranking",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-70b24b3639e304caf79fa34f",
+      "family_group": "ai.retrieval_ranking",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b14041c3095adb92f7ff9d17",
+      "family_group": "ai.retrieval_ranking",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-a97daa4b12dede29cae7d88b",
+      "family_group": "ai.retrieval_ranking",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-0b133edc26d0b4cdaafce85d",
+      "family_group": "ai.retrieval_ranking",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b1c61ad84f22d1eed19d3834",
+      "family_group": "ai.retrieval_ranking",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-2ce4eeea49153329d44b79ff",
+      "family_group": "ai.retrieval_ranking",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-89842303d7a2696ed528748d",
+      "family_group": "ai.retrieval_ranking",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-bf663db72636145c8d1deb33",
+      "family_group": "ai.context_budget",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-097eda9f45a489adfe95ebdf",
+      "family_group": "ai.context_budget",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-c79d894d125a82db687e9d73",
+      "family_group": "ai.context_budget",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-3a25b157d272d90b3e864c35",
+      "family_group": "ai.context_budget",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-f6fff9ad4b3f0c01a709fd56",
+      "family_group": "ai.context_budget",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-9f74e47108851b91621ff02c",
+      "family_group": "ai.context_budget",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-7811e8535782a6e832a100c7",
+      "family_group": "ai.context_budget",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-1fb480b4a59ee47e0e373415",
+      "family_group": "ai.context_budget",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+      "family_group": "ai.tool_routing",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b93f07a3bd7f2cfc85e64d3f",
+      "family_group": "ai.tool_routing",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-a372a0fd175b368280793c98",
+      "family_group": "ai.tool_routing",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-69e577941232b4ea502c63bc",
+      "family_group": "ai.tool_routing",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-4d412be4608afba67e7e89cc",
+      "family_group": "ai.tool_routing",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-7cc555271a5bd24b68a15603",
+      "family_group": "ai.tool_routing",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-9448833b42cde5386fe262c6",
+      "family_group": "ai.tool_routing",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b4c1d655a00d446284022659",
+      "family_group": "ai.tool_routing",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+      "family_group": "ai.citation_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-1e5ad36c7b3ae7ede0bd5055",
+      "family_group": "ai.citation_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-16270e68caaf261ebdff24f7",
+      "family_group": "ai.citation_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-0cd1fa8eb284d18e749946bf",
+      "family_group": "ai.citation_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-2a2ffa66d38f062032a7689d",
+      "family_group": "ai.citation_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-5cf847c2f10d515813590367",
+      "family_group": "ai.citation_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b8bd640fe793b119b1326bcb",
+      "family_group": "ai.citation_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-7163600dde4f58bc5baafc3f",
+      "family_group": "ai.citation_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-881c89526eeae9cb6721b141",
+      "family_group": "ai.structured_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-6fa97eff920d174f1e95520c",
+      "family_group": "ai.structured_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-912c9c16b5032b50e62625a2",
+      "family_group": "ai.structured_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-bc2381657a644e742aa72eb6",
+      "family_group": "ai.structured_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-21f87bdf7687068f4e97f4fb",
+      "family_group": "ai.structured_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-16f2a45eaa0a38b88aec99ed",
+      "family_group": "ai.structured_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-3a939c0ebac8b988300d07e3",
+      "family_group": "ai.structured_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-3ac6a93416327aed5c17022b",
+      "family_group": "ai.structured_response",
+      "split": "pilot"
+    }
+  ]
+}

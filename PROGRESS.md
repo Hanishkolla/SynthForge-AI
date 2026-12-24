@@ -138,3 +138,25 @@ The benchmark is a deterministic policy comparison (not LLM performance): 84
 tasks × 3 policies = 252 records. All 21 catalog families use four seeds.
 The original legacy pilot is not in this experiment. See raw M19 reports and
 docs/MILESTONES_13_19.md. The user's next requested seven-milestone batch is M20–26.
+
+## Milestones 20–26 — v0.26.0
+
+| Milestone | Verified implementation | Deferred evidence |
+|---|---|---|
+| M20 document intelligence | Five text/CSV extraction, classification, version and reconciliation families, 40 admitted | PDF OCR, expert realism |
+| M21 AI engineering | Five offline retrieval/context/action routing/citation/schema repair families, 40 admitted | Live RAG and evaluated models |
+| M22 advanced mutation/composition | Three new operators (8 total), 14/15 accepted (1 no-op rejected), six composed JSON reports, two-parent canonical replay | Nested/more general composition |
+| M23 contamination | Exact/logical/whole-input/family/ancestry blockers; all 316 clean cross-split pairs pass, 4/4 injected blocked | Actual semantic embedding generation, external dataset search |
+| M24 reward hacking | 37 positives passed, 248/248 authored negative probes rejected (20 partial-credit rejections) | General adversarial red-teaming and live isolation |
+| M25 dataset feedback | Train-only snapshot 8 to 12 objects, 4 unique additions, 3 richer evaluator replacements, +6 hidden cases, validated version 1.1 | Actual agent/model improvement |
+| M26 LoRA | Split-safe SFT 16/6/10, actual factor-only CPU smoke, optional local PEFT + held-out evaluation implementation | PyTorch/Transformers/PEFT/local weights unavailable; no live LLM training |
+
+Initial 80-root run retained in reports: 79 admitted, one exact public duplicate
+quarantined (all 80 references and 160 wrong controls behaved as expected).
+Added a second independently seeded valid record to the public AI schema case
+before publishing the final release; 80/80 accepted. The explicit no-op
+advanced permutation rejection is preserved as a valid negative outcome.
+Cumulative: 248 root catalog tasks, 90 derivative/composed IDs, 24 earlier
+legacy pilot tasks (362 total distinct IDs across releases, not independent workflows).
+Full suite: 374 discovered, 373 passing, one optional Docker skipped.
+See docs/MILESTONES_20_26.md. Next batch: M27–33.

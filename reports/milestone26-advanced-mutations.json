@@ -1,0 +1,106 @@
+[
+  {
+    "family": "document.invoice_extract",
+    "operator": "permute_inputs",
+    "accepted": true,
+    "task_id": "sf2-97c0f3b2c321cf53b2ac3b97",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "document.invoice_extract",
+    "operator": "inject_distractor",
+    "accepted": true,
+    "task_id": "sf2-ed2c342a906053c8b2bf8730",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "document.invoice_extract",
+    "operator": "alternate_invoice_layout",
+    "accepted": true,
+    "task_id": "sf2-a6b84dbfc42faf337523ce25",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "document.table_normalization",
+    "operator": "permute_inputs",
+    "accepted": false,
+    "reason": "permutation produced no change"
+  },
+  {
+    "family": "document.table_normalization",
+    "operator": "inject_distractor",
+    "accepted": true,
+    "task_id": "sf2-e52ddb9d81ca1a524c48d374",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "document.purchase_reconciliation",
+    "operator": "permute_inputs",
+    "accepted": true,
+    "task_id": "sf2-acf5eee43c97344e1f947853",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "document.purchase_reconciliation",
+    "operator": "inject_distractor",
+    "accepted": true,
+    "task_id": "sf2-905f524db08da7712e407886",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "document.classification",
+    "operator": "permute_inputs",
+    "accepted": true,
+    "task_id": "sf2-4a3e4b4609f565a39df0c5a1",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "document.policy_version",
+    "operator": "permute_inputs",
+    "accepted": true,
+    "task_id": "sf2-64797ed98a7be2623498382d",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "document.policy_version",
+    "operator": "inject_distractor",
+    "accepted": true,
+    "task_id": "sf2-fb3812b74aefb59c3f50974a",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "ai.retrieval_ranking",
+    "operator": "permute_inputs",
+    "accepted": true,
+    "task_id": "sf2-5a3aa0c208b487f6e255c974",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "ai.retrieval_ranking",
+    "operator": "inject_distractor",
+    "accepted": true,
+    "task_id": "sf2-940aac0fc32a62c36378ce0e",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "ai.context_budget",
+    "operator": "permute_inputs",
+    "accepted": true,
+    "task_id": "sf2-3be85be2e035de56e112e720",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "ai.tool_routing",
+    "operator": "permute_inputs",
+    "accepted": true,
+    "task_id": "sf2-315a2cf1174e052b51a03488",
+    "negative_controls_rejected": 2
+  },
+  {
+    "family": "ai.citation_audit",
+    "operator": "permute_inputs",
+    "accepted": true,
+    "task_id": "sf2-28cc13c45d4d3744e9567dd5",
+    "negative_controls_rejected": 2
+  }
+]

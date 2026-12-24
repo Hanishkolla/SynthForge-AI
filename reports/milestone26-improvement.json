@@ -1,0 +1,929 @@
+{
+  "source_version": "1.0",
+  "target_version": "1.1",
+  "split": "train",
+  "published": true,
+  "selection": "observable deterministic baseline failure category; no held-out evaluation queried",
+  "candidates": [
+    {
+      "parent_task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+      "family": "software.pagination",
+      "failure_category": "executable_case_failure",
+      "operator": "expand_cases",
+      "seed": 2027,
+      "accepted": true,
+      "child_task_id": "sf2-b18d9d0fd0bae5f3c11f41c4",
+      "decision": "replace_with_more_cases",
+      "negative_controls_rejected": 2
+    },
+    {
+      "parent_task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "family": "data.latest_record_dedup",
+      "failure_category": "executable_case_failure",
+      "operator": "expand_cases",
+      "seed": 2044,
+      "accepted": true,
+      "child_task_id": "sf2-65905f5df6d1b63344558424",
+      "decision": "replace_with_more_cases",
+      "negative_controls_rejected": 2
+    },
+    {
+      "parent_task_id": "sf2-881c89526eeae9cb6721b141",
+      "family": "ai.structured_response",
+      "failure_category": "executable_case_failure",
+      "operator": "expand_cases",
+      "seed": 2061,
+      "accepted": true,
+      "child_task_id": "sf2-fdb7216a355382fd6e351d7a",
+      "decision": "replace_with_more_cases",
+      "negative_controls_rejected": 2
+    },
+    {
+      "parent_task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family": "ai.retrieval_ranking",
+      "failure_category": "incomplete_execution",
+      "operator": "inject_distractor",
+      "seed": 2078,
+      "accepted": true,
+      "child_task_id": "sf2-de9f92ccdb01741e070df849",
+      "decision": "add_unique_input",
+      "negative_controls_rejected": 2
+    },
+    {
+      "parent_task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "failure_category": "incomplete_execution",
+      "operator": "reseed",
+      "seed": 2095,
+      "accepted": true,
+      "child_task_id": "sf2-ceb5b1496ee7f0363a4127e3",
+      "decision": "add_unique_input",
+      "negative_controls_rejected": 2
+    },
+    {
+      "parent_task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family": "document.invoice_extract",
+      "failure_category": "incomplete_execution",
+      "operator": "inject_distractor",
+      "seed": 2112,
+      "accepted": true,
+      "child_task_id": "sf2-cf9a4599aecdd524f56ebe3a",
+      "decision": "add_unique_input",
+      "negative_controls_rejected": 2
+    },
+    {
+      "parent_task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family": "document.table_normalization",
+      "failure_category": "incomplete_execution",
+      "operator": "inject_distractor",
+      "seed": 2129,
+      "accepted": true,
+      "child_task_id": "sf2-9e74bc9e9fa2f065fcdc6adc",
+      "decision": "add_unique_input",
+      "negative_controls_rejected": 2
+    }
+  ],
+  "added_unique": 4,
+  "replaced_stronger_cases": 3,
+  "additional_private_cases": 6,
+  "before": {
+    "attempted": 8,
+    "full_pass": 1,
+    "abstained": 4
+  },
+  "after": {
+    "attempted": 12,
+    "full_pass": 1,
+    "abstained": 8
+  },
+  "verification": {
+    "version": "1.1",
+    "accepted": true,
+    "objects_verified": 12,
+    "snapshot_sha256": "6847e5958ab375eaa04c92e708cb9b13c384a5f28a57c1b288527db6f85e1c89"
+  },
+  "diff": {
+    "before": "1.0",
+    "after": "1.1",
+    "added": [
+      "sf2-65905f5df6d1b63344558424",
+      "sf2-9e74bc9e9fa2f065fcdc6adc",
+      "sf2-b18d9d0fd0bae5f3c11f41c4",
+      "sf2-ceb5b1496ee7f0363a4127e3",
+      "sf2-cf9a4599aecdd524f56ebe3a",
+      "sf2-de9f92ccdb01741e070df849",
+      "sf2-fdb7216a355382fd6e351d7a"
+    ],
+    "removed": [
+      "sf2-45e1ad0c5ce33ce897a959d2",
+      "sf2-7fc3f5dd00a1129e6d67c66f",
+      "sf2-881c89526eeae9cb6721b141"
+    ],
+    "unchanged": [
+      "sf2-85eec026fd14e470007a3802",
+      "sf2-996451e5a9d2ade3d238ffbc",
+      "sf2-bb62f80cb157dbba95278457",
+      "sf2-c6fc60b3ed70e89685017318",
+      "sf2-d30cd581962fa047e1fdb772"
+    ],
+    "changed": [],
+    "objects_reused": 5
+  },
+  "gate": "canonical validation, unique public/logical fingerprints or exact-parent hidden-case expansion; no agent improvement claim",
+  "before_outcomes": [
+    {
+      "task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+      "family": "software.pagination",
+      "domain": "software_engineering",
+      "declared_difficulty": 2,
+      "agent": "deterministic_public_rules_v1",
+      "status": "scored_trusted_starter_control",
+      "proposal_kind": "python",
+      "proposal_sha256": "f37f8103fbc4cee3a3ef835906ec550a42d156bc84e1669e53660ec64dbc1541",
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unchanged public starter control",
+      "score": {
+        "passed": false,
+        "score": 0.2,
+        "points": 1,
+        "max_points": 5,
+        "reason": "one or more executable cases failed",
+        "cases_passed": 1,
+        "cases_total": 5
+      },
+      "trace": [
+        {
+          "action": "read",
+          "path": "solution.py",
+          "bytes": 180,
+          "sequence": 1
+        },
+        {
+          "sequence": 2,
+          "action": "proposal",
+          "kind": "python",
+          "candidate_sha256": "f37f8103fbc4cee3a3ef835906ec550a42d156bc84e1669e53660ec64dbc1541"
+        },
+        {
+          "sequence": 3,
+          "action": "grade",
+          "status": "scored_trusted_starter_control"
+        }
+      ],
+      "elapsed_ms": 166.27,
+      "validation_ms": 133.02,
+      "agent_ms": 0.24,
+      "score_ms": 32.97,
+      "tool_calls": 1,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "family": "data.latest_record_dedup",
+      "domain": "data_engineering",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "scored_trusted_starter_control",
+      "proposal_kind": "python",
+      "proposal_sha256": "aa317d5aa8a0daee50f932cf63ea8d85ea30c2f0319b5db692c9e04aa4c88fce",
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unchanged public starter control",
+      "score": {
+        "passed": false,
+        "score": 0.6,
+        "points": 3,
+        "max_points": 5,
+        "reason": "one or more executable cases failed",
+        "cases_passed": 3,
+        "cases_total": 5
+      },
+      "trace": [
+        {
+          "action": "read",
+          "path": "solution.py",
+          "bytes": 116,
+          "sequence": 1
+        },
+        {
+          "sequence": 2,
+          "action": "proposal",
+          "kind": "python",
+          "candidate_sha256": "aa317d5aa8a0daee50f932cf63ea8d85ea30c2f0319b5db692c9e04aa4c88fce"
+        },
+        {
+          "sequence": 3,
+          "action": "grade",
+          "status": "scored_trusted_starter_control"
+        }
+      ],
+      "elapsed_ms": 166.51,
+      "validation_ms": 133.24,
+      "agent_ms": 0.25,
+      "score_ms": 32.98,
+      "tool_calls": 1,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-85eec026fd14e470007a3802",
+      "family": "analytics.duplicate_events",
+      "domain": "data_analytics",
+      "declared_difficulty": 2,
+      "agent": "deterministic_public_rules_v1",
+      "status": "scored",
+      "proposal_kind": "sql",
+      "proposal_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5",
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "",
+      "score": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "trace": [
+        {
+          "action": "read",
+          "path": "schema.json",
+          "bytes": 437,
+          "sequence": 1
+        },
+        {
+          "sequence": 2,
+          "action": "proposal",
+          "kind": "sql",
+          "candidate_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5"
+        },
+        {
+          "sequence": 3,
+          "action": "grade",
+          "status": "scored"
+        }
+      ],
+      "elapsed_ms": 8.03,
+      "validation_ms": 6.46,
+      "agent_ms": 0.37,
+      "score_ms": 1.18,
+      "tool_calls": 1,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-881c89526eeae9cb6721b141",
+      "family": "ai.structured_response",
+      "domain": "ai_engineering",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "scored_trusted_starter_control",
+      "proposal_kind": "python",
+      "proposal_sha256": "624d8e8df54b63c98eea03df888ef1421312ed58a6480b1ebf7e1a4e20df0c82",
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unchanged public starter control",
+      "score": {
+        "passed": false,
+        "score": 0.4,
+        "points": 2,
+        "max_points": 5,
+        "reason": "one or more executable cases failed",
+        "cases_passed": 2,
+        "cases_total": 5
+      },
+      "trace": [
+        {
+          "action": "read",
+          "path": "solution.py",
+          "bytes": 81,
+          "sequence": 1
+        },
+        {
+          "sequence": 2,
+          "action": "proposal",
+          "kind": "python",
+          "candidate_sha256": "624d8e8df54b63c98eea03df888ef1421312ed58a6480b1ebf7e1a4e20df0c82"
+        },
+        {
+          "sequence": 3,
+          "action": "grade",
+          "status": "scored_trusted_starter_control"
+        }
+      ],
+      "elapsed_ms": 167.55,
+      "validation_ms": 133.67,
+      "agent_ms": 0.31,
+      "score_ms": 33.54,
+      "tool_calls": 1,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family": "ai.retrieval_ranking",
+      "domain": "ai_engineering",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "abstained",
+      "proposal_kind": "abstain",
+      "proposal_sha256": null,
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unsupported output",
+      "score": null,
+      "trace": [
+        {
+          "sequence": 1,
+          "action": "proposal",
+          "kind": "abstain",
+          "candidate_sha256": null
+        },
+        {
+          "sequence": 2,
+          "action": "grade",
+          "status": "abstained"
+        }
+      ],
+      "elapsed_ms": 101.6,
+      "validation_ms": 101.4,
+      "agent_ms": 0.18,
+      "score_ms": 0.0,
+      "tool_calls": 0,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "domain": "devops_reliability",
+      "declared_difficulty": 4,
+      "agent": "deterministic_public_rules_v1",
+      "status": "abstained",
+      "proposal_kind": "abstain",
+      "proposal_sha256": null,
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unsupported output",
+      "score": null,
+      "trace": [
+        {
+          "sequence": 1,
+          "action": "proposal",
+          "kind": "abstain",
+          "candidate_sha256": null
+        },
+        {
+          "sequence": 2,
+          "action": "grade",
+          "status": "abstained"
+        }
+      ],
+      "elapsed_ms": 100.98,
+      "validation_ms": 100.7,
+      "agent_ms": 0.26,
+      "score_ms": 0.0,
+      "tool_calls": 0,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family": "document.invoice_extract",
+      "domain": "document_intelligence",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "abstained",
+      "proposal_kind": "abstain",
+      "proposal_sha256": null,
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unsupported output",
+      "score": null,
+      "trace": [
+        {
+          "sequence": 1,
+          "action": "proposal",
+          "kind": "abstain",
+          "candidate_sha256": null
+        },
+        {
+          "sequence": 2,
+          "action": "grade",
+          "status": "abstained"
+        }
+      ],
+      "elapsed_ms": 103.22,
+      "validation_ms": 102.66,
+      "agent_ms": 0.55,
+      "score_ms": 0.0,
+      "tool_calls": 0,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family": "document.table_normalization",
+      "domain": "document_intelligence",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "abstained",
+      "proposal_kind": "abstain",
+      "proposal_sha256": null,
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unsupported output",
+      "score": null,
+      "trace": [
+        {
+          "sequence": 1,
+          "action": "proposal",
+          "kind": "abstain",
+          "candidate_sha256": null
+        },
+        {
+          "sequence": 2,
+          "action": "grade",
+          "status": "abstained"
+        }
+      ],
+      "elapsed_ms": 102.38,
+      "validation_ms": 102.08,
+      "agent_ms": 0.29,
+      "score_ms": 0.0,
+      "tool_calls": 0,
+      "invalid_actions": 0
+    }
+  ],
+  "after_outcomes": [
+    {
+      "task_id": "sf2-85eec026fd14e470007a3802",
+      "family": "analytics.duplicate_events",
+      "domain": "data_analytics",
+      "declared_difficulty": 2,
+      "agent": "deterministic_public_rules_v1",
+      "status": "scored",
+      "proposal_kind": "sql",
+      "proposal_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5",
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "",
+      "score": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "trace": [
+        {
+          "action": "read",
+          "path": "schema.json",
+          "bytes": 437,
+          "sequence": 1
+        },
+        {
+          "sequence": 2,
+          "action": "proposal",
+          "kind": "sql",
+          "candidate_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5"
+        },
+        {
+          "sequence": 3,
+          "action": "grade",
+          "status": "scored"
+        }
+      ],
+      "elapsed_ms": 7.76,
+      "validation_ms": 6.26,
+      "agent_ms": 0.34,
+      "score_ms": 1.13,
+      "tool_calls": 1,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-996451e5a9d2ade3d238ffbc",
+      "family": "ai.retrieval_ranking",
+      "domain": "ai_engineering",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "abstained",
+      "proposal_kind": "abstain",
+      "proposal_sha256": null,
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unsupported output",
+      "score": null,
+      "trace": [
+        {
+          "sequence": 1,
+          "action": "proposal",
+          "kind": "abstain",
+          "candidate_sha256": null
+        },
+        {
+          "sequence": 2,
+          "action": "grade",
+          "status": "abstained"
+        }
+      ],
+      "elapsed_ms": 101.82,
+      "validation_ms": 101.63,
+      "agent_ms": 0.18,
+      "score_ms": 0.0,
+      "tool_calls": 0,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "domain": "devops_reliability",
+      "declared_difficulty": 4,
+      "agent": "deterministic_public_rules_v1",
+      "status": "abstained",
+      "proposal_kind": "abstain",
+      "proposal_sha256": null,
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unsupported output",
+      "score": null,
+      "trace": [
+        {
+          "sequence": 1,
+          "action": "proposal",
+          "kind": "abstain",
+          "candidate_sha256": null
+        },
+        {
+          "sequence": 2,
+          "action": "grade",
+          "status": "abstained"
+        }
+      ],
+      "elapsed_ms": 100.37,
+      "validation_ms": 100.12,
+      "agent_ms": 0.23,
+      "score_ms": 0.0,
+      "tool_calls": 0,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-c6fc60b3ed70e89685017318",
+      "family": "document.invoice_extract",
+      "domain": "document_intelligence",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "abstained",
+      "proposal_kind": "abstain",
+      "proposal_sha256": null,
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unsupported output",
+      "score": null,
+      "trace": [
+        {
+          "sequence": 1,
+          "action": "proposal",
+          "kind": "abstain",
+          "candidate_sha256": null
+        },
+        {
+          "sequence": 2,
+          "action": "grade",
+          "status": "abstained"
+        }
+      ],
+      "elapsed_ms": 103.03,
+      "validation_ms": 102.56,
+      "agent_ms": 0.46,
+      "score_ms": 0.0,
+      "tool_calls": 0,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-d30cd581962fa047e1fdb772",
+      "family": "document.table_normalization",
+      "domain": "document_intelligence",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "abstained",
+      "proposal_kind": "abstain",
+      "proposal_sha256": null,
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unsupported output",
+      "score": null,
+      "trace": [
+        {
+          "sequence": 1,
+          "action": "proposal",
+          "kind": "abstain",
+          "candidate_sha256": null
+        },
+        {
+          "sequence": 2,
+          "action": "grade",
+          "status": "abstained"
+        }
+      ],
+      "elapsed_ms": 103.42,
+      "validation_ms": 103.17,
+      "agent_ms": 0.24,
+      "score_ms": 0.0,
+      "tool_calls": 0,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-b18d9d0fd0bae5f3c11f41c4",
+      "family": "software.pagination",
+      "domain": "software_engineering",
+      "declared_difficulty": 2,
+      "agent": "deterministic_public_rules_v1",
+      "status": "scored_trusted_starter_control",
+      "proposal_kind": "python",
+      "proposal_sha256": "f37f8103fbc4cee3a3ef835906ec550a42d156bc84e1669e53660ec64dbc1541",
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unchanged public starter control",
+      "score": {
+        "passed": false,
+        "score": 0.14285714285714285,
+        "points": 1,
+        "max_points": 7,
+        "reason": "one or more executable cases failed",
+        "cases_passed": 1,
+        "cases_total": 7
+      },
+      "trace": [
+        {
+          "action": "read",
+          "path": "solution.py",
+          "bytes": 180,
+          "sequence": 1
+        },
+        {
+          "sequence": 2,
+          "action": "proposal",
+          "kind": "python",
+          "candidate_sha256": "f37f8103fbc4cee3a3ef835906ec550a42d156bc84e1669e53660ec64dbc1541"
+        },
+        {
+          "sequence": 3,
+          "action": "grade",
+          "status": "scored_trusted_starter_control"
+        }
+      ],
+      "elapsed_ms": 166.69,
+      "validation_ms": 133.43,
+      "agent_ms": 0.27,
+      "score_ms": 32.96,
+      "tool_calls": 1,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-65905f5df6d1b63344558424",
+      "family": "data.latest_record_dedup",
+      "domain": "data_engineering",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "scored_trusted_starter_control",
+      "proposal_kind": "python",
+      "proposal_sha256": "aa317d5aa8a0daee50f932cf63ea8d85ea30c2f0319b5db692c9e04aa4c88fce",
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unchanged public starter control",
+      "score": {
+        "passed": false,
+        "score": 0.5714285714285714,
+        "points": 4,
+        "max_points": 7,
+        "reason": "one or more executable cases failed",
+        "cases_passed": 4,
+        "cases_total": 7
+      },
+      "trace": [
+        {
+          "action": "read",
+          "path": "solution.py",
+          "bytes": 116,
+          "sequence": 1
+        },
+        {
+          "sequence": 2,
+          "action": "proposal",
+          "kind": "python",
+          "candidate_sha256": "aa317d5aa8a0daee50f932cf63ea8d85ea30c2f0319b5db692c9e04aa4c88fce"
+        },
+        {
+          "sequence": 3,
+          "action": "grade",
+          "status": "scored_trusted_starter_control"
+        }
+      ],
+      "elapsed_ms": 201.13,
+      "validation_ms": 167.78,
+      "agent_ms": 0.26,
+      "score_ms": 33.05,
+      "tool_calls": 1,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-fdb7216a355382fd6e351d7a",
+      "family": "ai.structured_response",
+      "domain": "ai_engineering",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "scored_trusted_starter_control",
+      "proposal_kind": "python",
+      "proposal_sha256": "624d8e8df54b63c98eea03df888ef1421312ed58a6480b1ebf7e1a4e20df0c82",
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unchanged public starter control",
+      "score": {
+        "passed": false,
+        "score": 0.42857142857142855,
+        "points": 3,
+        "max_points": 7,
+        "reason": "one or more executable cases failed",
+        "cases_passed": 3,
+        "cases_total": 7
+      },
+      "trace": [
+        {
+          "action": "read",
+          "path": "solution.py",
+          "bytes": 81,
+          "sequence": 1
+        },
+        {
+          "sequence": 2,
+          "action": "proposal",
+          "kind": "python",
+          "candidate_sha256": "624d8e8df54b63c98eea03df888ef1421312ed58a6480b1ebf7e1a4e20df0c82"
+        },
+        {
+          "sequence": 3,
+          "action": "grade",
+          "status": "scored_trusted_starter_control"
+        }
+      ],
+      "elapsed_ms": 207.8,
+      "validation_ms": 142.28,
+      "agent_ms": 0.23,
+      "score_ms": 65.25,
+      "tool_calls": 1,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-de9f92ccdb01741e070df849",
+      "family": "ai.retrieval_ranking",
+      "domain": "ai_engineering",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "abstained",
+      "proposal_kind": "abstain",
+      "proposal_sha256": null,
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unsupported output",
+      "score": null,
+      "trace": [
+        {
+          "sequence": 1,
+          "action": "proposal",
+          "kind": "abstain",
+          "candidate_sha256": null
+        },
+        {
+          "sequence": 2,
+          "action": "grade",
+          "status": "abstained"
+        }
+      ],
+      "elapsed_ms": 102.12,
+      "validation_ms": 101.93,
+      "agent_ms": 0.18,
+      "score_ms": 0.0,
+      "tool_calls": 0,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-ceb5b1496ee7f0363a4127e3",
+      "family": "devops.dependency_impact",
+      "domain": "devops_reliability",
+      "declared_difficulty": 4,
+      "agent": "deterministic_public_rules_v1",
+      "status": "abstained",
+      "proposal_kind": "abstain",
+      "proposal_sha256": null,
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unsupported output",
+      "score": null,
+      "trace": [
+        {
+          "sequence": 1,
+          "action": "proposal",
+          "kind": "abstain",
+          "candidate_sha256": null
+        },
+        {
+          "sequence": 2,
+          "action": "grade",
+          "status": "abstained"
+        }
+      ],
+      "elapsed_ms": 101.07,
+      "validation_ms": 100.88,
+      "agent_ms": 0.18,
+      "score_ms": 0.0,
+      "tool_calls": 0,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-cf9a4599aecdd524f56ebe3a",
+      "family": "document.invoice_extract",
+      "domain": "document_intelligence",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "abstained",
+      "proposal_kind": "abstain",
+      "proposal_sha256": null,
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unsupported output",
+      "score": null,
+      "trace": [
+        {
+          "sequence": 1,
+          "action": "proposal",
+          "kind": "abstain",
+          "candidate_sha256": null
+        },
+        {
+          "sequence": 2,
+          "action": "grade",
+          "status": "abstained"
+        }
+      ],
+      "elapsed_ms": 103.44,
+      "validation_ms": 103.04,
+      "agent_ms": 0.39,
+      "score_ms": 0.0,
+      "tool_calls": 0,
+      "invalid_actions": 0
+    },
+    {
+      "task_id": "sf2-9e74bc9e9fa2f065fcdc6adc",
+      "family": "document.table_normalization",
+      "domain": "document_intelligence",
+      "declared_difficulty": 3,
+      "agent": "deterministic_public_rules_v1",
+      "status": "abstained",
+      "proposal_kind": "abstain",
+      "proposal_sha256": null,
+      "model": null,
+      "usage": null,
+      "cost": null,
+      "reason": "unsupported output",
+      "score": null,
+      "trace": [
+        {
+          "sequence": 1,
+          "action": "proposal",
+          "kind": "abstain",
+          "candidate_sha256": null
+        },
+        {
+          "sequence": 2,
+          "action": "grade",
+          "status": "abstained"
+        }
+      ],
+      "elapsed_ms": 104.35,
+      "validation_ms": 104.04,
+      "agent_ms": 0.31,
+      "score_ms": 0.0,
+      "tool_calls": 0,
+      "invalid_actions": 0
+    }
+  ]
+}

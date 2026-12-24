@@ -1,4 +1,4 @@
-# Task catalog and execution guide — v0.19.0
+# Task catalog and execution guide — v0.26.0
 
 All new catalog tasks use schema v0.2. The original SQL pilot supports v0.1 and v0.2.
 Use `synthforge catalog` to list implemented families.
@@ -27,6 +27,17 @@ Use `synthforge catalog` to list implemented families.
 | devops.deployment_audit | DevOps | Replicas, immutable tags, probe ports, memory limits | JSON |
 | devops.circuit_breaker | DevOps | Closed/open/half-open replay and exact cooldown | JSON |
 | devops.resource_pressure | DevOps | Sustained CPU/memory saturation, reject isolated spikes | JSON |
+| document.invoice_extract | Document | Multi-layout invoice fields and discrepancy | JSON |
+| document.table_normalization | Document | CSV/pipe mixed table aggregation | JSON |
+| document.purchase_reconciliation | Document | PO and goods receipt discrepancies | JSON |
+| document.classification | Document | Header-based classification precedence | JSON |
+| document.policy_version | Document | Highest approved revision, deterministic tie break | JSON |
+| ai.retrieval_ranking | AI engineering | Exact lexical passage ranking | JSON |
+| ai.context_budget | AI engineering | Budget-constrained context pack | JSON |
+| ai.tool_routing | AI engineering | Offline permission-aware tool routing | JSON |
+| ai.citation_audit | AI engineering | Structured claims and evidence | JSON |
+| ai.structured_response | AI engineering | Repair strict model response validator | Python |
+| composition.report_pair | Composite (AI domain) | Two validated JSON parents; generate with compose, not root suite | JSON |
 
 ## Task bundle
 

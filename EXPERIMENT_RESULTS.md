@@ -211,3 +211,22 @@ The separate data/results package contains the SQLite store and verified
 snapshot. Mock cross-provider and multistep fixtures are exercised in the test
 suite only. No real LLM API calls, expert reviews, generated semantic embeddings
 or live infrastructure runs. Docker CLI and security verification remain pending.
+
+## Milestones 20–26 — v0.26.0
+
+The verified local release is recorded in `reports/milestone26-summary.json`.
+80 new roots were admitted after oracle validation; 160 incorrect controls
+were rejected. The initial run quarantined a duplicated public example, which
+was corrected and rerun. The initial report is preserved. Fourteen of fifteen
+advanced mutations and all six compositions were admitted; one no-op permutation
+was rejected. The split registry contains 32 tasks, with all 316 cross-split
+pairs checked and no flags or blockers. Four intentionally injected cross-split
+pairs were blocked. The reward test accepted all 37 positive controls and
+rejected all 248 incorrect probes (20 earned partial credit). The train-only
+feedback experiment added four unique tasks and replaced three with stronger
+hidden cases, but did not demonstrate improved baseline performance. SFT exports
+contain 16 train, 6 validation and 10 unlabeled evaluation records. The real
+linear low-rank smoke optimization reduced validation MSE from 0.281835 to
+0.017655 in 120 steps with the frozen base unchanged. This was not LLM training.
+No live provider, Docker, or LLM fine-tuning run occurred. Full test suite:
+374 discovered, 373 passed, one Docker-dependent skip.
