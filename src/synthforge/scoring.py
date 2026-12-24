@@ -16,6 +16,7 @@ _ALLOWED_FUNCTIONS = frozenset({
     "sum", "count", "min", "max", "avg", "total", "coalesce", "ifnull", "nullif",
     "abs", "round", "lower", "upper", "trim", "substr", "substring", "date",
     "strftime", "length", "case", "typeof", "iif",
+    "row_number", "rank", "dense_rank", "lag", "lead",
 })
 _ALLOWED_COLUMNS = {
     "customers": {"customer_id", "region", ""},
@@ -44,18 +45,20 @@ class Score:
 
 
 def _authorize(action: int, arg1: str | None, arg2: str | None,
-               db: str | None, source: str | None) -> int:
+               db: str | None, source: str | None, *, columns=None) -> int:
+    columns = _ALLOWED_COLUMNS if columns is None else columns
     if action == sqlite3.SQLITE_SELECT:
         return sqlite3.SQLITE_OK
     if action == sqlite3.SQLITE_READ:
-        if db == "main" and arg1 in _ALLOWED_COLUMNS and arg2 in _ALLOWED_COLUMNS[arg1]:
+        if db == "main" and arg1 in columns and arg2 in columns[arg1]:
             return sqlite3.SQLITE_OK
     if action == sqlite3.SQLITE_FUNCTION and (arg2 or "").lower() in _ALLOWED_FUNCTIONS:
         return sqlite3.SQLITE_OK
     return sqlite3.SQLITE_DENY
 
 
-def run_query(db: Path, sql: str, *, budget: ResourceBudget | None = None) -> QueryResult:
+def run_query(db: Path, sql: str, *, budget: ResourceBudget | None = None,
+              allowed_columns: dict[str, set[str]] | None = None) -> QueryResult:
     max_bytes = min(_MAX_SQL_BYTES, budget.max_input_bytes) if budget else _MAX_SQL_BYTES
     max_rows = min(_MAX_ROWS, budget.max_result_rows) if budget else _MAX_ROWS
     timeout = min(_TIMEOUT_SECONDS, budget.wall_time_ms / 1000) if budget else _TIMEOUT_SECONDS
@@ -71,7 +74,7 @@ def run_query(db: Path, sql: str, *, budget: ResourceBudget | None = None) -> Qu
         con.setlimit(sqlite3.SQLITE_LIMIT_SQL_LENGTH, max_bytes)
         con.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 1_000_000)
         con.setlimit(sqlite3.SQLITE_LIMIT_COMPOUND_SELECT, 20)
-        con.set_authorizer(_authorize)
+        con.set_authorizer(lambda *args: _authorize(*args, columns=allowed_columns))
         con.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
         cursor = con.execute(sql)
         if cursor.description is None:
