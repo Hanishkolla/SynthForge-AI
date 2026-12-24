@@ -196,10 +196,20 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--output",type=Path,required=True);train.add_argument("--steps",type=int,default=50)
     train.add_argument("--rank",type=int,default=4);train.add_argument("--lr",type=float,default=1e-4)
     train.add_argument("--seed",type=int,default=42);train.add_argument("--max-length",type=int,default=2048)
-    train.add_argument("--target-module",action="append");train.add_argument("--device",choices=["cpu","cuda"],default="cpu")
+    train.add_argument("--target-module",action="append");train.add_argument("--device",choices=["cpu","cuda"],default="cpu");train.add_argument("--schedule",choices=["random","easy_to_hard","hard_to_easy"],default="random")
     le=sub.add_parser("evaluate-lora",help="optional base/adapted executable held-out comparison")
     le.add_argument("prepared",type=Path);le.add_argument("registry",type=Path);le.add_argument("version");le.add_argument("model_dir",type=Path);le.add_argument("training_output",type=Path)
     le.add_argument("--output",type=Path,required=True);le.add_argument("--max-new-tokens",type=int,default=512);le.add_argument("--max-length",type=int,default=2048);le.add_argument("--device",choices=["cpu","cuda"],default="cpu")
+    cur=sub.add_parser("curriculum",help="equal-budget CPU routing curriculum experiment")
+    cur.add_argument("prepared",type=Path);cur.add_argument("--epochs",type=int,default=5);cur.add_argument("--output",type=Path,required=True)
+    general=sub.add_parser("generalization",help="executable seen/unseen policy stress comparison")
+    general.add_argument("registry",type=Path);general.add_argument("version");general.add_argument("--output",type=Path,required=True)
+    abl=sub.add_parser("ablation",help="matched disabled-gate experiments")
+    abl.add_argument("dataset",type=Path);abl.add_argument("--output",type=Path,required=True)
+    ex=sub.add_parser("export",help="public-only task format export")
+    ex.add_argument("dataset",type=Path);ex.add_argument("--format",choices=["json","jsonl","csv","parquet","huggingface","instruction"],required=True);ex.add_argument("--output",type=Path,required=True);ex.add_argument("--per-family",type=int,default=1)
+    serve=sub.add_parser("serve",help="authenticated local dashboard and REST API")
+    serve.add_argument("--workspace",type=Path,required=True);serve.add_argument("--source",type=Path);serve.add_argument("--reports",type=Path);serve.add_argument("--prepared",type=Path);serve.add_argument("--port",type=int,default=8765)
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
@@ -440,12 +450,39 @@ def main(argv: list[str] | None = None) -> int:
         if args.command=="train-lora":
             from .training import lora_train
             result=lora_train(args.prepared,args.model_dir,args.output,rank=args.rank,steps=args.steps,lr=args.lr,
-                              seed=args.seed,max_length=args.max_length,target_modules=tuple(args.target_module or ("q_proj","v_proj")),device=args.device)
+                              seed=args.seed,max_length=args.max_length,target_modules=tuple(args.target_module or ("q_proj","v_proj")),device=args.device,schedule=args.schedule)
             emit({k:v for k,v in result.items() if k!="training_history"});return 0
         if args.command=="evaluate-lora":
             from .training import evaluate_local_lora
             result=evaluate_local_lora(args.prepared,args.registry,args.version,args.model_dir,args.training_output,args.output,max_new_tokens=args.max_new_tokens,max_length=args.max_length,device=args.device)
             emit({k:v for k,v in result.items() if k not in ("base","adapted")});return 0
+        if args.command=="curriculum":
+            from .curriculum import curriculum_experiment
+            result=curriculum_experiment(args.prepared,epochs=args.epochs);write_report(args.output,args.prepared,result);emit(result["summary"]);return 0
+        if args.command=="generalization":
+            from .generalization import generalization_experiment
+            result=generalization_experiment(args.registry,args.version,args.output)
+            write_report(args.output/"report.json",args.registry,result);emit(result["groups"]);return 0
+        if args.command=="ablation":
+            from .ablation import ablation_experiment
+            from .agents import select_bundles
+            result=ablation_experiment(select_bundles(args.dataset),args.output)
+            write_report(args.output/"report.json",args.dataset,result);emit({k:v for k,v in result.items() if k!="rows"});return 0
+        if args.command=="export":
+            from .exports import export_dataset
+            from .agents import select_bundles
+            emit(export_dataset(select_bundles(args.dataset,args.per_family),args.output,args.format));return 0
+        if args.command=="serve":
+            import os
+            try:
+                import uvicorn
+                from .api import create_app
+            except ImportError:raise ValueError("install optional web dependencies: pip install -e .[web]") from None
+            token=os.environ.get("SYNTHFORGE_API_TOKEN","")
+            if not 1024<=args.port<=65535:raise ValueError("port 1024–65535")
+            if args.source is not None and (args.workspace.resolve().is_relative_to(args.source.resolve()) or args.source.resolve().is_relative_to(args.workspace.resolve())):raise ValueError("source and writable workspace must be separate")
+            uvicorn.run(create_app(args.workspace,token=token,source=args.source,reports=args.reports,prepared=args.prepared),host="127.0.0.1",port=args.port,access_log=False)
+            return 0
         if args.command == "validate-manifest":
             dataset = model_json(args.manifest, DatasetManifest)
             emit({"accepted": True, "dataset_id": dataset.dataset_id,
