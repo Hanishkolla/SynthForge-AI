@@ -1,0 +1,134 @@
+[
+  {
+    "expected": [
+      {
+        "deleted": false,
+        "key": "a",
+        "value": 5,
+        "version": 5
+      }
+    ],
+    "input": {
+      "existing": [
+        {
+          "deleted": false,
+          "key": "a",
+          "value": 5,
+          "version": 5
+        }
+      ],
+      "incoming": [
+        {
+          "deleted": false,
+          "key": "a",
+          "value": 3,
+          "version": 3
+        }
+      ]
+    },
+    "name": "case_2"
+  },
+  {
+    "expected": [],
+    "input": {
+      "existing": [
+        {
+          "deleted": false,
+          "key": "a",
+          "value": 2,
+          "version": 1
+        }
+      ],
+      "incoming": [
+        {
+          "deleted": true,
+          "key": "a",
+          "value": null,
+          "version": 5
+        },
+        {
+          "deleted": false,
+          "key": "a",
+          "value": 9,
+          "version": 3
+        }
+      ]
+    },
+    "name": "case_3"
+  },
+  {
+    "expected": [
+      {
+        "deleted": false,
+        "key": "a",
+        "value": 1,
+        "version": 2
+      },
+      {
+        "deleted": false,
+        "key": "b",
+        "value": 54,
+        "version": 1
+      }
+    ],
+    "input": {
+      "existing": [
+        {
+          "deleted": false,
+          "key": "a",
+          "value": 1,
+          "version": 2
+        }
+      ],
+      "incoming": [
+        {
+          "deleted": false,
+          "key": "a",
+          "value": 8,
+          "version": 2
+        },
+        {
+          "deleted": false,
+          "key": "b",
+          "value": 54,
+          "version": 1
+        }
+      ]
+    },
+    "name": "case_4"
+  },
+  {
+    "expected": [
+      {
+        "deleted": false,
+        "key": "z",
+        "value": 8,
+        "version": 9
+      }
+    ],
+    "input": {
+      "existing": [],
+      "incoming": [
+        {
+          "deleted": true,
+          "key": "z",
+          "value": null,
+          "version": 8
+        },
+        {
+          "deleted": false,
+          "key": "z",
+          "value": 8,
+          "version": 9
+        },
+        {
+          "deleted": false,
+          "key": "z",
+          "value": 3,
+          "version": 7
+        }
+      ]
+    },
+    "name": "case_5"
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.2",
+  "kind": "public_task",
+  "task_id": "sf2-73ee5d4cc07cab7c111edd38",
+  "domain": "data_engineering",
+  "subdomain": "etl_quality",
+  "family": "data.incremental_upsert",
+  "title": "Repair version-aware incremental upserts",
+  "professional_context": "Data engineer repairing a reproducible ETL or reconciliation workflow.",
+  "instructions": "solve(payload) receives existing and incoming rows with key, version, value, deleted boolean. For each key keep greatest version; on ties keep first occurrence (existing before incoming, incoming original order). A winning tombstone removes key; it must still suppress older updates. Return surviving original rows sorted by key.",
+  "artifacts": [
+    {
+      "path": "public_cases.json",
+      "role": "public_test",
+      "media_type": "application/json",
+      "sha256": "f48cd080b0c5413d286413e5395e691f77629948078ae6661a51125f4e219fa0",
+      "size_bytes": 478
+    },
+    {
+      "path": "solution.py",
+      "role": "environment",
+      "media_type": "text/x-python",
+      "sha256": "b7b7438af2701da47f61855efad136911007d1a82688c22c3fa2ab279dff97f2",
+      "size_bytes": 233
+    },
+    {
+      "path": "test_public.py",
+      "role": "public_test",
+      "media_type": "text/x-python",
+      "sha256": "618fa6a3bc95c898777633b531c63263df4498ca18db428b6a0b0581ad87eb5d",
+      "size_bytes": 410
+    }
+  ],
+  "initial_environment": [
+    "solution.py"
+  ],
+  "available_tools": [
+    {
+      "name": "local_python",
+      "description": "Edit trusted local solution.py and inspect public inputs/tests"
+    }
+  ],
+  "constraints": [
+    "Standard-library Python only for code submissions",
+    "No external data or services",
+    "Exact JSON output values and types"
+  ],
+  "public_tests": [
+    "public_cases.json",
+    "test_public.py"
+  ],
+  "expected_output": {
+    "kind": "file_state",
+    "description": "Submit repaired solution.py defining solve(payload)",
+    "columns": [],
+    "ordered": false
+  },
+  "difficulty": {
+    "level": 3,
+    "calibration": "heuristic",
+    "evidence_ref": null
+  },
+  "resource_budget": {
+    "wall_time_ms": 3000,
+    "max_tool_calls": 1,
+    "max_input_bytes": 16384,
+    "max_result_rows": 100,
+    "max_memory_mib": null,
+    "max_tokens": null
+  }
+}

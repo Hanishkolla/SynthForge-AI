@@ -1,0 +1,23 @@
+{
+  "customers": {
+    "customer_id": "INTEGER",
+    "region": "TEXT"
+  },
+  "events": {
+    "event_key": "TEXT",
+    "event_row_id": "INTEGER",
+    "event_type": "TEXT"
+  },
+  "orders": {
+    "amount_cents": "INTEGER",
+    "customer_id": "INTEGER",
+    "order_date": "TEXT",
+    "order_id": "INTEGER",
+    "status": "TEXT"
+  },
+  "payments": {
+    "amount_cents": "INTEGER",
+    "order_id": "INTEGER",
+    "payment_id": "INTEGER"
+  }
+}

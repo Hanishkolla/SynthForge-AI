@@ -1,0 +1,4 @@
+{
+  "absolute_difference": "WITH p AS (SELECT order_id,SUM(amount_cents) AS total FROM payments GROUP BY order_id)\nSELECT o.order_id,o.amount_cents AS expected_cents,COALESCE(p.total,0) AS paid_cents,\nABS(o.amount_cents-COALESCE(p.total,0)) AS difference_cents FROM orders o LEFT JOIN p ON p.order_id=o.order_id\nWHERE o.status='paid' AND o.amount_cents<>COALESCE(p.total,0) ORDER BY o.order_id",
+  "missing_payment_ignored": "WITH p AS (SELECT order_id,SUM(amount_cents) AS total FROM payments GROUP BY order_id)\nSELECT o.order_id,o.amount_cents AS expected_cents,COALESCE(p.total,0) AS paid_cents,\no.amount_cents-COALESCE(p.total,0) AS difference_cents FROM orders o JOIN p ON p.order_id=o.order_id\nWHERE o.status='paid' AND o.amount_cents<>COALESCE(p.total,0) ORDER BY o.order_id"
+}

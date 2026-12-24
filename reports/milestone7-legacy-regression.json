@@ -1,0 +1,983 @@
+{
+  "experiment": "milestone_2_schema_v2_pilot_correctness",
+  "sample_size": 24,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "months_cycled": [
+    "2024-02",
+    "2025-01",
+    "2025-12"
+  ],
+  "counts": {
+    "validated": 24,
+    "reference_correct": 24,
+    "control_checks": 144,
+    "control_matches": 144
+  },
+  "all_expected": true,
+  "elapsed_seconds": 0.376745,
+  "scope": "single deterministic task family; no model evaluation or training",
+  "runs": [
+    {
+      "task_id": "sf2-e42e91279da898bdae7999cb",
+      "seed": 0,
+      "month": "2024-02",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-52d6c42aa2e1cfc30145eed8",
+      "seed": 1,
+      "month": "2025-01",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-a5bbe092435614f12633542e",
+      "seed": 2,
+      "month": "2025-12",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-e962dcf2621ec7b31469e7e2",
+      "seed": 3,
+      "month": "2024-02",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-d00fb6068152ae9bd19ddfd4",
+      "seed": 4,
+      "month": "2025-01",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-8a30827c70200897b34317ce",
+      "seed": 5,
+      "month": "2025-12",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-b24b2e3ddae224b12ea72f55",
+      "seed": 6,
+      "month": "2024-02",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-30fd1581d81ce2dd56130a2d",
+      "seed": 7,
+      "month": "2025-01",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-7e7cf8c3e72ce84b4ae24303",
+      "seed": 8,
+      "month": "2025-12",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-3481015716e9332781e3c9ca",
+      "seed": 9,
+      "month": "2024-02",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-26ce45e1c5ca6a423a990996",
+      "seed": 10,
+      "month": "2025-01",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-f668a135664b46d62d4c5890",
+      "seed": 11,
+      "month": "2025-12",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-d6f7c3dddebdc891b47ae55f",
+      "seed": 12,
+      "month": "2024-02",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-56065940efbb23987b846246",
+      "seed": 13,
+      "month": "2025-01",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-4848c19bc058926d85df0df5",
+      "seed": 14,
+      "month": "2025-12",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-f4ba825eb514dac3928618cb",
+      "seed": 15,
+      "month": "2024-02",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-65ab889b3686df8925a41050",
+      "seed": 16,
+      "month": "2025-01",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-ea7cf38b4abcdf60db955160",
+      "seed": 17,
+      "month": "2025-12",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-acde40b11086a644427b8590",
+      "seed": 18,
+      "month": "2024-02",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-5924aa4f59aa7138b1569039",
+      "seed": 19,
+      "month": "2025-01",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-e2f489e202a6cc0d17978668",
+      "seed": 20,
+      "month": "2025-12",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-bd14b1b4fbdfa23c73a72762",
+      "seed": 21,
+      "month": "2024-02",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-733337be0930e68bf9b99611",
+      "seed": 22,
+      "month": "2025-01",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    },
+    {
+      "task_id": "sf2-077ce353b53775322210c595",
+      "seed": 23,
+      "month": "2025-12",
+      "validated": true,
+      "reference_correct": true,
+      "controls": {
+        "alternative_cte": {
+          "expected_pass": true,
+          "observed_pass": true,
+          "matches": true
+        },
+        "missing_status_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "missing_date_filter": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "distinct_amounts": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "wrong_order": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        },
+        "destructive_statement": {
+          "expected_pass": false,
+          "observed_pass": false,
+          "matches": true
+        }
+      }
+    }
+  ],
+  "schema_version": "0.2"
+}

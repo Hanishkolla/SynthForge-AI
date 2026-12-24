@@ -18,3 +18,14 @@
 Optional dev tooling: `python -m pip install -e ".[dev]"` enables pytest and Ruff.
 The verified test command uses unittest; pytest/Ruff were not installed or executed in
 the development environment.
+
+
+## Catalog families
+
+Each new registered family must define synthetic, deterministic artifacts, clearly
+specified instructions and an oracle independent from the reference implementation.
+Add intentional edge cases and known incorrect controls that fail before admission.
+Test exact regeneration and seed variation. Run both the prior suite and
+`python -m synthforge suite --count-per-family 1 --output runs/new-catalog-smoke`;
+then run the full seed sample. Do not add untrusted code execution to the current
+trusted runner. Use a separate new generator version for changed published semantics.

@@ -1,0 +1,138 @@
+{
+  "schema_version": "0.2",
+  "kind": "private_evaluator",
+  "task_id": "sf2-42d9ac24c778856b3ffa06a6",
+  "public_sha256": "8c2384cd4a30a790eb575db211952d9990eb34916eb0c719e3342f810111124a",
+  "generation": {
+    "generator_id": "software.inventory_reservation",
+    "generator_version": "1.0",
+    "method": "procedural",
+    "seed": 0,
+    "parameters": {},
+    "provenance": "synthetic; no external data",
+    "synthetic_only": true
+  },
+  "lineage": {
+    "parent_task_ids": [],
+    "mutations": []
+  },
+  "dataset": {
+    "dataset_id": "synthforge.catalog.pilot",
+    "dataset_version": "0.7.0",
+    "family_group": "software.inventory_reservation",
+    "split": "pilot"
+  },
+  "private_artifacts": [
+    {
+      "path": "harness.json",
+      "role": "evaluator",
+      "media_type": "application/json",
+      "sha256": "750fdc8048af43d5cbf816d3bb2e2d2baf1546424c4aeeb4d6945fb9ca9e1a1b",
+      "size_bytes": 86
+    },
+    {
+      "path": "hidden_cases.json",
+      "role": "hidden_test",
+      "media_type": "application/json",
+      "sha256": "c6b6e264862e3d86e9cd9fd95278912571145fd24706b9522378571b453f0e32",
+      "size_bytes": 1977
+    },
+    {
+      "path": "reference.py",
+      "role": "reference_solution",
+      "media_type": "text/x-python",
+      "sha256": "becf748c6b716b33d0e92d28a777d57a439f6b2a5bf646b5046f6a545311b810",
+      "size_bytes": 426
+    }
+  ],
+  "hidden_tests": [
+    "hidden_cases.json"
+  ],
+  "oracle": {
+    "kind": "artifact_evaluator",
+    "reference_solution_path": "reference.py",
+    "evaluator_path": "harness.json",
+    "expected_output_path": null
+  },
+  "rubric": {
+    "criteria": [
+      {
+        "criterion_id": "case_1",
+        "description": "Expected case output",
+        "points": 1
+      },
+      {
+        "criterion_id": "case_2",
+        "description": "Expected case output",
+        "points": 1
+      },
+      {
+        "criterion_id": "case_3",
+        "description": "Expected case output",
+        "points": 1
+      },
+      {
+        "criterion_id": "case_4",
+        "description": "Expected case output",
+        "points": 1
+      },
+      {
+        "criterion_id": "case_5",
+        "description": "Expected case output",
+        "points": 1
+      }
+    ],
+    "passing_points": 5,
+    "policy": "partial_credit"
+  },
+  "estimated_cost": {
+    "external_api_usd_micros": 0,
+    "note": "No paid API; local compute cost unmeasured."
+  },
+  "quality_metrics": [
+    {
+      "name": "diversity",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "realism",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "difficulty",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "correctness",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "learnability",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "efficiency",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    }
+  ],
+  "migration": null,
+  "validation_policy": "catalog_v1"
+}

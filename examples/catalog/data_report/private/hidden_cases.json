@@ -1,0 +1,61 @@
+[
+  {
+    "expected": {
+      "mismatches": [
+        {
+          "account": "a",
+          "difference_cents": 50574,
+          "left_cents": 50624,
+          "right_cents": 50
+        },
+        {
+          "account": "b",
+          "difference_cents": 99,
+          "left_cents": 99,
+          "right_cents": 0
+        },
+        {
+          "account": "c",
+          "difference_cents": -21,
+          "left_cents": 0,
+          "right_cents": 21
+        }
+      ]
+    },
+    "input": {
+      "left": [
+        {
+          "account": "a",
+          "amount_cents": 50594
+        },
+        {
+          "account": "a",
+          "amount_cents": 30
+        },
+        {
+          "account": "b",
+          "amount_cents": 99
+        },
+        {
+          "account": "d",
+          "amount_cents": 5
+        }
+      ],
+      "right": [
+        {
+          "account": "a",
+          "amount_cents": 50
+        },
+        {
+          "account": "c",
+          "amount_cents": 21
+        },
+        {
+          "account": "d",
+          "amount_cents": 5
+        }
+      ]
+    },
+    "name": "case_1"
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "expected": {
+      "accepted": [],
+      "stock": {
+        "a": 4,
+        "b": 1
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "id": "x",
+          "lines": [
+            {
+              "qty": 2,
+              "sku": "a"
+            },
+            {
+              "qty": 2,
+              "sku": "b"
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "a": 4,
+        "b": 1
+      }
+    },
+    "name": "case_2"
+  },
+  {
+    "expected": {
+      "accepted": [],
+      "stock": {
+        "a": 3
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "id": "r",
+          "lines": [
+            {
+              "qty": 2,
+              "sku": "a"
+            },
+            {
+              "qty": 2,
+              "sku": "a"
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "a": 3
+      }
+    },
+    "name": "case_3"
+  },
+  {
+    "expected": {
+      "accepted": [
+        "good"
+      ],
+      "stock": {
+        "a": 5
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "id": "bad",
+          "lines": [
+            {
+              "qty": 1,
+              "sku": "z"
+            }
+          ]
+        },
+        {
+          "id": "good",
+          "lines": [
+            {
+              "qty": 3,
+              "sku": "a"
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "a": 8
+      }
+    },
+    "name": "case_4"
+  },
+  {
+    "expected": {
+      "accepted": [
+        "1"
+      ],
+      "stock": {
+        "a": 0
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "id": "1",
+          "lines": [
+            {
+              "qty": 2,
+              "sku": "a"
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "lines": [
+            {
+              "qty": 1,
+              "sku": "a"
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "a": 2
+      }
+    },
+    "name": "case_5"
+  }
+]

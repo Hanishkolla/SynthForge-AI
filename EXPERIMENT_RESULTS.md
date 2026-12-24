@@ -100,3 +100,58 @@ python -m synthforge validate-manifest runs/pilot-v2/dataset-manifest.json
 preservation of artifacts, identity and tested scoring outcomes in one runtime.
 No statistical significance, independent expert realism, agent/model success,
 learnability, training improvement, or cross-family generalization is claimed.
+
+## Milestones 3–7: multicategory catalog correctness and regression
+
+Executed on the same Linux workspace. Raw files: reports/milestone7-tests.txt,
+reports/milestone7-catalog.json, reports/milestone7-dataset-manifest.json,
+reports/milestone7-legacy-regression.json, reports/milestone7-compatibility-regression.json.
+The actual 128-task snapshot is delivered separately with 128 validation receipts.
+
+| Measurement | Observed |
+|---|---:|
+| Automated tests passed / failed / skipped | 219 / 0 / 0 |
+| Previous M1–M2 tests retained | 147 |
+| New M3–M7 automated tests | 72 |
+| New executable families | 16 |
+| Catalog instances generated/validated/admitted | 128 / 128 / 128 |
+| SQL analytics instances | 48 |
+| Software repair instances | 40 |
+| Data engineering instances | 40 |
+| Executable reference passes | 128/128 |
+| Known incorrect controls rejected | 304/304 |
+| Quarantined/duplicate generated instances | 0 / 0 |
+| Unique exact content signatures | 128 |
+| Unique normalized instruction templates | 16 |
+| Identical-instruction pairs | 448 |
+| Cross-family token Jaccard >= 0.85 pairs | 0 |
+| Original SQL pilot accepted | 24/24 |
+| Original pilot incorrect/positive controls as expected | 144/144 |
+| Legacy/direct/migrated comparisons matched | 168/168 |
+
+The 304 controls consist of 144 SQL checks (48 instances × two family-specific
+wrong queries and one destructive query), and 160 code/JSON checks (80 instances
+× buggy starter plus constant-public-answer/empty report). Controls are designed
+mistakes, not arbitrary adversarial model submissions. The full current
+catalog took about 11.419 s on this workspace; test run about 3.619 s. Timings
+are local observations not scalability measurements. Difficulty levels 2 and 3
+occur equally (64 each) as designer heuristics, not empirically calibrated difficulty.
+Automatic quarantine was independently verified by injecting an invalid
+validation outcome and forced duplicate fingerprint in tests; no invalid generated
+instance was falsely reported or manufactured in the final dataset.
+
+Reproduce on a trusted laptop:
+```bash
+python -m unittest discover -s tests -v
+python -m synthforge suite --count-per-family 8 --output runs/catalog
+python -m synthforge validate-manifest runs/catalog/dataset-manifest.json
+python -m synthforge pilot --count 24 --output runs/legacy
+python -m synthforge compatibility --count 24 --output runs/compatibility
+```
+
+Interpretation: the sample establishes reproducible family-specific correctness,
+reference/negative-control behavior, dataset admission invariants and backward
+compatibility. It does not justify confidence intervals for arbitrary professional
+tasks or model performance, because tasks share templates and deliberate fixtures.
+No claims of statistical significance, agent performance, expert realism, semantic
+deduplication, or training improvements.

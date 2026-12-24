@@ -1,0 +1,29 @@
+[
+  {
+    "expected": {
+      "accepted": [
+        "1"
+      ],
+      "stock": {
+        "a": 6319
+      }
+    },
+    "input": {
+      "requests": [
+        {
+          "id": "1",
+          "lines": [
+            {
+              "qty": 2,
+              "sku": "a"
+            }
+          ]
+        }
+      ],
+      "stock": {
+        "a": 6321
+      }
+    },
+    "name": "case_1"
+  }
+]

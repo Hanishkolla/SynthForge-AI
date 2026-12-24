@@ -1,166 +1,154 @@
 # SynthForge AI
 
-**Milestone 2 — versioned task contracts and schema compatibility (v0.2.0)**
+**Milestones 1–7 — offline synthetic task generation, executable scoring, and admission pipeline (v0.7.0).**
 
-SynthForge AI explores how reproducible procedural task generation and executable
-evaluation can create reliable training and evaluation data for AI agents.
-Milestone 2 extends the verified Milestone 1 SQL vertical slice with a versioned
-public/private lifecycle contract, configurable resource bounds, strict validation,
-backward-compatible migration, and researcher-only validation receipts.
+SynthForge creates reproducible synthetic professional workflows, generates independent
+expected outputs, runs executable reference solutions and negative controls, and admits only
+validated task instances. This release expands the original SQL pilot to 17 implemented task
+families across three domains. It is an offline research prototype, not an AI model benchmark
+or production agent sandbox.
 
 ## Verified results
 
-| Measurement | Executed result |
+| Measurement | Observed |
 |---|---:|
-| Automated tests (cumulative) | 147 passed, 0 failed, 0 skipped |
-| Original Milestone 1 regression tests | 64 passed |
-| New Milestone 2 tests | 83 passed |
-| Current pilot tasks accepted / reference correct | 24/24 each |
-| Positive/negative control outcomes matched | 144/144 |
-| Legacy, directly generated v2 and migrated v2 bundles valid | 24/24 each |
-| Artifact bytes, v2 IDs and public contracts preserved in compatibility study | 24/24 each |
-| Query outcome parity across all three bundle variants | 168/168 |
+| Automated tests (cumulative) | 219 passed, 0 failed, 0 skipped |
+| Prior milestones' tests retained | 147 |
+| New task families | 16 |
+| Total executable task families (including legacy) | 17 |
+| New catalog task instances admitted | 128/128 |
+| Executable reference solutions correct | 128/128 |
+| Designed incorrect solution controls rejected | 304/304 |
+| Exact catalog content signatures | 128 |
+| Original SQL pilot revalidated | 24/24 |
+| Version migration query comparisons matched | 168/168 |
 
-These are deterministic single-family correctness and migration experiments, not
-AI model evaluation or training results. Raw reports, manifests, and validation
-receipts are included in `reports/`. See [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md).
+The current catalog sample has 48 SQL analytics, 40 software repair and 40 data engineering
+instances. It is a deterministic convenience sample at eight seeds per family, not 128
+independent real-world workflows. See raw reports and [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md).
+The separately downloadable dataset snapshot contains the actual catalog bundles, validation
+receipts, manifest, and experiment report, including **researcher-only** private answer files.
 
 ## What works
 
-- Seeded monthly retail revenue tasks with synthetic customers/orders, calendar
-  boundaries, excluded statuses and equal paid amounts.
-- Public instructions, safe artifact references and expected output; private generator
-  configuration, seed, provenance, lineage, split, oracle, rubric, cost and quality metadata.
-- Strict Pydantic 0.2 contracts and five JSON Schemas; v0.1 schema and execution support.
-- Canonical public contract SHA-256 bound to the private evaluator; distinct v2 identity.
-- Family-disjoint manifest checking within a supplied manifest; no production registry.
-- Explicit schema migration that validates old bundles, copies data unchanged, and
-  records source identity without overwriting the source.
-- Twelve v2 validation checks on the valid pilot path; typed validation receipt.
-- Read-only bounded SQL scoring accepting equivalent SQL solutions.
-- Configurable pilot time, SQL length and row limits, one candidate query at a time.
-- CLI generation, validation, scoring, schemas, manifests, migration, experiments.
+- 7 SQL analytics task families including the original monthly-revenue pilot.
+- 5 Python software repair families with buggy starters, executable public examples, hidden
+  fixtures, and trusted reference implementations.
+- 5 data engineering families covering latest-record dedup, incremental version-aware
+  upsert, schema normalization, quality rejection, and JSON reconciliation reporting.
+- v0.2 public/private contracts, SHA-256 artifacts, deterministic identities, and migration
+  from the original v0.1 SQL pilot.
+- General executable SQL grading, strict structured JSON comparison, numeric tolerance for
+  averages, partial-credit per-case scoring, standalone exact file-state comparison.
+- A 12-check catalog validator; regenerates trusted materials before evaluating references,
+  rejects tampered data, checks known incorrect solutions, and writes validation receipts.
+- Configurable family selection/batch seed range, admission/quarantine, exact fingerprint
+  duplicate checks and lexical template-overlap diagnostics.
 
 ## Quick start
 
-Python 3.11+ required. Pydantic is the only direct runtime dependency. No API key, GPU,
-Docker, Redis or external database is required in this milestone.
+Python 3.11+; Pydantic is the only direct dependency. No paid API, GPU, Docker, model
+download, or other services required. **Do not run untrusted Python submissions.** The
+trusted runner is a local subprocess with a timeout, not a security sandbox. Agent code
+is intentionally deferred to the Docker isolation milestone.
 
 ### Windows PowerShell
 
-Extract the project ZIP and open the terminal in the `SynthForge-AI` folder.
+Extract the ZIP and open PowerShell inside the `SynthForge-AI` folder.
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
-.\.venv\Scripts\python.exe -m synthforge generate --config examples/pilot-config-v2.json --output runs/demo-v2
-.\.venv\Scripts\python.exe -m synthforge validate runs/demo-v2 --report runs/demo-v2-receipt.json
-.\.venv\Scripts\python.exe -m synthforge score runs/demo-v2 --sql-file examples/solution.sql
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -m synthforge pilot --count 24 --output runs/pilot-v2
-.\.venv\Scripts\python.exe -m synthforge migrate examples/pilot_task --output runs/migrated-v2
-.\.venv\Scripts\python.exe -m synthforge compatibility --count 24 --output runs/compatibility-v2
-.\.venv\Scripts\python.exe -m synthforge validate-manifest runs/pilot-v2/dataset-manifest.json
+.\.venv\Scripts\python.exe -m synthforge catalog
+.\.venv\Scripts\python.exe -m synthforge generate --family analytics.payment_reconciliation --seed 42 --output runs/sql-reconcile
+.\.venv\Scripts\python.exe -m synthforge validate runs/sql-reconcile --report runs/sql-reconcile-receipt.json
+.\.venv\Scripts\python.exe -m synthforge suite --count-per-family 8 --output runs/catalog-pilot
+.\.venv\Scripts\python.exe -m synthforge validate-manifest runs/catalog-pilot/dataset-manifest.json
 ```
 
-If Python 3.12 is unavailable, use `py -3.11`. No activation is required. Use fresh
-output paths for reruns; existing bundles or reports are not overwritten.
+For a Python repair task, inspect the public solution and examples:
+```powershell
+.\.venv\Scripts\python.exe -m synthforge generate --family software.inventory_reservation --seed 42 --output runs/inventory
+.\.venv\Scripts\python.exe -m synthforge validate runs/inventory
+.\.venv\Scripts\python.exe -m synthforge score runs/inventory --python-file runs/inventory/private/reference.py --trusted-python
+```
+
+The last command is a researcher-only reference smoke test, **not** an agent evaluation.
+To try a repair yourself, copy the public solution to a separate trusted scratch directory,
+edit it, run public tests and score your own code with the explicit trust flag. Never give
+an agent the complete bundle. The generator refuses existing output directories.
 
 ### Linux/macOS
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -e .
-.venv/bin/python -m synthforge generate --config examples/pilot-config-v2.json --output runs/demo-v2
-.venv/bin/python -m synthforge validate runs/demo-v2 --report runs/demo-v2-receipt.json
-.venv/bin/python -m synthforge score runs/demo-v2 --sql-file examples/solution.sql
 .venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python -m synthforge pilot --count 24 --output runs/pilot-v2
-.venv/bin/python -m synthforge migrate examples/pilot_task --output runs/migrated-v2
-.venv/bin/python -m synthforge compatibility --count 24 --output runs/compatibility-v2
-.venv/bin/python -m synthforge validate-manifest runs/pilot-v2/dataset-manifest.json
+.venv/bin/python -m synthforge catalog
+.venv/bin/python -m synthforge generate --family analytics.payment_reconciliation --seed 42 --output runs/sql-reconcile
+.venv/bin/python -m synthforge validate runs/sql-reconcile --report runs/sql-reconcile-receipt.json
+.venv/bin/python -m synthforge suite --count-per-family 8 --output runs/catalog-pilot
+.venv/bin/python -m synthforge validate-manifest runs/catalog-pilot/dataset-manifest.json
 ```
 
-Verified runtime: Linux x86-64, Python 3.12.16, SQLite 3.55.0, Pydantic 2.13.4.
-See `reports/milestone2-environment.json`. Windows and Python 3.11 are defined in
-the CI matrix, not observed passes in this workspace. The editable install was verified
-locally with preinstalled dependencies, not a clean internet dependency resolution.
-
-## Inspect the examples
-
-- `examples/pilot_task/`: original v0.1 bundle, retained unchanged.
-- `examples/pilot_task_v2/`: current v0.2 bundle.
-- `examples/pilot-config-v2.json`: researcher-only generation configuration.
-- `examples/solution.sql`: researcher-only reference example for January 2025.
-
-```text
-pilot_task_v2/
-├── public/
-│   ├── task.json
-│   ├── customers.csv
-│   ├── orders.csv
-│   └── database.sqlite
-└── private/
-    └── evaluator.json
-```
-
-Only the public folder is meant for eventual agent environments. v2 omits the seed,
-generation parameters, split, lineage, reference, expected rows, hidden-test references,
-and rubric from the public document. Private metadata, receipts, configs, solutions
-and the repository's generator source stay in the research process. This is logical
-separation, not an OS sandbox or secret benchmark.
+Verified on Linux x86-64, Python 3.12.16, SQLite 3.55.0 and Pydantic 2.13.4.
+The CI matrix includes Windows and Python 3.11, but it was not executed here.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    C[Strict v2 pilot configuration] --> G[Verified procedural generator]
-    G --> A[Public artifacts]
-    G --> O[Independent Python oracle]
-    A --> P[Public task v0.2]
-    O --> E[Private lifecycle evaluator v0.2]
-    P --> E
-    P --> V[Contract binding and executable validation]
+    R[Family registry + seed] --> G[Procedural generator]
+    G --> P[Public SQLite / CSV / Python starter / JSON]
+    G --> O[Independent expected output]
+    O --> E[Private reference + cases + rubric]
+    P --> V[Schema, manifest and reproducibility validation]
     E --> V
-    V --> R[Private validation receipt]
-    V --> S[Read-only SQL scoring]
-    L[Valid v0.1 bundle] --> M[Non-destructive migration]
-    M --> P
-    M --> E
+    V --> S[Read-only SQL / trusted Python / JSON scores]
+    S --> C[Reference + negative controls]
+    C --> A{Admission}
+    A -->|Valid and unique| D[Accepted bundle + dataset manifest]
+    A -->|Invalid or duplicate| Q[Quarantine + reasons]
 ```
 
-Version v0.2 is now the CLI default. Legacy behavior remains available using
-`generate --schema-version 0.1`, `pilot --schema-version 0.1` and
-`schema public --schema-version 0.1`. Validation and scoring dispatch automatically
-by matching explicit bundle versions. See [docs/SCHEMA_V2.md](docs/SCHEMA_V2.md) for
-identity and versioning semantics.
+## Original pilot compatibility
+
+Existing Milestones 1 and 2 commands remain supported; no new catalog family is exposed
+through the legacy v0.1 schema.
+
+```bash
+python -m synthforge generate --seed 42 --output runs/original-pilot
+python -m synthforge validate runs/original-pilot
+python -m synthforge score runs/original-pilot --sql-file examples/solution.sql
+python -m synthforge pilot --count 24 --output runs/legacy-pilot
+python -m synthforge compatibility --count 24 --output runs/compatibility
+```
 
 ## Repository map
 
 | Path | Purpose |
 |---|---|
-| `src/synthforge/schema.py` | Legacy v0.1 models and generation config |
-| `src/synthforge/contracts.py` | Generic v0.2 lifecycle models and invariants |
-| `src/synthforge/v2_bundle.py` | SQL pilot adapter, migration and typed receipts |
-| `src/synthforge/compatibility.py` | Reproducible version parity study |
-| `src/synthforge/` | Existing generator, validation, scoring, pilot and CLI |
-| `tests/` | Original 64 tests plus 83 M2 tests |
-| `schemas/v0.2/` | Public, private, receipt, config, dataset JSON Schemas |
-| `schemas/` | Original v0.1 public/private schemas |
-| `examples/` | Legacy/current task bundles and sample config |
-| `reports/` | Actual versioned test logs, experiment reports, receipts, manifest |
-| `docs/` | CLI, schema and interview reference |
-| `PROGRESS.md` | Milestone status and roadmap |
-| `KNOWN_ISSUES.md` | Remaining limitations |
+| `src/synthforge/catalog.py` | Registered catalog and bundle materialization |
+| `src/synthforge/sql_families.py` | Six additional seeded SQL families and Python oracles |
+| `src/synthforge/software_families.py` | Five Python repair families |
+| `src/synthforge/data_families.py` | Five ETL/report families |
+| `src/synthforge/general_scoring.py` | General executable scorers and trusted worker |
+| `src/synthforge/catalog_validation.py` | Regeneration, integrity, executable validation |
+| `src/synthforge/suite.py` | Batch admission, quarantine, manifest, overlap diagnostics |
+| `src/synthforge/contracts.py` | Versioned task lifecycle contracts retained from M2 |
+| `tests/` | 219 automated tests |
+| `examples/` | Current and legacy bundles, catalog examples |
+| `reports/` | Actual executed pilot results, test logs and environment |
+| `docs/CATALOG.md` | Family and scoring guide |
+| `docs/SCHEMA_V2.md` | Schema/migration specification |
+| `PROGRESS.md` | Verified milestone scopes and deferred requirements |
 
-Read [ARCHITECTURE.md](ARCHITECTURE.md), [RESEARCH_METHODOLOGY.md](RESEARCH_METHODOLOGY.md),
-[DATASET_CARD.md](DATASET_CARD.md), [BENCHMARK_METHODOLOGY.md](BENCHMARK_METHODOLOGY.md),
-[SECURITY.md](SECURITY.md), and [LIMITATIONS.md](LIMITATIONS.md).
+## Next milestone batch
 
-## Next milestone
-
-Milestone 3 will expand the SQL generator beyond one monthly revenue family with
-new independently scored SQL task families, deterministic edge cases and designed
-negative controls. It must preserve both supported schemas and all regression tests.
+M8–M12: task mutation, dataset versioning/deduplication, isolated Docker environments,
+deterministic baseline agent, and model-provider integrations. Secure execution must be
+implemented and verified before using real untrusted agent code. The additional three
+domains, model experiments, dashboard and research paper remain later milestones.
 
 MIT license; see LICENSE.

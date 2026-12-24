@@ -1,0 +1,648 @@
+{
+  "schema_version": "0.2",
+  "kind": "dataset_manifest",
+  "dataset_id": "synthforge.catalog.pilot",
+  "dataset_version": "0.7.0",
+  "entries": [
+    {
+      "task_id": "sf2-045b559090aaeaeea66d21cb",
+      "family_group": "analytics.customer_segments",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-27b99716b3bcb5e27f4583a3",
+      "family_group": "analytics.customer_segments",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-1255d1e937457c2fba544ee7",
+      "family_group": "analytics.customer_segments",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-07dd77908248f25b8700dc35",
+      "family_group": "analytics.customer_segments",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-16d80a816bfa1299a6eb2424",
+      "family_group": "analytics.customer_segments",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-0e1547d21d71df098cdc65e7",
+      "family_group": "analytics.customer_segments",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-893299188a1e5ca2e1390396",
+      "family_group": "analytics.customer_segments",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-9a432afbf608e2542e953021",
+      "family_group": "analytics.customer_segments",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-220ac9a4ff0b40248a97d84b",
+      "family_group": "analytics.ranked_orders",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b3925b82ab36054637d8268c",
+      "family_group": "analytics.ranked_orders",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-801f119e962052cee730a268",
+      "family_group": "analytics.ranked_orders",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-0d311717600a8ca8ab4411c2",
+      "family_group": "analytics.ranked_orders",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-4f92e26a7354554c5c7e9610",
+      "family_group": "analytics.ranked_orders",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-0ff62827d07ebd4a06223093",
+      "family_group": "analytics.ranked_orders",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-3a9980d2eb1882308533b5b7",
+      "family_group": "analytics.ranked_orders",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-184717eb8a62a93e4d125c1c",
+      "family_group": "analytics.ranked_orders",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-c542c64e595bd7249d436c6f",
+      "family_group": "analytics.payment_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-9bd0312b1cd5ef3a77d00a1c",
+      "family_group": "analytics.payment_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-cd6efb293086a73d7cc2e0b1",
+      "family_group": "analytics.payment_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-81fa894071ef8a2e2e3ac121",
+      "family_group": "analytics.payment_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-a887fdd9bedac08ee60edf12",
+      "family_group": "analytics.payment_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-0f2cf43d04c0a2e21bbe1c80",
+      "family_group": "analytics.payment_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-5ccfbbf131db4a9024a7a82c",
+      "family_group": "analytics.payment_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-1edab1215ade4e0dc4b03249",
+      "family_group": "analytics.payment_reconciliation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-85eec026fd14e470007a3802",
+      "family_group": "analytics.duplicate_events",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-0bb80ca5d3697ec92f7792e8",
+      "family_group": "analytics.duplicate_events",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d63dd7f58e99a139a14cd3b6",
+      "family_group": "analytics.duplicate_events",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-eff2db890cda6ed872601e88",
+      "family_group": "analytics.duplicate_events",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-f487e9284ad4d3401e699a1a",
+      "family_group": "analytics.duplicate_events",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-6ee0871f159222d0b91c2070",
+      "family_group": "analytics.duplicate_events",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-c7195a9e853ec499be21881e",
+      "family_group": "analytics.duplicate_events",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-a709459351f52247cbf493a7",
+      "family_group": "analytics.duplicate_events",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-dd32e2f231666b89dc558262",
+      "family_group": "analytics.running_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-fe444f93dbb7d44c3dd8b8e2",
+      "family_group": "analytics.running_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-8e2fd6b1b44624304910e69b",
+      "family_group": "analytics.running_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-6e7a53057d1e758e8dd570d1",
+      "family_group": "analytics.running_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-a1a9f7f185341c4ae8a4c9e0",
+      "family_group": "analytics.running_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-4a6838c7da23484c878583a4",
+      "family_group": "analytics.running_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-aee4782db9dbebd130296d02",
+      "family_group": "analytics.running_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-f56c4190853b2e7ad91d95f6",
+      "family_group": "analytics.running_revenue",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-5f9198e6b2dde40bdaffb88f",
+      "family_group": "analytics.regional_average",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-bdd01c7be9d37a08604bb487",
+      "family_group": "analytics.regional_average",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-8baede8c7dcea1cbcde47f32",
+      "family_group": "analytics.regional_average",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-040540da8c1214f88c6286c0",
+      "family_group": "analytics.regional_average",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-cfe794e0fc07c4c0be2df9fe",
+      "family_group": "analytics.regional_average",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-25c55887ce4825b337cd3474",
+      "family_group": "analytics.regional_average",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-27a5c8b181ab77f91c71f8b4",
+      "family_group": "analytics.regional_average",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-8897c967e291d59e7bfdfe7a",
+      "family_group": "analytics.regional_average",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-fbb7ea2163806834cbe09fd3",
+      "family_group": "software.discount_rounding",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-68ba81b0eb549dc96d2da3fd",
+      "family_group": "software.discount_rounding",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-f477ff361195be30783e31fa",
+      "family_group": "software.discount_rounding",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-c61731f377bbcc4862154bb4",
+      "family_group": "software.discount_rounding",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-70e5894267d191067bb3d40c",
+      "family_group": "software.discount_rounding",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-902d48d0e1363fd6af90fb11",
+      "family_group": "software.discount_rounding",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-bd30a329347dde65e09124f5",
+      "family_group": "software.discount_rounding",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-230749b8159519889b967f56",
+      "family_group": "software.discount_rounding",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+      "family_group": "software.pagination",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-7f0777934ade71dc7356b104",
+      "family_group": "software.pagination",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-ba3405261270324c04d29e31",
+      "family_group": "software.pagination",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-daf7d69bcd7ae44ad9769a15",
+      "family_group": "software.pagination",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-e3cf0ab9d6a5c0a1a73331a9",
+      "family_group": "software.pagination",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-61e4ae3ca67ba3ed47a06824",
+      "family_group": "software.pagination",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-e21d7a536c8a6fa6d9195248",
+      "family_group": "software.pagination",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-1229cf73cfb5d58518a16b22",
+      "family_group": "software.pagination",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-42d9ac24c778856b3ffa06a6",
+      "family_group": "software.inventory_reservation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-57f2834f2787ca69ee9d7c2c",
+      "family_group": "software.inventory_reservation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-ba38d273570dfe1d77424382",
+      "family_group": "software.inventory_reservation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-0ab8e2bcbcdf4fa911f4d7a8",
+      "family_group": "software.inventory_reservation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-f35d2309c8af04dbdfd45c69",
+      "family_group": "software.inventory_reservation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b174a03f24d27bd04476dc89",
+      "family_group": "software.inventory_reservation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d54b9c0d79a83176db043ccb",
+      "family_group": "software.inventory_reservation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-7f342ca2b140eebb4fd33b09",
+      "family_group": "software.inventory_reservation",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-cceb2c9b056fc761418b3676",
+      "family_group": "software.api_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-3337bdc7dd91cce2b6d6ce38",
+      "family_group": "software.api_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-02eb84888467c9072af8a3ca",
+      "family_group": "software.api_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-ccf47575b48562cc84067d22",
+      "family_group": "software.api_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-694e6638adc34fa9cc4d3a75",
+      "family_group": "software.api_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-afd70b2b472e0196bedcaea1",
+      "family_group": "software.api_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-daff0354c6ef4997f9e451f5",
+      "family_group": "software.api_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-e621116e9578a46eada99f9e",
+      "family_group": "software.api_response",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-28c09d45c164e2c5e6847f2d",
+      "family_group": "software.event_idempotency",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d626ae1dd1fa6c45162d760d",
+      "family_group": "software.event_idempotency",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-bd902f2894e93ab52ea8ab1c",
+      "family_group": "software.event_idempotency",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-82b4f7305b1c4f216e655797",
+      "family_group": "software.event_idempotency",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-dce1228d468b4744e54c4748",
+      "family_group": "software.event_idempotency",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-e84fd98638d580c0fd169274",
+      "family_group": "software.event_idempotency",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-c0352200cbc850edd28d2446",
+      "family_group": "software.event_idempotency",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-adef07d83b9ddf8100a986ad",
+      "family_group": "software.event_idempotency",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "family_group": "data.latest_record_dedup",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-e33de575cd17e73943cf8f61",
+      "family_group": "data.latest_record_dedup",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d9303c468f4f90cd2ea76a86",
+      "family_group": "data.latest_record_dedup",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-5f66ec9a431ee87241f9eacb",
+      "family_group": "data.latest_record_dedup",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d8c24d5bdb28252c6c9d2558",
+      "family_group": "data.latest_record_dedup",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-6b470896639e357fe379e601",
+      "family_group": "data.latest_record_dedup",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-9a1722e93fe1fb48305295e5",
+      "family_group": "data.latest_record_dedup",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-48b04c912cb080b77dbd2ca2",
+      "family_group": "data.latest_record_dedup",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-73ee5d4cc07cab7c111edd38",
+      "family_group": "data.incremental_upsert",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d806c0260f1a75bcdf2307e6",
+      "family_group": "data.incremental_upsert",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-8e523aa42577a9b0a1fd821c",
+      "family_group": "data.incremental_upsert",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-a48b1bd70b8501c43debc9d2",
+      "family_group": "data.incremental_upsert",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-1c204911973c00a4b6ce5a89",
+      "family_group": "data.incremental_upsert",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-df6bad4b175dbd68793cc203",
+      "family_group": "data.incremental_upsert",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-4a351bd333123bd2e58c030b",
+      "family_group": "data.incremental_upsert",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-824d50083894c900f52a4ab2",
+      "family_group": "data.incremental_upsert",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-5c0d33e60752fb2c7c74ed92",
+      "family_group": "data.schema_evolution",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b0bab35e71b1b751c10232ec",
+      "family_group": "data.schema_evolution",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-0c53de30f224e6ee66aacb3d",
+      "family_group": "data.schema_evolution",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-34d5a529c88428e93f629137",
+      "family_group": "data.schema_evolution",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d10c3ef2ead1ef23aeac7136",
+      "family_group": "data.schema_evolution",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d6fb0f46010520d677b37df9",
+      "family_group": "data.schema_evolution",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-0cd9de9c3e6d84b67c825ba0",
+      "family_group": "data.schema_evolution",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-079e20b4a1d65195cecabf82",
+      "family_group": "data.schema_evolution",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-146c3c66f1dbcdb63282af1e",
+      "family_group": "data.quality_quarantine",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-bea4aedf76af194cb3ec9e4a",
+      "family_group": "data.quality_quarantine",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-7faf8879770aa2d9df9d77c9",
+      "family_group": "data.quality_quarantine",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d3c783e672690ccbe352d3a4",
+      "family_group": "data.quality_quarantine",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-f7eb9353ba4f5202d7fb1727",
+      "family_group": "data.quality_quarantine",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-1d9aad99a21aff9917feb59f",
+      "family_group": "data.quality_quarantine",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-6bc5da6797bac3f24e28021c",
+      "family_group": "data.quality_quarantine",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-962b8e36e00a2e9a33b46f94",
+      "family_group": "data.quality_quarantine",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-a67dd999767100a038af2027",
+      "family_group": "data.reconciliation_report",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-21deceb783b14ad2994d2cff",
+      "family_group": "data.reconciliation_report",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b59d03b75566d3343b38ddd4",
+      "family_group": "data.reconciliation_report",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-86c2e427571e655cee15828f",
+      "family_group": "data.reconciliation_report",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-ac72dab246a00a7ef35c623b",
+      "family_group": "data.reconciliation_report",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-c16b3d31dc619a3714e11b50",
+      "family_group": "data.reconciliation_report",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-068da13f100cafa7bd93fd61",
+      "family_group": "data.reconciliation_report",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-6aea1097180e8269f4514887",
+      "family_group": "data.reconciliation_report",
+      "split": "pilot"
+    }
+  ]
+}

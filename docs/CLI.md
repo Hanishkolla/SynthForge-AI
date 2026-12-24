@@ -1,46 +1,36 @@
-# Command-line contract — v0.2
+# CLI reference — v0.7.0
 
-The CLI prints JSON on stdout for ordinary outcomes; operational errors on stderr.
-Exit codes: 0 success, 1 task validation/score/control failure, 2 invalid input or
-operational error. The command line detects bundle schema version before validation
-and scoring, and refuses unknown/missing/mismatched versions.
+Commands print JSON to stdout. Exit codes: 0 successful, 1 validation/score/control
+failure, 2 invalid operational input. Use fresh output paths.
 
 | Command | Input | Output |
 |---|---|---|
-| generate | --seed [--month, --random-orders] or --config; --output | Task ID, schema version and bundle path |
-| validate | bundle, optional --report | Structured acceptance/validation checks; v2 digest-bound receipt |
-| score | bundle, --sql-file | passed, score, reason |
-| schema | public/private/receipt/config/dataset, optional --schema-version | JSON Schema |
-| migrate | v0.1 source, --output | New v0.2 task ID and path |
-| validate-manifest | manifest JSON | Structural/split check result |
-| pilot | --count (1–100), --output, optional --schema-version | Summary and raw report; v2 receipts + manifest on accepted run |
-| compatibility | --count (1–100), --output | Version migration parity report |
+| catalog | none | 17 registered families and submission kinds |
+| generate | --seed --family (optional), --output; original pilot also --config | Task ID/schema/bundle |
+| validate | bundle, optional --report | Checks and receipt (current schema) |
+| score | bundle, one of --sql-file, --python-file, --json-file | Score, pass status, points/cases on catalog |
+| suite | --count-per-family, --seed-start, repeated --family, --output | Catalog report, manifest, accepted/quarantine bundles, receipts |
+| schema | public/private/receipt/config/dataset; --schema-version | JSON Schema |
+| migrate | legacy v0.1 bundle, --output | Validated non-destructive upgraded bundle |
+| validate-manifest | manifest JSON | Structural and within-manifest split result |
+| pilot | --count, --output, --schema-version | Original SQL pilot report |
+| compatibility | --count, --output | Original pilot v0.1/v0.2 migration parity |
 
-Default schema is v0.2 on generate, schema and pilot. Legacy variants:
+Explicit --trusted-python required for Python scoring. It is not security isolation.
+Only run your personally trusted local submissions; never autonomous code. Scoring
+first validates the source bundle. The JSON report family uses --json-file and SQL
+families use --sql-file. The original SQL pilot accepts --month / --random-orders and
+--schema-version 0.1. New family generators use seed-only configuration; no silent
+conversion of legacy config. --config is the original v0.2 pilot JSON config.
+
+Examples:
 ```bash
-python -m synthforge generate --seed 7 --schema-version 0.1 --output runs/legacy
-python -m synthforge validate runs/legacy
-python -m synthforge migrate runs/legacy --output runs/current
-python -m synthforge schema public --schema-version 0.1
-python -m synthforge pilot --schema-version 0.1 --count 24 --output runs/legacy-pilot
+python -m synthforge catalog
+python -m synthforge generate --seed 8 --family data.schema_evolution --output runs/etl
+python -m synthforge validate runs/etl --report runs/etl-receipt.json
+python -m synthforge score runs/etl --python-file runs/etl/private/reference.py --trusted-python
+python -m synthforge suite --count-per-family 8 --output runs/catalog
+python -m synthforge validate-manifest runs/catalog/dataset-manifest.json
 ```
 
-Current version:
-```bash
-python -m synthforge generate --config examples/pilot-config-v2.json --output runs/current
-python -m synthforge validate runs/current --report runs/receipt.json
-python -m synthforge score runs/current --sql-file examples/solution.sql
-python -m synthforge schema private
-python -m synthforge pilot --count 24 --output runs/pilot
-python -m synthforge validate-manifest runs/pilot/dataset-manifest.json
-python -m synthforge compatibility --count 24 --output runs/compatibility
-```
-
-Do not combine --config with individual generation flags. Fresh output directories
-and receipt file paths are required; validation receipts must be outside bundles.
-The manifest validator checks supplied dataset structure and family assignments,
-not physical bundle acceptance or global leakage. The pilot writes its manifest
-only if all validation/reference/control checks succeed.
-
-Validation, migration, scoring, receipt and dataset commands are researcher-facing,
-not agent tools. No REST endpoints exist yet.
+For current/legacy schema contracts and migration see SCHEMA_V2.md. No REST API exists.

@@ -1,0 +1,114 @@
+{
+  "schema_version": "0.2",
+  "kind": "public_task",
+  "task_id": "sf2-c542c64e595bd7249d436c6f",
+  "domain": "data_analytics",
+  "subdomain": "sql_analytics",
+  "family": "analytics.payment_reconciliation",
+  "title": "Reconcile payments against paid orders",
+  "professional_context": "Retail analytics team preparing auditable reports.",
+  "instructions": "For paid orders only, sum all payments; missing payments count as zero. Report mismatches, including overpayments. Return order_id, expected_cents, paid_cents and signed difference_cents (expected minus paid), sorted by order_id.",
+  "artifacts": [
+    {
+      "path": "customers.csv",
+      "role": "input",
+      "media_type": "text/csv",
+      "sha256": "40fe54f8348bccbe3c0b533f91fb983dee7224865286847c963002928deec000",
+      "size_bytes": 63
+    },
+    {
+      "path": "database.sqlite",
+      "role": "environment",
+      "media_type": "application/vnd.sqlite3",
+      "sha256": "605c6fc7b76fb47ea525707bd860f446beb850a86fcc74bebc0fc74d74e89fe3",
+      "size_bytes": 20480
+    },
+    {
+      "path": "events.csv",
+      "role": "input",
+      "media_type": "text/csv",
+      "sha256": "dd1b9b03920eef4e375ba6949d6f72ae77ff7597f9ae9e11f7f8f647344f881a",
+      "size_bytes": 147
+    },
+    {
+      "path": "orders.csv",
+      "role": "input",
+      "media_type": "text/csv",
+      "sha256": "97b38b3d7b0bb87db3b4e7854ca5c2cf492bbec5c1a86ad2818e0c9afbedaefa",
+      "size_bytes": 476
+    },
+    {
+      "path": "payments.csv",
+      "role": "input",
+      "media_type": "text/csv",
+      "sha256": "74cc195678ddd3de735e2740f229f7d284e88b80929749e93d4951cc570f2d1e",
+      "size_bytes": 164
+    },
+    {
+      "path": "schema.json",
+      "role": "supporting_material",
+      "media_type": "application/json",
+      "sha256": "d21a5c3b43f810f72f5c4c880a8592e76a1f3aaa2fdc6cf7be137d20a1215f41",
+      "size_bytes": 437
+    }
+  ],
+  "initial_environment": [
+    "customers.csv",
+    "database.sqlite",
+    "events.csv",
+    "orders.csv",
+    "payments.csv"
+  ],
+  "available_tools": [
+    {
+      "name": "sqlite_select",
+      "description": "Read-only query against supplied SQLite database"
+    },
+    {
+      "name": "csv_inspection",
+      "description": "Inspect public CSV and schema.json"
+    }
+  ],
+  "constraints": [
+    "Read-only SQL",
+    "Use exact column names and ordering",
+    "Amounts are integer cents unless numeric average requested"
+  ],
+  "public_tests": [],
+  "expected_output": {
+    "kind": "sql_rows",
+    "description": "Exact ordered SQL rows; numeric averages use 1e-9 tolerance.",
+    "columns": [
+      {
+        "name": "order_id",
+        "data_type": "integer"
+      },
+      {
+        "name": "expected_cents",
+        "data_type": "integer"
+      },
+      {
+        "name": "paid_cents",
+        "data_type": "integer"
+      },
+      {
+        "name": "difference_cents",
+        "data_type": "integer"
+      }
+    ],
+    "ordered": true
+  },
+  "difficulty": {
+    "level": 3,
+    "calibration": "heuristic",
+    "evidence_ref": null
+  },
+  "resource_budget": {
+    "wall_time_ms": 1000,
+    "max_tool_calls": 1,
+    "max_input_bytes": 16384,
+    "max_result_rows": 100,
+    "max_memory_mib": null,
+    "max_tokens": null
+  }
+}

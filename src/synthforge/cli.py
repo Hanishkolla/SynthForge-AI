@@ -8,6 +8,10 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .compatibility import run_compatibility
+from .catalog import ALL_FAMILIES, CATALOG_FAMILIES, generate_family, list_families
+from .catalog_validation import is_catalog_bundle, validate_catalog, score_catalog
+from .suite import run_suite
+from .schema import FAMILY
 from .contracts import (
     DatasetManifest, PilotConfiguration, PrivateEvaluatorV2, PublicTaskV2,
     ValidationReceipt, default_pilot_config,
@@ -27,6 +31,8 @@ def emit(value: dict) -> None:
 
 
 def validate_any(bundle: Path) -> ValidationReport | ValidationReceipt:
+    if is_catalog_bundle(bundle):
+        return validate_catalog(bundle)
     try:
         version = bundle_version(bundle)
     except (OSError, ValueError, RecursionError):
@@ -49,6 +55,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     gen = sub.add_parser("generate", help="generate a deterministic task bundle (default v0.2)")
     gen.add_argument("--seed", type=int)
+    gen.add_argument("--family", choices=ALL_FAMILIES, help="registered task family (default original SQL pilot)")
     gen.add_argument("--month")
     gen.add_argument("--random-orders", type=int)
     gen.add_argument("--schema-version", choices=["0.1", "0.2"])
@@ -59,7 +66,11 @@ def main(argv: list[str] | None = None) -> int:
     val.add_argument("--report", type=Path, help="save a new researcher-only validation report")
     score = sub.add_parser("score", help="validate bundle and score a locally authored SQL file")
     score.add_argument("bundle", type=Path)
-    score.add_argument("--sql-file", type=Path, required=True)
+    submission = score.add_mutually_exclusive_group(required=True)
+    submission.add_argument("--sql-file", type=Path)
+    submission.add_argument("--python-file", type=Path)
+    submission.add_argument("--json-file", type=Path)
+    score.add_argument("--trusted-python", action="store_true", help="allow ONLY personally trusted local candidate code; not a sandbox")
     schema = sub.add_parser("schema", help="export a JSON Schema (default v0.2)")
     schema.add_argument("visibility", choices=["public", "private", "receipt", "config", "dataset"])
     schema.add_argument("--schema-version", choices=["0.1", "0.2"], default="0.2")
@@ -75,23 +86,34 @@ def main(argv: list[str] | None = None) -> int:
     compatibility.add_argument("--count", type=int, default=24)
     manifest = sub.add_parser("validate-manifest", help="check dataset manifest split invariants")
     manifest.add_argument("manifest", type=Path)
+    sub.add_parser("catalog", help="list all implemented task families and submission kinds")
+    suite = sub.add_parser("suite", help="generate, validate, admit or quarantine catalog tasks")
+    suite.add_argument("--count-per-family", type=int, default=8)
+    suite.add_argument("--seed-start", type=int, default=0)
+    suite.add_argument("--family", action="append", choices=CATALOG_FAMILIES)
+    suite.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
             if args.config:
-                if any(x is not None for x in (args.seed, args.month, args.random_orders, args.schema_version)):
+                if any(x is not None for x in (args.seed, args.month, args.random_orders, args.schema_version, args.family)):
                     raise ValueError("--config cannot be combined with generation flags")
                 config = model_json(args.config, PilotConfiguration)
                 task = generate_v2(config, args.output)
             else:
                 if args.seed is None:
                     raise ValueError("--seed or --config is required")
-                generation = GenerationConfig(
-                    seed=args.seed, month=args.month if args.month is not None else "2025-01",
-                    random_orders=args.random_orders if args.random_orders is not None else 24,
-                )
-                task = (generate(generation, args.output) if args.schema_version == "0.1"
-                        else generate_v2(default_pilot_config(generation), args.output))
+                if args.family and args.family != FAMILY:
+                    if args.schema_version == "0.1" or args.month is not None or args.random_orders is not None:
+                        raise ValueError("catalog families require v0.2 and use seed-only generator parameters")
+                    task = generate_family(args.family, args.seed, args.output)
+                else:
+                    generation = GenerationConfig(
+                        seed=args.seed, month=args.month if args.month is not None else "2025-01",
+                        random_orders=args.random_orders if args.random_orders is not None else 24,
+                    )
+                    task = (generate(generation, args.output) if args.schema_version == "0.1"
+                            else generate_v2(default_pilot_config(generation), args.output))
             emit({"task_id": task.task_id, "schema_version": task.schema_version,
                   "bundle": str(args.output), "public": str(args.output / "public")})
             return 0
@@ -106,16 +128,23 @@ def main(argv: list[str] | None = None) -> int:
             if not report.accepted:
                 emit({"passed": False, "reason": "bundle failed validation"})
                 return 1
-            if (not args.sql_file.is_file() or args.sql_file.is_symlink()
-                    or args.sql_file.stat().st_size > 16_384):
-                raise ValueError("candidate SQL file missing, symlinked or too large")
-            sql = args.sql_file.read_text(encoding="utf-8")
-            if isinstance(report, ValidationReceipt):
+            path = args.sql_file or args.python_file or args.json_file
+            kind = "sql" if args.sql_file else "python" if args.python_file else "json"
+            if kind == "python" and not args.trusted_python:
+                raise ValueError("Python scoring requires --trusted-python; never run untrusted agent code")
+            if not path.is_file() or path.is_symlink() or path.stat().st_size > 16_384:
+                raise ValueError("candidate file missing, symlinked or too large")
+            candidate = path.read_text(encoding="utf-8")
+            if is_catalog_bundle(args.bundle):
+                result = score_catalog(args.bundle, candidate, kind, trusted_python=args.trusted_python)
+            elif kind != "sql":
+                raise ValueError("legacy pilot requires SQL file")
+            elif isinstance(report, ValidationReceipt):
                 task, evaluator = load_v2(args.bundle)
-                result = score_v2(args.bundle, sql, task, evaluator)
+                result = score_v2(args.bundle, candidate, task, evaluator)
             else:
                 task, evaluator = load_bundle(args.bundle)
-                result = score_sql(args.bundle / "public/database.sqlite", sql, task, evaluator)
+                result = score_sql(args.bundle / "public/database.sqlite", candidate, task, evaluator)
             emit(asdict(result))
             return 0 if result.passed else 1
         if args.command == "schema":
@@ -140,6 +169,16 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "compatibility":
             report_dict = run_compatibility(args.output, args.count)
             emit({k: v for k, v in report_dict.items() if k != "runs"})
+            return 0 if report_dict["all_expected"] else 1
+        if args.command == "catalog":
+            emit({"families": list_families(), "count": len(ALL_FAMILIES)})
+            return 0
+        if args.command == "suite":
+            if not 1 <= args.count_per_family <= 100:
+                raise ValueError("count per family must be 1–100")
+            families = tuple(args.family) if args.family else CATALOG_FAMILIES
+            report_dict = run_suite(args.output,families,tuple(range(args.seed_start,args.seed_start+args.count_per_family)))
+            emit({k:v for k,v in report_dict.items() if k!="runs"})
             return 0 if report_dict["all_expected"] else 1
         if args.command == "validate-manifest":
             dataset = model_json(args.manifest, DatasetManifest)

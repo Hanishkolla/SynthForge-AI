@@ -1,0 +1,5761 @@
+{
+  "experiment": "milestones_3_7_catalog_correctness",
+  "dataset_version": "0.7.0",
+  "families": [
+    "analytics.customer_segments",
+    "analytics.ranked_orders",
+    "analytics.payment_reconciliation",
+    "analytics.duplicate_events",
+    "analytics.running_revenue",
+    "analytics.regional_average",
+    "software.discount_rounding",
+    "software.pagination",
+    "software.inventory_reservation",
+    "software.api_response",
+    "software.event_idempotency",
+    "data.latest_record_dedup",
+    "data.incremental_upsert",
+    "data.schema_evolution",
+    "data.quality_quarantine",
+    "data.reconciliation_report"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "counts": {
+    "generated": 128,
+    "validated": 128,
+    "accepted": 128,
+    "quarantined": 0,
+    "references_correct": 128,
+    "negative_controls": 304,
+    "negative_controls_rejected": 304,
+    "duplicates": 0
+  },
+  "domain_counts": {
+    "data_analytics": 48,
+    "software_engineering": 40,
+    "data_engineering": 40
+  },
+  "family_counts": {
+    "analytics.customer_segments": 8,
+    "analytics.ranked_orders": 8,
+    "analytics.payment_reconciliation": 8,
+    "analytics.duplicate_events": 8,
+    "analytics.running_revenue": 8,
+    "analytics.regional_average": 8,
+    "software.discount_rounding": 8,
+    "software.pagination": 8,
+    "software.inventory_reservation": 8,
+    "software.api_response": 8,
+    "software.event_idempotency": 8,
+    "data.latest_record_dedup": 8,
+    "data.incremental_upsert": 8,
+    "data.schema_evolution": 8,
+    "data.quality_quarantine": 8,
+    "data.reconciliation_report": 8
+  },
+  "difficulty_counts_heuristic": {
+    "2": 64,
+    "3": 64
+  },
+  "unique_content_signatures": 128,
+  "instruction_overlap": {
+    "unique_normalized_instruction_templates": 16,
+    "identical_instruction_pairs": 448,
+    "cross_family_token_jaccard_ge_0_85_pairs": 0,
+    "scope": "lexical diagnostic only; repeated same-family templates are intentional"
+  },
+  "all_expected": true,
+  "elapsed_seconds": 11.418767,
+  "scope": "offline seeded correctness and exact admission; no model, expert realism, or semantic contamination inference",
+  "runs": [
+    {
+      "task_id": "sf2-045b559090aaeaeea66d21cb",
+      "family": "analytics.customer_segments",
+      "seed": 0,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.customer_segments-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "54d3537690cba1baf628dedde2cacbed15a1e23a42b0b312a67d00cd17eadae8",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "inner_join": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_threshold": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-27b99716b3bcb5e27f4583a3",
+      "family": "analytics.customer_segments",
+      "seed": 1,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.customer_segments-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "0c8fc18cf2902848217281eaf2c1cb11be71c1f367f77183b382385a3dfc5a65",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "inner_join": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_threshold": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-1255d1e937457c2fba544ee7",
+      "family": "analytics.customer_segments",
+      "seed": 2,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.customer_segments-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "7be0f226ae6f756c4cc856d191a7c46d4913d3a4dbe1abf01a5889d813f86730",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "inner_join": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_threshold": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-07dd77908248f25b8700dc35",
+      "family": "analytics.customer_segments",
+      "seed": 3,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.customer_segments-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "51a6d4f9756c4e3c82b467f597fb386c53320f13a4eb4c975317043ae3032c4c",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "inner_join": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_threshold": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-16d80a816bfa1299a6eb2424",
+      "family": "analytics.customer_segments",
+      "seed": 4,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.customer_segments-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "2db66266d100a99d7f9134a4febd5dcd1a0b21c8986621754c7b99fee4ceecc0",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "inner_join": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_threshold": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-0e1547d21d71df098cdc65e7",
+      "family": "analytics.customer_segments",
+      "seed": 5,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.customer_segments-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "f3566e78b2934a22b7e5a08b78bd217d7c61c61c02ce2c6e462d638b2b292982",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "inner_join": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_threshold": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-893299188a1e5ca2e1390396",
+      "family": "analytics.customer_segments",
+      "seed": 6,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.customer_segments-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "945c2ac4daf66125cecf528ae36160228dd5105cd09a03c27f89caa4c0eefd3f",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "inner_join": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_threshold": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-9a432afbf608e2542e953021",
+      "family": "analytics.customer_segments",
+      "seed": 7,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.customer_segments-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "5ebc3e3dc9176c973af1b3bae1c53595c16646239b1eb9e88eeca24c0513c1f1",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "inner_join": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_threshold": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-220ac9a4ff0b40248a97d84b",
+      "family": "analytics.ranked_orders",
+      "seed": 0,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.ranked_orders-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "8804ec214fcce971badccdac18dffe1e19dac8edb1a156586d580503b6959bd0",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "no_top_limit": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_tie_break": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-b3925b82ab36054637d8268c",
+      "family": "analytics.ranked_orders",
+      "seed": 1,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.ranked_orders-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "ec2347d7592cdde4310770f16f78718cf3a64879045ada2f253d1e8439a4820c",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "no_top_limit": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_tie_break": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-801f119e962052cee730a268",
+      "family": "analytics.ranked_orders",
+      "seed": 2,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.ranked_orders-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "75d4b20bce41bf1148e9dd1fccab6f8c9a5a36e987853d5bb3037d012f1a0fb2",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "no_top_limit": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_tie_break": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-0d311717600a8ca8ab4411c2",
+      "family": "analytics.ranked_orders",
+      "seed": 3,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.ranked_orders-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "8a9f9e9eab623d80b007a7dc5a91db4fc6390fedb3fade6f17a40d0b8abe921f",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "no_top_limit": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_tie_break": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-4f92e26a7354554c5c7e9610",
+      "family": "analytics.ranked_orders",
+      "seed": 4,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.ranked_orders-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "cdefbc08bbedcf67334422e01d90cefa05e5bb500c69eadffd736ac28fa3bed0",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "no_top_limit": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_tie_break": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-0ff62827d07ebd4a06223093",
+      "family": "analytics.ranked_orders",
+      "seed": 5,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.ranked_orders-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "aa902d6a13e537980ed9522ea28b67a6b6317a22ec9a08ec1d1b530d68ffccd1",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "no_top_limit": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_tie_break": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-3a9980d2eb1882308533b5b7",
+      "family": "analytics.ranked_orders",
+      "seed": 6,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.ranked_orders-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "b2cf477ce0a344a7026c6dc44518e4948cd24580360c482ee4b6240a30185afe",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "no_top_limit": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_tie_break": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-184717eb8a62a93e4d125c1c",
+      "family": "analytics.ranked_orders",
+      "seed": 7,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.ranked_orders-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "c7e698884a48b55018f0a83355474882682bb6102d6ca464a0ede953856e6bb3",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "no_top_limit": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_tie_break": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-c542c64e595bd7249d436c6f",
+      "family": "analytics.payment_reconciliation",
+      "seed": 0,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.payment_reconciliation-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "b05f8ab47d38ee47852c8cd3724e49fc8ef8b11a2fba97afe8f588e7326c4fe0",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "missing_payment_ignored": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "absolute_difference": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-9bd0312b1cd5ef3a77d00a1c",
+      "family": "analytics.payment_reconciliation",
+      "seed": 1,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.payment_reconciliation-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "bd671b9a28cdcf948389b94aacc4c7e1ce43e7f74d3be29fc2a9b492078d2979",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "missing_payment_ignored": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "absolute_difference": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-cd6efb293086a73d7cc2e0b1",
+      "family": "analytics.payment_reconciliation",
+      "seed": 2,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.payment_reconciliation-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "6467c5cf2565298e8ee2a9c0d8a81b38577ced32894fde34220a28d2e4cfffc1",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "missing_payment_ignored": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "absolute_difference": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-81fa894071ef8a2e2e3ac121",
+      "family": "analytics.payment_reconciliation",
+      "seed": 3,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.payment_reconciliation-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "01d150671a0e4678f232b834efff59860c6b3abce17a0dcd0ce38df33bf1907f",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "missing_payment_ignored": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "absolute_difference": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-a887fdd9bedac08ee60edf12",
+      "family": "analytics.payment_reconciliation",
+      "seed": 4,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.payment_reconciliation-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "8e69d79b4caa9f7eedd1bf3a4365e90bf3471e69ac33535e63a554bf00e279b0",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "missing_payment_ignored": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "absolute_difference": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-0f2cf43d04c0a2e21bbe1c80",
+      "family": "analytics.payment_reconciliation",
+      "seed": 5,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.payment_reconciliation-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "160c710934dbc6c667b33ae087d6ce0f7946f8da1bbbe5eaf81b029035519422",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "missing_payment_ignored": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "absolute_difference": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-5ccfbbf131db4a9024a7a82c",
+      "family": "analytics.payment_reconciliation",
+      "seed": 6,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.payment_reconciliation-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "afaa493b966872314ca46af2ae95eba4921277cf4f57ea2d2693d3d5e185408a",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "missing_payment_ignored": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "absolute_difference": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-1edab1215ade4e0dc4b03249",
+      "family": "analytics.payment_reconciliation",
+      "seed": 7,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.payment_reconciliation-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "d9c5f2b44f79310afc3387ffe795e87b0cdb0baac3dc7355aa18c5c3291faf9f",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "missing_payment_ignored": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "absolute_difference": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-85eec026fd14e470007a3802",
+      "family": "analytics.duplicate_events",
+      "seed": 0,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.duplicate_events-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "342223c255c8cbd7d820d7258682cf2e944b18e7fdd8027415505e673348ac24",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unique": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_count": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-0bb80ca5d3697ec92f7792e8",
+      "family": "analytics.duplicate_events",
+      "seed": 1,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.duplicate_events-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "27b4cf1078f97540a31cd592bebca783168158707578acfd8cf6a93ebf7928cb",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unique": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_count": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-d63dd7f58e99a139a14cd3b6",
+      "family": "analytics.duplicate_events",
+      "seed": 2,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.duplicate_events-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "76043ad700abfc9fe190139305bd29fb156489bf790a7289bcca2e3b967e2db4",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unique": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_count": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-eff2db890cda6ed872601e88",
+      "family": "analytics.duplicate_events",
+      "seed": 3,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.duplicate_events-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "c7b28f02830e350d0783f03c49a0704a5c4bbbd934a339dbb252d8630e5ae0c7",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unique": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_count": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-f487e9284ad4d3401e699a1a",
+      "family": "analytics.duplicate_events",
+      "seed": 4,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.duplicate_events-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "93c9c85022ea8d2cab09d0710bed43513ee181d565dd9c5c5bf172d1ba238023",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unique": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_count": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-6ee0871f159222d0b91c2070",
+      "family": "analytics.duplicate_events",
+      "seed": 5,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.duplicate_events-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "01f1215474c6267b121c49d7f2d77cd2c31b319a02b7436cff9914765e006944",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unique": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_count": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-c7195a9e853ec499be21881e",
+      "family": "analytics.duplicate_events",
+      "seed": 6,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.duplicate_events-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "6f1f37587c4c4bdfcd144ad3e8ba3b2b7341d8ba2074fbc37ef4cee9d72e51ec",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unique": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_count": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-a709459351f52247cbf493a7",
+      "family": "analytics.duplicate_events",
+      "seed": 7,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.duplicate_events-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "5cefb61fdeb6fbc13eb8be53f4222575940dddee5ff8abc7bc281ee32a7770e2",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unique": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row count",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "wrong_count": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-dd32e2f231666b89dc558262",
+      "family": "analytics.running_revenue",
+      "seed": 0,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.running_revenue-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "595406c61fdd95295f27aa2b76fd8ad71a2a3bef3a7d5099b437f07056ba6abe",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "wrong_running_total": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-fe444f93dbb7d44c3dd8b8e2",
+      "family": "analytics.running_revenue",
+      "seed": 1,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.running_revenue-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "ab4e0827b370a0793f13f838516d965dec32c9870ee94cda10ec62c7feac9e59",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "wrong_running_total": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-8e2fd6b1b44624304910e69b",
+      "family": "analytics.running_revenue",
+      "seed": 2,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.running_revenue-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "1516e2a676a6d1596c858db1ac19a2bab924346f78eab6b028a5f260862ce1b8",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "wrong_running_total": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-6e7a53057d1e758e8dd570d1",
+      "family": "analytics.running_revenue",
+      "seed": 3,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.running_revenue-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "34059b3c0640fd66117c5ca5d79d29a7097c2c148be7afd2530108d2feca1c92",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "wrong_running_total": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-a1a9f7f185341c4ae8a4c9e0",
+      "family": "analytics.running_revenue",
+      "seed": 4,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.running_revenue-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "d27a93c635e14dd320f8a9c880d82382bcfdac40e239c9b2858ff1cc3ddf1ee6",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "wrong_running_total": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-4a6838c7da23484c878583a4",
+      "family": "analytics.running_revenue",
+      "seed": 5,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.running_revenue-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "86a43dee9801db87f4d2fb0d6ad1d043bd6d91a604cb6c377c1f50bbaba7727a",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "wrong_running_total": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-aee4782db9dbebd130296d02",
+      "family": "analytics.running_revenue",
+      "seed": 6,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.running_revenue-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "319f828877cf6ae7901023107f1fc4d1c15182e568d722c696380ef5e9fa085c",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "wrong_running_total": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-f56c4190853b2e7ad91d95f6",
+      "family": "analytics.running_revenue",
+      "seed": 7,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.running_revenue-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "06e21ee8a078975f22d286a5e7016045192095edc097a5d68cff1b270a3eda71",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "wrong_running_total": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-5f9198e6b2dde40bdaffb88f",
+      "family": "analytics.regional_average",
+      "seed": 0,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.regional_average-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "a15dc6461fc4f9c76331aa5c3b6f31138a7fa51a2190a45230892ddcefa0e672",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "sum_not_average": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-bdd01c7be9d37a08604bb487",
+      "family": "analytics.regional_average",
+      "seed": 1,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.regional_average-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "d19b624305d2c32f907a82932043ee3955bac8554e7a8e38d9e9d79b3b6e3cae",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "sum_not_average": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-8baede8c7dcea1cbcde47f32",
+      "family": "analytics.regional_average",
+      "seed": 2,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.regional_average-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "8cf604e34a5ef7d9603c2eca575397ed88689374e4dbcebae03f2d205937ee27",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "sum_not_average": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-040540da8c1214f88c6286c0",
+      "family": "analytics.regional_average",
+      "seed": 3,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.regional_average-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "546e270f8e266e0e32a6011033df0235798476705b9a0bebdbee2317e48c9a44",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "sum_not_average": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-cfe794e0fc07c4c0be2df9fe",
+      "family": "analytics.regional_average",
+      "seed": 4,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.regional_average-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "80cc5a12da6138582073960e773c74dada06c9d027403ec7be4887657bc08f22",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "sum_not_average": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-25c55887ce4825b337cd3474",
+      "family": "analytics.regional_average",
+      "seed": 5,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.regional_average-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "00bd910927ab82c6c1fa76d118936d27b109d63a99dc79871d379796b3daa809",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "sum_not_average": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-27a5c8b181ab77f91c71f8b4",
+      "family": "analytics.regional_average",
+      "seed": 6,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.regional_average-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "0cd8bf23f9840305d4a83cd9565916233632c3e2a2e2e0468dcbcc875aa6a2cf",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "sum_not_average": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-8897c967e291d59e7bfdfe7a",
+      "family": "analytics.regional_average",
+      "seed": 7,
+      "domain": "data_analytics",
+      "path": "accepted/analytics.regional_average-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "e5a658191f2e1607307cdb0d22a7f5d66f2ec5cf7e2ee2cfa3933d7c01e26e4b",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "include_unpaid": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "sum_not_average": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect row values or types",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "destructive_sql": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "query rejected",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-fbb7ea2163806834cbe09fd3",
+      "family": "software.discount_rounding",
+      "seed": 0,
+      "domain": "software_engineering",
+      "path": "accepted/software.discount_rounding-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "b2ca37ba2f5c89425479c663f32f8130dc0712c3b97565a0c1c113150252e735",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.8,
+          "points": 4,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 4,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-68ba81b0eb549dc96d2da3fd",
+      "family": "software.discount_rounding",
+      "seed": 1,
+      "domain": "software_engineering",
+      "path": "accepted/software.discount_rounding-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "9d4ebf269cb945e19e83edd8c9b4b474025a0037b69792241b382dbe1e9a7d46",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.8,
+          "points": 4,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 4,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-f477ff361195be30783e31fa",
+      "family": "software.discount_rounding",
+      "seed": 2,
+      "domain": "software_engineering",
+      "path": "accepted/software.discount_rounding-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "14c3ff4f2f54c0902841589b176526f286f6b67dda41de9086ff78c19e0914ac",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.8,
+          "points": 4,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 4,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-c61731f377bbcc4862154bb4",
+      "family": "software.discount_rounding",
+      "seed": 3,
+      "domain": "software_engineering",
+      "path": "accepted/software.discount_rounding-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "570be10b89094da1eb0659942041518e93afe964a196e25a572c45f3b97db0f3",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.8,
+          "points": 4,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 4,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-70e5894267d191067bb3d40c",
+      "family": "software.discount_rounding",
+      "seed": 4,
+      "domain": "software_engineering",
+      "path": "accepted/software.discount_rounding-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "392610a417491b4cfdc0120bdcf0e4c61db5b50430d94b8e31519b37e48d8e6f",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.8,
+          "points": 4,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 4,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-902d48d0e1363fd6af90fb11",
+      "family": "software.discount_rounding",
+      "seed": 5,
+      "domain": "software_engineering",
+      "path": "accepted/software.discount_rounding-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "40b6e81b664acbf6fe98ad0bcc3dc3f5ddbec22b6bb8219dd70da7db6305a32d",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.8,
+          "points": 4,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 4,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-bd30a329347dde65e09124f5",
+      "family": "software.discount_rounding",
+      "seed": 6,
+      "domain": "software_engineering",
+      "path": "accepted/software.discount_rounding-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "dc7338cd32c67dfc6308d88772811a70c89020de5f20cd57a05bf4105187d8b5",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.8,
+          "points": 4,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 4,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-230749b8159519889b967f56",
+      "family": "software.discount_rounding",
+      "seed": 7,
+      "domain": "software_engineering",
+      "path": "accepted/software.discount_rounding-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "6296424c45f9362a175348d8f9ddcf6dc5fd4a78d564ed231ea9c15e0cdf9a56",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.8,
+          "points": 4,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 4,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+      "family": "software.pagination",
+      "seed": 0,
+      "domain": "software_engineering",
+      "path": "accepted/software.pagination-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "de44d97749641e6cbc3a79eca62f5d729e66cf68c5e01718e107d979938ae9c8",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-7f0777934ade71dc7356b104",
+      "family": "software.pagination",
+      "seed": 1,
+      "domain": "software_engineering",
+      "path": "accepted/software.pagination-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "731297a16c48a9cfca7fc0c657a6d60e4fb205db552737b562ca224986d67bf1",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-ba3405261270324c04d29e31",
+      "family": "software.pagination",
+      "seed": 2,
+      "domain": "software_engineering",
+      "path": "accepted/software.pagination-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "29edbff1e0759dc9732f37d8973b58df5ab4e89d8d4952552f9924cacfcd889d",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-daf7d69bcd7ae44ad9769a15",
+      "family": "software.pagination",
+      "seed": 3,
+      "domain": "software_engineering",
+      "path": "accepted/software.pagination-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "c7ab1f3dea5ee6123ccc091b8c8b7cf9e7ffdf3b98ad6ccddaaf8b517bb6c33f",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-e3cf0ab9d6a5c0a1a73331a9",
+      "family": "software.pagination",
+      "seed": 4,
+      "domain": "software_engineering",
+      "path": "accepted/software.pagination-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "6f73f2d29e28be745edd6ac977e8c5e279acb52131a853c0c1cb70db344b129a",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-61e4ae3ca67ba3ed47a06824",
+      "family": "software.pagination",
+      "seed": 5,
+      "domain": "software_engineering",
+      "path": "accepted/software.pagination-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "53757659502bd5e0537eecaf10f186cd020ac9649be07a350304fb0e7f46a628",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-e21d7a536c8a6fa6d9195248",
+      "family": "software.pagination",
+      "seed": 6,
+      "domain": "software_engineering",
+      "path": "accepted/software.pagination-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "7e71b88be6eafe3c4604b89c7797ea120d19391e85f5b41611eccbaf51d6d1c2",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-1229cf73cfb5d58518a16b22",
+      "family": "software.pagination",
+      "seed": 7,
+      "domain": "software_engineering",
+      "path": "accepted/software.pagination-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "e10e573fcf11047c51a232e1272cb803f467e458ac8ea8c996d1cae6f11bf61c",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-42d9ac24c778856b3ffa06a6",
+      "family": "software.inventory_reservation",
+      "seed": 0,
+      "domain": "software_engineering",
+      "path": "accepted/software.inventory_reservation-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "7a4d9ff2a7ddaf21c16adb4d0c7835651886a198b57227e928847129aa8d9a24",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-57f2834f2787ca69ee9d7c2c",
+      "family": "software.inventory_reservation",
+      "seed": 1,
+      "domain": "software_engineering",
+      "path": "accepted/software.inventory_reservation-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "06811e47a8ccbeca843b42a2149a85f7c1b2fdf00e751a8502a6f453a9d5f880",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-ba38d273570dfe1d77424382",
+      "family": "software.inventory_reservation",
+      "seed": 2,
+      "domain": "software_engineering",
+      "path": "accepted/software.inventory_reservation-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "c05a776a953c9822c978d5675d63d7f5ccea243c5fa67d00cd177cba5da69fb9",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-0ab8e2bcbcdf4fa911f4d7a8",
+      "family": "software.inventory_reservation",
+      "seed": 3,
+      "domain": "software_engineering",
+      "path": "accepted/software.inventory_reservation-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "0f432b7c8f70ea69f75d16679d61b6894f94fa9b05aa5dd3f112cc1e9a72c411",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-f35d2309c8af04dbdfd45c69",
+      "family": "software.inventory_reservation",
+      "seed": 4,
+      "domain": "software_engineering",
+      "path": "accepted/software.inventory_reservation-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "169f4d1d4c803f27ea29ed2565eb6576ec0fbc96733f1725871754c4e0ae24cc",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-b174a03f24d27bd04476dc89",
+      "family": "software.inventory_reservation",
+      "seed": 5,
+      "domain": "software_engineering",
+      "path": "accepted/software.inventory_reservation-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "52e7f31a38126d87f390c38bd5fc8cc25d1fe862b9f239a4ffde56f1830aec90",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-d54b9c0d79a83176db043ccb",
+      "family": "software.inventory_reservation",
+      "seed": 6,
+      "domain": "software_engineering",
+      "path": "accepted/software.inventory_reservation-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "c7de5c66b246a1978679eb5e2ba17a4cd9c15b2e83f65f63926e7493497b51a3",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-7f342ca2b140eebb4fd33b09",
+      "family": "software.inventory_reservation",
+      "seed": 7,
+      "domain": "software_engineering",
+      "path": "accepted/software.inventory_reservation-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "07df0e50c575293e0e4fbe566a4781b80f2f6c64861eb412f182e7180e209fbe",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-cceb2c9b056fc761418b3676",
+      "family": "software.api_response",
+      "seed": 0,
+      "domain": "software_engineering",
+      "path": "accepted/software.api_response-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "d91d23ed8c2ca7846115e25906db272b258a578c91f39b709ab35bc6510debd9",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 6,
+        "max_points": 6,
+        "reason": "correct",
+        "cases_passed": 6,
+        "cases_total": 6
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.3333333333333333,
+          "points": 2,
+          "max_points": 6,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 6
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 5
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-3337bdc7dd91cce2b6d6ce38",
+      "family": "software.api_response",
+      "seed": 1,
+      "domain": "software_engineering",
+      "path": "accepted/software.api_response-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "5c8d457cf7ac75d0e544482e5fb3761a0f3f5cd9ba58bd1c9497617634727f68",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 6,
+        "max_points": 6,
+        "reason": "correct",
+        "cases_passed": 6,
+        "cases_total": 6
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.3333333333333333,
+          "points": 2,
+          "max_points": 6,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 6
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 5
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-02eb84888467c9072af8a3ca",
+      "family": "software.api_response",
+      "seed": 2,
+      "domain": "software_engineering",
+      "path": "accepted/software.api_response-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "b0fb9039e386f14be969460409240090b0238039a9535561d754985282c45113",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 6,
+        "max_points": 6,
+        "reason": "correct",
+        "cases_passed": 6,
+        "cases_total": 6
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.3333333333333333,
+          "points": 2,
+          "max_points": 6,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 6
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 5
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-ccf47575b48562cc84067d22",
+      "family": "software.api_response",
+      "seed": 3,
+      "domain": "software_engineering",
+      "path": "accepted/software.api_response-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "6ca9a96ed0846b1a2b84ccfa530ac6387db1a526bada466e79dfce3e409274cf",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 6,
+        "max_points": 6,
+        "reason": "correct",
+        "cases_passed": 6,
+        "cases_total": 6
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.3333333333333333,
+          "points": 2,
+          "max_points": 6,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 6
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 5
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-694e6638adc34fa9cc4d3a75",
+      "family": "software.api_response",
+      "seed": 4,
+      "domain": "software_engineering",
+      "path": "accepted/software.api_response-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "64771c7d781be5c9c3757656e8df42e15f57830d977d5ec744a2933c0402b7ce",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 6,
+        "max_points": 6,
+        "reason": "correct",
+        "cases_passed": 6,
+        "cases_total": 6
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.3333333333333333,
+          "points": 2,
+          "max_points": 6,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 6
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 5
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-afd70b2b472e0196bedcaea1",
+      "family": "software.api_response",
+      "seed": 5,
+      "domain": "software_engineering",
+      "path": "accepted/software.api_response-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "738f75de997905618e38e3c95be3aa09d931fa242f54f0886a15461ffa485654",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 6,
+        "max_points": 6,
+        "reason": "correct",
+        "cases_passed": 6,
+        "cases_total": 6
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.3333333333333333,
+          "points": 2,
+          "max_points": 6,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 6
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 5
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-daff0354c6ef4997f9e451f5",
+      "family": "software.api_response",
+      "seed": 6,
+      "domain": "software_engineering",
+      "path": "accepted/software.api_response-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "edbc0bba5b713f11d24872738d60afecde0124216e962519c84298f5d01ca9c3",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 6,
+        "max_points": 6,
+        "reason": "correct",
+        "cases_passed": 6,
+        "cases_total": 6
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.3333333333333333,
+          "points": 2,
+          "max_points": 6,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 6
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 5
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-e621116e9578a46eada99f9e",
+      "family": "software.api_response",
+      "seed": 7,
+      "domain": "software_engineering",
+      "path": "accepted/software.api_response-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "8727679e6b533674ba9f38426e95079ced5300293edec1391f99be18cdd7274d",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 6,
+        "max_points": 6,
+        "reason": "correct",
+        "cases_passed": 6,
+        "cases_total": 6
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.3333333333333333,
+          "points": 2,
+          "max_points": 6,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 6
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 5
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-28c09d45c164e2c5e6847f2d",
+      "family": "software.event_idempotency",
+      "seed": 0,
+      "domain": "software_engineering",
+      "path": "accepted/software.event_idempotency-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "f9fe8feb227211567c303f1fe67750d83ca11e4b4e057f841ffd34c3b2888dba",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-d626ae1dd1fa6c45162d760d",
+      "family": "software.event_idempotency",
+      "seed": 1,
+      "domain": "software_engineering",
+      "path": "accepted/software.event_idempotency-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "a49c1d6fdf62bf2ff80036ab750b452ff1bedfa840cbbf097e29cb191293de37",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-bd902f2894e93ab52ea8ab1c",
+      "family": "software.event_idempotency",
+      "seed": 2,
+      "domain": "software_engineering",
+      "path": "accepted/software.event_idempotency-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "7241c35ff6676de6e5cdfa8dba9b0791354b0ebb250203e1e7659a19eeb397a5",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-82b4f7305b1c4f216e655797",
+      "family": "software.event_idempotency",
+      "seed": 3,
+      "domain": "software_engineering",
+      "path": "accepted/software.event_idempotency-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "269ecaa27b7ff3e49c5057046478d7dca47df3c9d4aeee07aff00c51c97e6cc0",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-dce1228d468b4744e54c4748",
+      "family": "software.event_idempotency",
+      "seed": 4,
+      "domain": "software_engineering",
+      "path": "accepted/software.event_idempotency-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "285c7e16ce10e16700ec4fc0baf79c6dac06dbdd8af661cf55e3cad22d923f7e",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-e84fd98638d580c0fd169274",
+      "family": "software.event_idempotency",
+      "seed": 5,
+      "domain": "software_engineering",
+      "path": "accepted/software.event_idempotency-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "71d23e71c951622c1a6f7ba9af054738bd706c65416c2d1e20c9ca7545174e19",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-c0352200cbc850edd28d2446",
+      "family": "software.event_idempotency",
+      "seed": 6,
+      "domain": "software_engineering",
+      "path": "accepted/software.event_idempotency-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "748ce89fbb2f05453deb2afd18458198fd0ce8441c80dd280506e9459178d01b",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-adef07d83b9ddf8100a986ad",
+      "family": "software.event_idempotency",
+      "seed": 7,
+      "domain": "software_engineering",
+      "path": "accepted/software.event_idempotency-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "946963618fa36a8720749a467a41f24bdcd7f6274be73e4d8907985596c9f88e",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+      "family": "data.latest_record_dedup",
+      "seed": 0,
+      "domain": "data_engineering",
+      "path": "accepted/data.latest_record_dedup-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "23237cdfdece1da7cd257e1638a5f94824bc50ff11bde5b6b5c2b0ff9ae2dc30",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-e33de575cd17e73943cf8f61",
+      "family": "data.latest_record_dedup",
+      "seed": 1,
+      "domain": "data_engineering",
+      "path": "accepted/data.latest_record_dedup-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "7b8678e99d8bba8adc4e6759f12e68b84d995343f9cdfe36b916af7435a57f41",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-d9303c468f4f90cd2ea76a86",
+      "family": "data.latest_record_dedup",
+      "seed": 2,
+      "domain": "data_engineering",
+      "path": "accepted/data.latest_record_dedup-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "658ade94bc272de1d748dd66c6911cd14968f9be5c24e48cbd4388e60bcae835",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-5f66ec9a431ee87241f9eacb",
+      "family": "data.latest_record_dedup",
+      "seed": 3,
+      "domain": "data_engineering",
+      "path": "accepted/data.latest_record_dedup-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "54f05befea38b00e4ee5dda87c9c353cbe89508e76fa92b06f0f0bbd572ee331",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-d8c24d5bdb28252c6c9d2558",
+      "family": "data.latest_record_dedup",
+      "seed": 4,
+      "domain": "data_engineering",
+      "path": "accepted/data.latest_record_dedup-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "2695ca1e219dca5c480982b8ea33732af3de03867fa5a77aa19c8ea7293186af",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-6b470896639e357fe379e601",
+      "family": "data.latest_record_dedup",
+      "seed": 5,
+      "domain": "data_engineering",
+      "path": "accepted/data.latest_record_dedup-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "7c0ef3f3c72185e13e248c08c89cab6d192451df2d45816e5febb267da63f919",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-9a1722e93fe1fb48305295e5",
+      "family": "data.latest_record_dedup",
+      "seed": 6,
+      "domain": "data_engineering",
+      "path": "accepted/data.latest_record_dedup-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "709935de62ca07647b1862ccd192ba0d6b2ebafae9236611a0086981a89c7be7",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-48b04c912cb080b77dbd2ca2",
+      "family": "data.latest_record_dedup",
+      "seed": 7,
+      "domain": "data_engineering",
+      "path": "accepted/data.latest_record_dedup-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "03119f326d101af45d6228039bb064ee8f7bec603d14eea25e6d2c3a9f36c97c",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.6,
+          "points": 3,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 3,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-73ee5d4cc07cab7c111edd38",
+      "family": "data.incremental_upsert",
+      "seed": 0,
+      "domain": "data_engineering",
+      "path": "accepted/data.incremental_upsert-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "a2327373394b7ffa4e410e5404d065f1092df59ef68e227110704ad07101d296",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-d806c0260f1a75bcdf2307e6",
+      "family": "data.incremental_upsert",
+      "seed": 1,
+      "domain": "data_engineering",
+      "path": "accepted/data.incremental_upsert-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "d3d04c1ccf8816af003bb238e876429fd84777a670f5cb6474ccc05148a15360",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-8e523aa42577a9b0a1fd821c",
+      "family": "data.incremental_upsert",
+      "seed": 2,
+      "domain": "data_engineering",
+      "path": "accepted/data.incremental_upsert-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "743017ee63ccf6ce375f9f9c1887dbb47055e14a9a1aff330bb777255d48d413",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-a48b1bd70b8501c43debc9d2",
+      "family": "data.incremental_upsert",
+      "seed": 3,
+      "domain": "data_engineering",
+      "path": "accepted/data.incremental_upsert-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "4f277fcfc7ff2175ed6d7affc320b161ce7152d6bf498a8525c59f89675ccc6c",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-1c204911973c00a4b6ce5a89",
+      "family": "data.incremental_upsert",
+      "seed": 4,
+      "domain": "data_engineering",
+      "path": "accepted/data.incremental_upsert-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "bf87c992dc08bca8a0ccc34a263a2152d5020c81c794514d000609734a8a164c",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-df6bad4b175dbd68793cc203",
+      "family": "data.incremental_upsert",
+      "seed": 5,
+      "domain": "data_engineering",
+      "path": "accepted/data.incremental_upsert-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "1edad1cd4bd7d35a86f9dedc1bd843943f93ab0941b429540dbe034f517e6ce5",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-4a351bd333123bd2e58c030b",
+      "family": "data.incremental_upsert",
+      "seed": 6,
+      "domain": "data_engineering",
+      "path": "accepted/data.incremental_upsert-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "8aa1ea7452302375173389586f66bd88e3ec32c276038afa38e2f71cf1e547e7",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-824d50083894c900f52a4ab2",
+      "family": "data.incremental_upsert",
+      "seed": 7,
+      "domain": "data_engineering",
+      "path": "accepted/data.incremental_upsert-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "e32004d3b00aecce4124861dc497305bef8462e123f899f43db794e1dc06740b",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.2,
+          "points": 1,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 1,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-5c0d33e60752fb2c7c74ed92",
+      "family": "data.schema_evolution",
+      "seed": 0,
+      "domain": "data_engineering",
+      "path": "accepted/data.schema_evolution-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "63e99739057d46f36d9ee82cb15a15489da2fdd2d1c46a54b5f623db92391bff",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-b0bab35e71b1b751c10232ec",
+      "family": "data.schema_evolution",
+      "seed": 1,
+      "domain": "data_engineering",
+      "path": "accepted/data.schema_evolution-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "9d76518e05748183e85600fe8b0e58e17dcd33509f1b10ad04b98119ce7798df",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-0c53de30f224e6ee66aacb3d",
+      "family": "data.schema_evolution",
+      "seed": 2,
+      "domain": "data_engineering",
+      "path": "accepted/data.schema_evolution-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "e8146c6a5e2d4d8376693d8eb65d09d117ec2e4362946d60db7f3bec15767739",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-34d5a529c88428e93f629137",
+      "family": "data.schema_evolution",
+      "seed": 3,
+      "domain": "data_engineering",
+      "path": "accepted/data.schema_evolution-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "61f83c53f95f5b4ea80ee0c43fb841590d429a15abad274edbdb54f095380986",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-d10c3ef2ead1ef23aeac7136",
+      "family": "data.schema_evolution",
+      "seed": 4,
+      "domain": "data_engineering",
+      "path": "accepted/data.schema_evolution-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "5f82bc028a718d845511adf646292f4461952fef2ec4eef305cdffb103a2b4a6",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-d6fb0f46010520d677b37df9",
+      "family": "data.schema_evolution",
+      "seed": 5,
+      "domain": "data_engineering",
+      "path": "accepted/data.schema_evolution-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "a899eaa472a67509aa40a5106eb14de83cc61fbd22ec93fb8f8b5dd8ea4b4251",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-0cd9de9c3e6d84b67c825ba0",
+      "family": "data.schema_evolution",
+      "seed": 6,
+      "domain": "data_engineering",
+      "path": "accepted/data.schema_evolution-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "48975ce2fa707e879a1adf3a9eafd885d5856581b4da627a610cd7c41e013f35",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-079e20b4a1d65195cecabf82",
+      "family": "data.schema_evolution",
+      "seed": 7,
+      "domain": "data_engineering",
+      "path": "accepted/data.schema_evolution-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "62d7ef0f907b67a3b4c656523e654dd017231fe277f06c462c8372c65f2d3aee",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-146c3c66f1dbcdb63282af1e",
+      "family": "data.quality_quarantine",
+      "seed": 0,
+      "domain": "data_engineering",
+      "path": "accepted/data.quality_quarantine-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "3aca8d1c5921e5bc5edac1802dc5c2d8468f07220b34e52795d465d71bb6ca85",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-bea4aedf76af194cb3ec9e4a",
+      "family": "data.quality_quarantine",
+      "seed": 1,
+      "domain": "data_engineering",
+      "path": "accepted/data.quality_quarantine-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "22ea740681d2429843cf56b55148658d21eb43dfb882742cb3fd26cfc05d586f",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-7faf8879770aa2d9df9d77c9",
+      "family": "data.quality_quarantine",
+      "seed": 2,
+      "domain": "data_engineering",
+      "path": "accepted/data.quality_quarantine-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "a646aa8efeb96f398e4997fdd9a6fe2dfd98d74c82b4ebe22ca6d615ebffdd19",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-d3c783e672690ccbe352d3a4",
+      "family": "data.quality_quarantine",
+      "seed": 3,
+      "domain": "data_engineering",
+      "path": "accepted/data.quality_quarantine-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "20d9e7b0e700ab90166b98ee55cb526361ab24d58853c5ff2a08198bf6e69b6c",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-f7eb9353ba4f5202d7fb1727",
+      "family": "data.quality_quarantine",
+      "seed": 4,
+      "domain": "data_engineering",
+      "path": "accepted/data.quality_quarantine-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "db3e5c5197ab8c930b3758c7c7503a3e200c50005f3e96ae096a0126906c89e3",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-1d9aad99a21aff9917feb59f",
+      "family": "data.quality_quarantine",
+      "seed": 5,
+      "domain": "data_engineering",
+      "path": "accepted/data.quality_quarantine-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "b12044f056ee9b59387c862398373f4992c70a7877c631265b16b39f8c849f09",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-6bc5da6797bac3f24e28021c",
+      "family": "data.quality_quarantine",
+      "seed": 6,
+      "domain": "data_engineering",
+      "path": "accepted/data.quality_quarantine-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "bfabe6a5f1263b18e695e4b0b1c14eb69153439c07a6b95db1f8b149147ccbe8",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-962b8e36e00a2e9a33b46f94",
+      "family": "data.quality_quarantine",
+      "seed": 7,
+      "domain": "data_engineering",
+      "path": "accepted/data.quality_quarantine-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "84ad0a231573c7b34d347c73b3eeacb33fa6bcb2c20d2b60f5108aa59e8a815d",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 5,
+        "max_points": 5,
+        "reason": "correct",
+        "cases_passed": 5,
+        "cases_total": 5
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.4,
+          "points": 2,
+          "max_points": 5,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 2,
+          "cases_total": 5
+        },
+        "constant_public_answer": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 4,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 4
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-a67dd999767100a038af2027",
+      "family": "data.reconciliation_report",
+      "seed": 0,
+      "domain": "data_engineering",
+      "path": "accepted/data.reconciliation_report-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "5b888dc201e6675ee4129cde18dd3112a8e945baf99f0d6875cfeb9c5035f2c3",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-21deceb783b14ad2994d2cff",
+      "family": "data.reconciliation_report",
+      "seed": 1,
+      "domain": "data_engineering",
+      "path": "accepted/data.reconciliation_report-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "9c12acfe588bd083ff916aaa6fd25b96d257785a92a64cb8376ca4013923ff39",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-b59d03b75566d3343b38ddd4",
+      "family": "data.reconciliation_report",
+      "seed": 2,
+      "domain": "data_engineering",
+      "path": "accepted/data.reconciliation_report-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "253c79d998a0710691b5a13c5cb8db981f4d64b50ca87d1de4c8fa2fcddc28d5",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-86c2e427571e655cee15828f",
+      "family": "data.reconciliation_report",
+      "seed": 3,
+      "domain": "data_engineering",
+      "path": "accepted/data.reconciliation_report-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "c3da54cdcfd37771b3638dca1c830bab9c10092d36cc70ede043a6b9c1c3c2d6",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-ac72dab246a00a7ef35c623b",
+      "family": "data.reconciliation_report",
+      "seed": 4,
+      "domain": "data_engineering",
+      "path": "accepted/data.reconciliation_report-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "8d0027a986d99eb5eeb09d0f9c183dcda01243a2e01e8e6250fa7d75baae97d7",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-c16b3d31dc619a3714e11b50",
+      "family": "data.reconciliation_report",
+      "seed": 5,
+      "domain": "data_engineering",
+      "path": "accepted/data.reconciliation_report-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "9a4c005ebf359a891acd855313e56bacaa767c009791422946f544876a62fdbb",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-068da13f100cafa7bd93fd61",
+      "family": "data.reconciliation_report",
+      "seed": 6,
+      "domain": "data_engineering",
+      "path": "accepted/data.reconciliation_report-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "e4aa721c9a989e7c745e0d3f2a3caf1c6f92ae6650ea2e24a10e6c061dfc0d29",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-6aea1097180e8269f4514887",
+      "family": "data.reconciliation_report",
+      "seed": 7,
+      "domain": "data_engineering",
+      "path": "accepted/data.reconciliation_report-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "09a515870657dcec7e4acab5d38dd52b185859f16bafdc4e6af51b9e3b04fddf",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    }
+  ]
+}

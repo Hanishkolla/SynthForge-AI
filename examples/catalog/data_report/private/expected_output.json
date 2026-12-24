@@ -1,0 +1,22 @@
+{
+  "mismatches": [
+    {
+      "account": "a",
+      "difference_cents": 50574,
+      "left_cents": 50624,
+      "right_cents": 50
+    },
+    {
+      "account": "b",
+      "difference_cents": 99,
+      "left_cents": 99,
+      "right_cents": 0
+    },
+    {
+      "account": "c",
+      "difference_cents": -21,
+      "left_cents": 0,
+      "right_cents": 21
+    }
+  ]
+}

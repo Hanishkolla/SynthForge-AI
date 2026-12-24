@@ -1,0 +1,125 @@
+{
+  "schema_version": "0.2",
+  "kind": "private_evaluator",
+  "task_id": "sf2-a67dd999767100a038af2027",
+  "public_sha256": "3bb9a2dd2bda519229f4ebe1c7a1078f2bf18504caeaa51b12f70791ab617ddf",
+  "generation": {
+    "generator_id": "data.reconciliation_report",
+    "generator_version": "1.0",
+    "method": "procedural",
+    "seed": 0,
+    "parameters": {},
+    "provenance": "synthetic; no external data",
+    "synthetic_only": true
+  },
+  "lineage": {
+    "parent_task_ids": [],
+    "mutations": []
+  },
+  "dataset": {
+    "dataset_id": "synthforge.catalog.pilot",
+    "dataset_version": "0.7.0",
+    "family_group": "data.reconciliation_report",
+    "split": "pilot"
+  },
+  "private_artifacts": [
+    {
+      "path": "expected_output.json",
+      "role": "expected_output",
+      "media_type": "application/json",
+      "sha256": "e976b796f3bcb3f199583e1911093670a307e8ca53fe2072b8177d173419d4c4",
+      "size_bytes": 369
+    },
+    {
+      "path": "harness.json",
+      "role": "evaluator",
+      "media_type": "application/json",
+      "sha256": "43b7c9ae807622596f5d7e23eb20d1d6afa3b271e446f138357a303c09bbbd7c",
+      "size_bytes": 84
+    },
+    {
+      "path": "hidden_cases.json",
+      "role": "hidden_test",
+      "media_type": "application/json",
+      "sha256": "5f5d58cd76f6db7d714bd2c607d97774d2d41c1d6925cf70d0ae354b9cf8a4ed",
+      "size_bytes": 1106
+    },
+    {
+      "path": "reference.py",
+      "role": "reference_solution",
+      "media_type": "text/x-python",
+      "sha256": "ae118c0ec118ea8337ff7ef3431b82c2d71275cc9c33145bad995d731c31bad2",
+      "size_bytes": 362
+    }
+  ],
+  "hidden_tests": [
+    "hidden_cases.json"
+  ],
+  "oracle": {
+    "kind": "artifact_evaluator",
+    "reference_solution_path": "reference.py",
+    "evaluator_path": "harness.json",
+    "expected_output_path": "expected_output.json"
+  },
+  "rubric": {
+    "criteria": [
+      {
+        "criterion_id": "case_1",
+        "description": "Expected case output",
+        "points": 1
+      }
+    ],
+    "passing_points": 1,
+    "policy": "all_or_nothing"
+  },
+  "estimated_cost": {
+    "external_api_usd_micros": 0,
+    "note": "No paid API; local compute cost unmeasured."
+  },
+  "quality_metrics": [
+    {
+      "name": "diversity",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "realism",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "difficulty",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "correctness",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "learnability",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "efficiency",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    }
+  ],
+  "migration": null,
+  "validation_policy": "catalog_v1"
+}

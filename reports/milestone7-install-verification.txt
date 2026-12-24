@@ -1,0 +1,179 @@
+Editable install verified using --no-build-isolation --no-deps with present dependencies.
+Installed package version: 0.7.0
+Command: synthforge validate examples/catalog/sql_reconciliation
+{
+  "schema_version": "0.2",
+  "kind": "validation_receipt",
+  "validator_version": "3.0",
+  "task_id": "sf2-c542c64e595bd7249d436c6f",
+  "public_sha256": "de5fc55b559d7d21db010625402c2042e5556d22392035cd009828bfdc500c25",
+  "private_sha256": "5e93ced9d5b92b930cdb5db9fc136565298213e9249fe8512d8ca1d599c0bd62",
+  "accepted": true,
+  "checks": [
+    {
+      "name": "schema_layout",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "contract_binding",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "artifact_inventory",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "artifact_integrity",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "canonical_metadata",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "seed_reproducibility",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "visibility_separation",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "executable_cases",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "reference_correctness",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "reference_repeatability",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "negative_controls",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "resource_contract",
+      "passed": true,
+      "detail": "ok"
+    }
+  ]
+}
+Command: synthforge validate examples/catalog/data_upsert
+{
+  "schema_version": "0.2",
+  "kind": "validation_receipt",
+  "validator_version": "3.0",
+  "task_id": "sf2-73ee5d4cc07cab7c111edd38",
+  "public_sha256": "bbaee17e545d34c31dd884516dabdfb8ec79b7eca57a1c0183e65ddb6539ef79",
+  "private_sha256": "18b03fb1c5f75faf03c962f2edd1959d6af96b52bce44a722153a79285ff9636",
+  "accepted": true,
+  "checks": [
+    {
+      "name": "schema_layout",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "contract_binding",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "artifact_inventory",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "artifact_integrity",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "canonical_metadata",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "seed_reproducibility",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "visibility_separation",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "executable_cases",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "reference_correctness",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "reference_repeatability",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "negative_controls",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "name": "resource_contract",
+      "passed": true,
+      "detail": "ok"
+    }
+  ]
+}
+Command: synthforge score examples/catalog/software_inventory --python-file examples/catalog/software_inventory/private/reference.py --trusted-python
+{
+  "passed": true,
+  "score": 1.0,
+  "points": 5,
+  "max_points": 5,
+  "reason": "correct",
+  "cases_passed": 5,
+  "cases_total": 5
+}
+Command: synthforge score examples/catalog/data_report --json-file examples/catalog/data_report/private/expected_output.json
+{
+  "passed": true,
+  "score": 1.0,
+  "points": 1,
+  "max_points": 1,
+  "reason": "correct",
+  "cases_passed": 1,
+  "cases_total": 1
+}
+Command: synthforge validate-manifest reports/milestone7-dataset-manifest.json
+{
+  "accepted": true,
+  "dataset_id": "synthforge.catalog.pilot",
+  "dataset_version": "0.7.0",
+  "entries": 128,
+  "scope": "manifest structure and within-manifest family splits only"
+}
+Command: python -m unittest discover -s tests -q
+----------------------------------------------------------------------
+Ran 219 tests in 3.522s
+
+OK

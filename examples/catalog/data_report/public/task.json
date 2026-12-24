@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.2",
+  "kind": "public_task",
+  "task_id": "sf2-a67dd999767100a038af2027",
+  "domain": "data_engineering",
+  "subdomain": "etl_quality",
+  "family": "data.reconciliation_report",
+  "title": "Produce a ledger reconciliation JSON report",
+  "professional_context": "Data engineer repairing a reproducible ETL or reconciliation workflow.",
+  "instructions": "Read public input.json. Each ledger has account and signed amount_cents. Sum per account on both ledgers, missing means zero. Return a JSON object {'mismatches':[{'account','left_cents','right_cents','difference_cents'}]} sorted by account, only nonzero differences, left minus right. Submit the JSON result file.",
+  "artifacts": [
+    {
+      "path": "input.json",
+      "role": "input",
+      "media_type": "application/json",
+      "sha256": "7de01d266aa5b5a132b80dbe5ead1719534dd40e6e6a1b8faa199994727a56b9",
+      "size_bytes": 457
+    },
+    {
+      "path": "solution.py",
+      "role": "environment",
+      "media_type": "text/x-python",
+      "sha256": "72f9aeb62f0e8fed920068effb1cf60f79c82d768ead06cb07ca617fc8ae638f",
+      "size_bytes": 49
+    }
+  ],
+  "initial_environment": [
+    "input.json",
+    "solution.py"
+  ],
+  "available_tools": [
+    {
+      "name": "local_python",
+      "description": "Edit trusted local solution.py and inspect public inputs/tests"
+    }
+  ],
+  "constraints": [
+    "Standard-library Python only for code submissions",
+    "No external data or services",
+    "Exact JSON output values and types"
+  ],
+  "public_tests": [],
+  "expected_output": {
+    "kind": "structured_json",
+    "description": "Submit JSON report",
+    "columns": [],
+    "ordered": false
+  },
+  "difficulty": {
+    "level": 3,
+    "calibration": "heuristic",
+    "evidence_ref": null
+  },
+  "resource_budget": {
+    "wall_time_ms": 3000,
+    "max_tool_calls": 1,
+    "max_input_bytes": 16384,
+    "max_result_rows": 100,
+    "max_memory_mib": null,
+    "max_tokens": null
+  }
+}

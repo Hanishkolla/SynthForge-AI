@@ -1,4 +1,22 @@
-# Security — local pilot threat model
+# Security — v0.7.0
+
+**Critical:** the new trusted Python runner is not a hardened sandbox. It runs code
+with the researcher's operating-system permissions. Never pass untrusted autonomous
+agent code to --trusted-python. Candidate execution is opt-in; the catalog validator
+executes only trusted generator-owned source after full canonical regeneration and
+artifact checks, never a changed private reference file from an input bundle.
+The worker runs in a fresh temporary directory with no shell, isolated Python import
+mode, JSON inputs without expected outputs, a nominal timeout, and result-size
+checking. It does not prevent file/network access, introspection, child processes,
+or protect against hostile output/resource exhaustion. Docker isolation is planned
+for M10; until then this is trusted local research only.
+
+Catalog SQL authorization derives table/column allowlists from trusted generators.
+The validator rejects unknown inventory, symlinks/hard links, oversized artifacts,
+digest mismatches, tampered contracts, and files inconsistent with generation.
+Batch admission moves generated invalid/duplicate tasks to quarantine, and does not
+add them to the manifest. It does not automatically move user-provided bundles.
+
 
 Use only locally generated and trusted task bundles in this milestone. The project is not
 a hardened sandbox or exposed service.

@@ -90,3 +90,27 @@ or confidence interval is appropriate. Time is observational, not a scale benchm
 The compatibility experiment and v2 pilot were executed. See EXPERIMENT_RESULTS.md
 and raw JSON. Schema shape support does not establish the feasibility of the five
 future professional task generators.
+
+## Milestones 3–7: multi-family correctness and admission experiment
+
+Research question: can a common schema, deterministic generator registry, executable
+scoring layer and validator correctly admit tasks with different professional workflow
+structures, while preserving the legacy pilot?
+
+Operational hypothesis: all 16 new families at seeds 0–7 validate, independent oracles
+agree with executable references, known incorrect controls are rejected, and exact
+content signatures do not collide. Use same-runtime regenerated artifacts and
+identical evaluator budget for positive/negative candidates. Variables: family,
+domain, seed, candidate strategy. Outcomes: receipt acceptance, reference pass,
+negative control fail, duplicate admission and reported lexical template overlap.
+The original 24-config pilot and migration comparison are regression baselines.
+Explicitly test malformed metadata, rehashed modified reference, incorrect cases,
+duplicate admission, invalid receipt and quarantine, file paths, query permissions,
+JSON type confusion and trusted execution timeout.
+
+The sample is deterministic and templated. A task variant differs in synthetic data,
+not necessarily professional skill. Lexical Jaccard >=0.85 across distinct instruction
+families is diagnostic only. No p-value or broad reliability interval is appropriate.
+The completed experiment is recorded in EXPERIMENT_RESULTS.md. Future research
+must expand family-disjoint sets and independent expert review, evaluate actual agents,
+control costs, and separate held-out data before any claims about learnability.

@@ -1,6 +1,25 @@
-# Architecture — milestone 2 (building on milestone 1)
+# Architecture — milestones 1–7
 
-## Milestone 2 extensions
+## Milestones 3–7 catalog architecture
+
+The family registry selects a trusted generator by family name and uint32 seed.
+SQL, software and ETL generators construct typed blueprints. The shared catalog
+materializer emits SQLite/CSV/schema or solution/test/input files, binds v0.2
+public/private contracts and writes private reference artifacts. Independent Python
+oracle results are computed by the family generators rather than copied from
+reference execution. The generic SQL scorer derives its allowed table/columns
+from the trusted blueprint. Trusted Python code runs in a fresh subprocess with
+JSON input and bounded timeout; the worker receives no expected outputs.
+
+The catalog validator verifies exact inventory, digests, identity, canonical
+regeneration and public/private visibility before executing regenerated trusted
+references and incorrect controls. It records 12 named checks. The suite admits
+validated unique task IDs/content signatures, quarantines invalid or duplicates,
+and reports family counts, heuristic difficulty, reference/control outcomes and
+lexical instruction overlap. There is no model agent evaluation or secure container
+execution. See docs/CATALOG.md.
+
+## Milestone 2 extensions (historical)
 
 `contracts.py` adds five strict v0.2 documents and canonical binding/identity
 functions. `v2_bundle.py` adapts the verified SQL pilot to the current contract,

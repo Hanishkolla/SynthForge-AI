@@ -36,3 +36,31 @@ One family and one workflow, no external expert validation, no empirical difficu
 calibration, no semantic diversity study, no distribution representativeness. The generator
 and seeds are known publicly; answer regeneration and family memorization are possible.
 This is neither a model-training release nor a hidden assessment.
+
+## v0.7.0 catalog snapshot
+
+Separate catalog dataset version 0.7.0, dataset ID synthforge.catalog.pilot.
+All 128 accepted tasks were generated entirely from deterministic procedural
+templates, with seeds 0–7 for each of 16 new task families. Distribution: 48
+SQL data analytics, 40 software engineering, 40 data engineering. All are
+pilot split; no training/validation/evaluation split experiment was run.
+The original monthly revenue family is supported separately and revalidated
+on its 24-configuration pilot; it is not mixed into the catalog manifest.
+
+Each bundle contains public inputs and instructions, a private evaluator with
+reference/expected outputs, and a matching validation receipt outside the bundle.
+The downloadable snapshot includes all accepted artifacts, the manifest and raw
+experiment report. Only public/ is an eventual agent-facing view; the complete
+snapshot is researcher-only. Data is synthetic with no private external data,
+licensed on the same MIT terms as the repository. No real personal information.
+Executable references and hidden tests are private research artifacts, not secret
+from a person given the full snapshot.
+
+Observed: 128 unique exact content signatures, 16 normalized instruction
+templates, 448 identical-instruction pairs within intentionally repeated
+families, zero cross-family pairs with token Jaccard >=0.85. The lexical overlap
+proxy and byte fingerprints are not semantic diversity or human realism measures.
+
+Tasks are small professional analogues, not production-grade repositories or
+warehouse workloads. Do not claim model learning or generalization based on
+this convenience sample. See docs/CATALOG.md and EXPERIMENT_RESULTS.md.

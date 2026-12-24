@@ -66,3 +66,43 @@ pilot; run all regression tests and report actual new task-family results.
 ## Suggested milestone commit
 
 `feat: add versioned lifecycle contracts, migration and validation receipts`
+
+## Milestones 3–7 — working local release v0.7.0
+
+| Milestone | Implemented and verified local scope | Deferred breadth |
+|---|---|---|
+| M3 SQL task generator | 6 additional families (7 total with legacy), joins/CTEs/windows, reconciliation, duplicates and averages, independent expected rows | Additional complex SQL/database engines and calibration |
+| M4 Python software tasks | 5 function/module repair families, starter code, public cases, private references and hidden tests | Arbitrary multi-file repository, live REST/network, dependency/performance repair |
+| M5 Data engineering tasks | 5 record ETL/report families, dedup, versioned upsert, schema evolution, data quality and reconciliation output | Warehouse migrations, SQL lineage, large pipelines and dependency failure environments |
+| M6 Scoring | SQL exact/tolerant, structured JSON, executable per-case tests and partial credit, offline response contract; standalone file hash state | General file execution, real APIs, performance-weighted scoring, secure agent execution |
+| M7 Validation | 12 checks, deterministic regeneration, privacy structure, executable positive/negative controls, batch exact duplicates and quarantine, lexical overlap | General semantic/ambiguity/contamination models, expert review, robust anti-gaming |
+
+### Acceptance of current release scope
+
+- All prior 147 tests preserved and passing; 72 new tests, 219 cumulative.
+- 128 catalog instances (16 families × 8 seeds), all validated and admitted; 304
+  incorrect controls rejected; exact uniqueness and manifest verified.
+- Original versioned SQL pilot 24/24; 168/168 cross-version query comparisons.
+- Actual raw logs, independent oracles, test fixtures, validated dataset snapshot,
+  documentation and reproducible commands included.
+- Quarantine unit/integration controls inject rejected and duplicate cases; none of
+  the valid final run were relabeled rejected to inflate counts.
+- Trusted-only local Python execution, no claims of container isolation.
+
+Milestones 3–7 are implemented at the verified prototype scope above. More advanced
+items from the original full specification remain tracked rather than being marked
+as implemented. The project remains a local research pipeline, not an agent platform.
+
+## Next milestone batch (M8–12)
+
+1. M8 deterministic, constraint-preserving task mutation with parent/child lineage,
+   revalidation and rejected variants.
+2. M9 actual version registry, dataset lineage and exact/near deduplication with
+   split/contamination checks; no feedback on held-out answers.
+3. M10 isolated execution environments with non-root containers, no sensitive mounts,
+   network/resource controls, timeout and cleanup; test on a Docker-capable host.
+4. M11 deterministic baseline agent and action traces under fixed budgets.
+5. M12 provider adapters with real optional credential-backed tests, not fabricated
+   model results.
+
+Secure runner acceptance is a prerequisite before executing untrusted agent code.

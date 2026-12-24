@@ -1,21 +1,17 @@
-# Known issues and follow-up
+# Known issues and follow-up — current release
 
-| Issue | Effect | Planned resolution |
+| Issue | Effect | Follow-up |
 |---|---|---|
-| SQLite authorizer intentionally limited | Some valid SQL formulations outside allowed functions are rejected | Document allowlist, add reviewed safe capabilities |
-| Same process as evaluator | Unsafe for untrusted OS-level agent actions | Isolated runner milestone |
-| Known pilot family/generation source | v2 seed is private but pilot is not a secret benchmark | Family-disjoint held-out datasets and protected provenance |
-| No reliable multi-worker write coordination | Concurrent outputs to same directory unsupported | Versioned task store and atomic registry |
-| Rejected task remains on disk | Validation reports rejection; no automatic quarantine | Quarantine workflow milestone |
-| Dependency/SQLite version differences | Logical task reproducibility more reliable than binary DB portability | Specify runtime image/lock and compatibility checks |
-| No uncertainty estimates for deterministic pilot | Cannot generalize validation rate to unseen tasks | Predeclared samples and appropriate statistical evaluation |
-| GitHub CI not actually run | Windows/Python 3.11 support unverified | Run matrix after pushing repository |
+| Local trusted Python has same-user access | Not safe for arbitrary agent code | Docker/non-root isolation, resource and egress gates |
+| Timeout direct subprocess only | Malicious descendants not safely contained | Process/container lifecycle control |
+| Function/module-level code tasks | Limited professional realism | Repository fixtures, dependency and integration tests |
+| Open procedural templates/seeds | Not a secret benchmark | Family-disjoint held-out families, protected private data |
+| SQLite binary artifact equality | Same-runtime reproduction tested; cross-version bytes may differ | Versioned runtime images and logical portability |
+| Exact content signatures and lexical proxy | Not global semantic dedup | Dataset registry, lineage-aware and semantic contamination checks |
+| Case-based partial score | Shortcut answers may receive points | Counterfactual cases, metamorphic and adversarial evaluation |
+| Unmeasured realism/learnability | No model or expert metric claims | Model experiments and expert rubric |
+| CI matrix not executed | Windows/Python 3.11 unverified | Run after GitHub push |
 
-No unresolved failing tests were observed in the verified Linux run.
-
-- Family-disjointness is checked only within a supplied manifest; no global semantic
-  contamination detection or lineage graph verification is implemented.
-- Other artifact oracle types, rubric modes, mutation history and quality metrics
-  have schemas only; the pilot validator rejects unsupported execution metadata.
-- Migration provenance is recorded from a validated source, not signed; keep the
-  source bundle and rerun validation after any data modification.
+No failing automated tests or rejected generated instances were observed in the final
+verified catalog run. Quarantine and duplicate admission were exercised by controlled
+negative tests, not by artificially labeling valid instances rejected.

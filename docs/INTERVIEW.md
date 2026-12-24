@@ -58,3 +58,27 @@ Resume-ready claim after personally reproducing and understanding the release:
 "Extended a versioned synthetic task pipeline with strict public/private lifecycle
 contracts, digest-bound validation receipts, non-destructive migration and split
 invariants; verified 147 tests, 24 migrations and 168 cross-version query comparisons."
+
+
+## Milestones 3–7 interview discussion
+
+1. Explain why reference implementation and expected-result oracle must be independently
+   derived, and demonstrate SQL reconciliation with missing and overpaid orders.
+2. Show the Python pagination and inventory starters failing tests; explain partial
+   credit as proportion of exact case passes and why it is not proof of generalization.
+3. Explain incremental upsert tombstones and precedence for late-arriving records.
+4. Demonstrate regenerated hash validation detecting a modified reference even if the
+   attacker recomputes that file's manifest SHA-256.
+5. Explain batch quarantine and why identical instruction templates can still have
+   distinct instance content but do not constitute semantic diversity.
+6. Distinguish trusted local Python subprocess from process/container isolation.
+7. Explain why the 128 instances and 304 controls are descriptive correctness evidence,
+   not an agent benchmark or a learning result.
+8. Describe M8 mutation invariants and M10 isolation steps that must occur before
+   admitting autonomous agents.
+
+Verified portfolio claim, after personally reproducing and understanding:
+"Built a deterministic synthetic professional task pipeline with 17 executable task
+families across SQL analytics, software repair and ETL; validated 128 new task
+instances with 304 negative controls and 219 automated tests, including executable
+oracles, schema binding and quarantine."

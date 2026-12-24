@@ -1,0 +1,126 @@
+{
+  "schema_version": "0.2",
+  "kind": "private_evaluator",
+  "task_id": "sf2-c542c64e595bd7249d436c6f",
+  "public_sha256": "de5fc55b559d7d21db010625402c2042e5556d22392035cd009828bfdc500c25",
+  "generation": {
+    "generator_id": "analytics.payment_reconciliation",
+    "generator_version": "1.0",
+    "method": "procedural",
+    "seed": 0,
+    "parameters": {},
+    "provenance": "synthetic; no external data",
+    "synthetic_only": true
+  },
+  "lineage": {
+    "parent_task_ids": [],
+    "mutations": []
+  },
+  "dataset": {
+    "dataset_id": "synthforge.catalog.pilot",
+    "dataset_version": "0.7.0",
+    "family_group": "analytics.payment_reconciliation",
+    "split": "pilot"
+  },
+  "private_artifacts": [
+    {
+      "path": "negative-controls.json",
+      "role": "evaluator",
+      "media_type": "application/json",
+      "sha256": "d13f374eceb60266bb28d68b3ddb40fc391f30e45dcc10872ec3c1eec113a460",
+      "size_bytes": 791
+    }
+  ],
+  "hidden_tests": [],
+  "oracle": {
+    "kind": "sql_exact_rows",
+    "reference_sql": "WITH p AS (SELECT order_id,SUM(amount_cents) AS total FROM payments GROUP BY order_id)\nSELECT o.order_id,o.amount_cents AS expected_cents,COALESCE(p.total,0) AS paid_cents,\no.amount_cents-COALESCE(p.total,0) AS difference_cents FROM orders o LEFT JOIN p ON p.order_id=o.order_id\nWHERE o.status='paid' AND o.amount_cents<>COALESCE(p.total,0) ORDER BY o.order_id",
+    "columns": [
+      "order_id",
+      "expected_cents",
+      "paid_cents",
+      "difference_cents"
+    ],
+    "rows": [
+      [
+        2,
+        932,
+        931,
+        1
+      ],
+      [
+        3,
+        1394,
+        0,
+        1394
+      ],
+      [
+        4,
+        147,
+        152,
+        -5
+      ]
+    ]
+  },
+  "rubric": {
+    "criteria": [
+      {
+        "criterion_id": "exact_result",
+        "description": "Correct columns, types and ordered rows",
+        "points": 1
+      }
+    ],
+    "passing_points": 1,
+    "policy": "all_or_nothing"
+  },
+  "estimated_cost": {
+    "external_api_usd_micros": 0,
+    "note": "No paid API; local compute cost unmeasured."
+  },
+  "quality_metrics": [
+    {
+      "name": "diversity",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "realism",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "difficulty",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "correctness",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "learnability",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    },
+    {
+      "name": "efficiency",
+      "status": "unmeasured",
+      "value": null,
+      "unit": null,
+      "evidence_ref": null
+    }
+  ],
+  "migration": null,
+  "validation_policy": "catalog_v1"
+}

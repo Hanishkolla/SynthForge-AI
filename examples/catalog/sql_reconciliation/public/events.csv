@@ -1,0 +1,11 @@
+event_row_id,event_key,event_type
+1,A,purchase
+2,A,purchase
+3,B,view
+4,B,purchase
+5,C,view
+6,C,view
+7,C,view
+8,D,purchase
+9,Z438,view
+10,Z438,view
