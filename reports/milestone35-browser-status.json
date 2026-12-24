@@ -1,0 +1,7 @@
+{
+  "attempted": true,
+  "visual_browser_success": false,
+  "reason": "Chromium launch wrapper exists but /usr/lib/chromium/chromium executable missing (exit 127).",
+  "node_dom_adapter_http_success": true,
+  "browser_script": "scripts/dashboard_smoke.py"
+}

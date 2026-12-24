@@ -1,0 +1,198 @@
+{
+  "families_replayed": 32,
+  "matched": 32,
+  "rows": [
+    {
+      "task_id": "sf2-00a0716ba2a1a224488c1acc",
+      "family": "devops.telemetry_regression",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-00ed33853088b6f726dbc4d3",
+      "family": "document.purchase_reconciliation",
+      "all_files_identical": true,
+      "files": 15
+    },
+    {
+      "task_id": "sf2-013c2cf3258732aa0b5c987c",
+      "family": "composition.report_pair",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-02eb84888467c9072af8a3ca",
+      "family": "software.api_response",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-040540da8c1214f88c6286c0",
+      "family": "analytics.regional_average",
+      "all_files_identical": true,
+      "files": 9
+    },
+    {
+      "task_id": "sf2-045b559090aaeaeea66d21cb",
+      "family": "analytics.customer_segments",
+      "all_files_identical": true,
+      "files": 9
+    },
+    {
+      "task_id": "sf2-068da13f100cafa7bd93fd61",
+      "family": "data.reconciliation_report",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-079e20b4a1d65195cecabf82",
+      "family": "data.schema_evolution",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-085d2b182692fa76f63722b6",
+      "family": "devops.dependency_impact",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-097eda9f45a489adfe95ebdf",
+      "family": "ai.context_budget",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-0ab8e2bcbcdf4fa911f4d7a8",
+      "family": "software.inventory_reservation",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-0b133edc26d0b4cdaafce85d",
+      "family": "ai.retrieval_ranking",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-0baf5ac999bf355cc9a1a258",
+      "family": "software.pagination",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-0bb80ca5d3697ec92f7792e8",
+      "family": "analytics.duplicate_events",
+      "all_files_identical": true,
+      "files": 9
+    },
+    {
+      "task_id": "sf2-0bc59da0ac6cb35e714bc16f",
+      "family": "document.invoice_extract",
+      "all_files_identical": true,
+      "files": 13
+    },
+    {
+      "task_id": "sf2-0c393caa6b41e60e6f94318e",
+      "family": "document.policy_version",
+      "all_files_identical": true,
+      "files": 16
+    },
+    {
+      "task_id": "sf2-0cd1fa8eb284d18e749946bf",
+      "family": "ai.citation_audit",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-0d311717600a8ca8ab4411c2",
+      "family": "analytics.ranked_orders",
+      "all_files_identical": true,
+      "files": 9
+    },
+    {
+      "task_id": "sf2-0f2cf43d04c0a2e21bbe1c80",
+      "family": "analytics.payment_reconciliation",
+      "all_files_identical": true,
+      "files": 9
+    },
+    {
+      "task_id": "sf2-1165f679826d5631767f9262",
+      "family": "devops.circuit_breaker",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-131e3ce21ad05cc2da3ab948",
+      "family": "devops.resource_pressure",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-1364911191e070b8b179de67",
+      "family": "document.table_normalization",
+      "all_files_identical": true,
+      "files": 10
+    },
+    {
+      "task_id": "sf2-146c3c66f1dbcdb63282af1e",
+      "family": "data.quality_quarantine",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-16f2a45eaa0a38b88aec99ed",
+      "family": "ai.structured_response",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-1c204911973c00a4b6ce5a89",
+      "family": "data.incremental_upsert",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-230749b8159519889b967f56",
+      "family": "software.discount_rounding",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-27250530c3e6ff9d4e3dc2eb",
+      "family": "data.latest_record_dedup",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-28c09d45c164e2c5e6847f2d",
+      "family": "software.event_idempotency",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-28d5a12408474560e3e34bc3",
+      "family": "analytics.running_revenue",
+      "all_files_identical": true,
+      "files": 9
+    },
+    {
+      "task_id": "sf2-30414c7297352bb0aa13e335",
+      "family": "devops.deployment_audit",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-315a2cf1174e052b51a03488",
+      "family": "ai.tool_routing",
+      "all_files_identical": true,
+      "files": 8
+    },
+    {
+      "task_id": "sf2-4a3e4b4609f565a39df0c5a1",
+      "family": "document.classification",
+      "all_files_identical": true,
+      "files": 13
+    }
+  ]
+}

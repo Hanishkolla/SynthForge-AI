@@ -1,0 +1,4603 @@
+{
+  "kind": "deterministic_policy_generalization",
+  "split_audit": {
+    "split_counts": {
+      "validation": 6,
+      "train": 16,
+      "evaluation": 10
+    },
+    "cross_split_pairs_checked": 316,
+    "blocked_pairs": 0,
+    "review_flagged_pairs": 0,
+    "within_split_duplicate_tasks": 0,
+    "counts": {},
+    "findings": [],
+    "findings_truncated": false,
+    "accepted": true,
+    "lexical_threshold": 0.9,
+    "external_embedding_model": null,
+    "scope": "all cross-split pairs; structural/lineage blockers and lexical/external-vector review flags, not proof of zero contamination"
+  },
+  "train_families": [
+    "ai.retrieval_ranking",
+    "ai.structured_response",
+    "analytics.duplicate_events",
+    "data.latest_record_dedup",
+    "devops.dependency_impact",
+    "document.invoice_extract",
+    "document.table_normalization",
+    "software.pagination"
+  ],
+  "novel_seed_rejections": [],
+  "pairs": {
+    "sf2-56c9910f0db1a83f60b108b6": "sf2-0c393caa6b41e60e6f94318e",
+    "sf2-ef88ba74cab4b452e5c6985f": "sf2-7c17925b1343e67c61117cc2",
+    "sf2-b93f07a3bd7f2cfc85e64d3f": "sf2-cc8c39251ba1076dfc49d276",
+    "sf2-1e5ad36c7b3ae7ede0bd5055": "sf2-437677ac8c33e4d91dde4777",
+    "sf2-f415e9f75f9bc2725101c473": "sf2-9c02b04e45acc0a10ac7ee8c",
+    "sf2-ed098ffeaf7a46f6fab2df62": "sf2-ab9a95f6f8a562f166320387",
+    "sf2-342f9a9a64a0520917108bc4": "sf2-cba8c969a19f7968f4d3f182",
+    "sf2-a2f88f4562008b4e4a590a71": "sf2-8703148ac427ec9917003abe",
+    "sf2-e168ecc22ed27c7f96899877": "sf2-00a0716ba2a1a224488c1acc",
+    "sf2-7c708c74b0f583a40fe1f2c3": "sf2-e3222b6284bf9260f7b5a0f1"
+  },
+  "groups": {
+    "seen_family_new_seed": {
+      "n": 16,
+      "family_counts": {
+        "ai.retrieval_ranking": 2,
+        "ai.structured_response": 2,
+        "analytics.duplicate_events": 2,
+        "data.latest_record_dedup": 2,
+        "devops.dependency_impact": 2,
+        "document.invoice_extract": 2,
+        "document.table_normalization": 2,
+        "software.pagination": 2
+      },
+      "agents": {
+        "deterministic_public_rules_v1": {
+          "attempted": 16,
+          "scored": 8,
+          "fully_correct": 2,
+          "pass_fraction_all_attempted": 0.125,
+          "eligible": 16,
+          "pass_fraction_eligible": 0.125,
+          "mean_score_scored_only": 0.55,
+          "abstained": 8,
+          "other_unscored": 0,
+          "mean_agent_ms": 0.286875,
+          "total_tool_calls": 8,
+          "total_invalid_actions": 0,
+          "provider_request_attempts": 0,
+          "usage_records": 0,
+          "input_token_records": 0,
+          "output_token_records": 0,
+          "observed_input_tokens": null,
+          "observed_output_tokens": null,
+          "estimated_cost_records": 0,
+          "estimated_cost_usd_partial": null,
+          "reported_models": []
+        },
+        "deterministic_sql_preview_v1": {
+          "attempted": 16,
+          "scored": 2,
+          "fully_correct": 2,
+          "pass_fraction_all_attempted": 0.125,
+          "eligible": 16,
+          "pass_fraction_eligible": 0.125,
+          "mean_score_scored_only": 1.0,
+          "abstained": 14,
+          "other_unscored": 0,
+          "mean_agent_ms": 0.343125,
+          "total_tool_calls": 6,
+          "total_invalid_actions": 0,
+          "provider_request_attempts": 0,
+          "usage_records": 0,
+          "input_token_records": 0,
+          "output_token_records": 0,
+          "observed_input_tokens": null,
+          "observed_output_tokens": null,
+          "estimated_cost_records": 0,
+          "estimated_cost_usd_partial": null,
+          "reported_models": []
+        },
+        "deterministic_devops_rules_v1": {
+          "attempted": 16,
+          "scored": 2,
+          "fully_correct": 2,
+          "pass_fraction_all_attempted": 0.125,
+          "eligible": 16,
+          "pass_fraction_eligible": 0.125,
+          "mean_score_scored_only": 1.0,
+          "abstained": 14,
+          "other_unscored": 0,
+          "mean_agent_ms": 0.305625,
+          "total_tool_calls": 2,
+          "total_invalid_actions": 0,
+          "provider_request_attempts": 0,
+          "usage_records": 0,
+          "input_token_records": 0,
+          "output_token_records": 0,
+          "observed_input_tokens": null,
+          "observed_output_tokens": null,
+          "estimated_cost_records": 0,
+          "estimated_cost_usd_partial": null,
+          "reported_models": []
+        }
+      }
+    },
+    "unseen_family": {
+      "n": 10,
+      "family_counts": {
+        "document.policy_version": 2,
+        "document.classification": 2,
+        "ai.tool_routing": 2,
+        "ai.citation_audit": 2,
+        "devops.telemetry_regression": 2
+      },
+      "agents": {
+        "deterministic_public_rules_v1": {
+          "attempted": 10,
+          "scored": 0,
+          "fully_correct": 0,
+          "pass_fraction_all_attempted": 0.0,
+          "eligible": 10,
+          "pass_fraction_eligible": 0.0,
+          "mean_score_scored_only": null,
+          "abstained": 10,
+          "other_unscored": 0,
+          "mean_agent_ms": 0.275,
+          "total_tool_calls": 0,
+          "total_invalid_actions": 0,
+          "provider_request_attempts": 0,
+          "usage_records": 0,
+          "input_token_records": 0,
+          "output_token_records": 0,
+          "observed_input_tokens": null,
+          "observed_output_tokens": null,
+          "estimated_cost_records": 0,
+          "estimated_cost_usd_partial": null,
+          "reported_models": []
+        },
+        "deterministic_sql_preview_v1": {
+          "attempted": 10,
+          "scored": 0,
+          "fully_correct": 0,
+          "pass_fraction_all_attempted": 0.0,
+          "eligible": 10,
+          "pass_fraction_eligible": 0.0,
+          "mean_score_scored_only": null,
+          "abstained": 10,
+          "other_unscored": 0,
+          "mean_agent_ms": 0.27999999999999997,
+          "total_tool_calls": 0,
+          "total_invalid_actions": 0,
+          "provider_request_attempts": 0,
+          "usage_records": 0,
+          "input_token_records": 0,
+          "output_token_records": 0,
+          "observed_input_tokens": null,
+          "observed_output_tokens": null,
+          "estimated_cost_records": 0,
+          "estimated_cost_usd_partial": null,
+          "reported_models": []
+        },
+        "deterministic_devops_rules_v1": {
+          "attempted": 10,
+          "scored": 0,
+          "fully_correct": 0,
+          "pass_fraction_all_attempted": 0.0,
+          "eligible": 10,
+          "pass_fraction_eligible": 0.0,
+          "mean_score_scored_only": null,
+          "abstained": 10,
+          "other_unscored": 0,
+          "mean_agent_ms": 0.308,
+          "total_tool_calls": 0,
+          "total_invalid_actions": 0,
+          "provider_request_attempts": 0,
+          "usage_records": 0,
+          "input_token_records": 0,
+          "output_token_records": 0,
+          "observed_input_tokens": null,
+          "observed_output_tokens": null,
+          "estimated_cost_records": 0,
+          "estimated_cost_usd_partial": null,
+          "reported_models": []
+        }
+      }
+    },
+    "unseen_family_tighter_budget": {
+      "n": 10,
+      "family_counts": {
+        "document.policy_version": 2,
+        "document.classification": 2,
+        "ai.tool_routing": 2,
+        "ai.citation_audit": 2,
+        "devops.telemetry_regression": 2
+      },
+      "agents": {
+        "deterministic_public_rules_v1": {
+          "attempted": 10,
+          "scored": 0,
+          "fully_correct": 0,
+          "pass_fraction_all_attempted": 0.0,
+          "eligible": 10,
+          "pass_fraction_eligible": 0.0,
+          "mean_score_scored_only": null,
+          "abstained": 10,
+          "other_unscored": 0,
+          "mean_agent_ms": 0.27599999999999997,
+          "total_tool_calls": 0,
+          "total_invalid_actions": 0,
+          "provider_request_attempts": 0,
+          "usage_records": 0,
+          "input_token_records": 0,
+          "output_token_records": 0,
+          "observed_input_tokens": null,
+          "observed_output_tokens": null,
+          "estimated_cost_records": 0,
+          "estimated_cost_usd_partial": null,
+          "reported_models": []
+        },
+        "deterministic_sql_preview_v1": {
+          "attempted": 10,
+          "scored": 0,
+          "fully_correct": 0,
+          "pass_fraction_all_attempted": 0.0,
+          "eligible": 10,
+          "pass_fraction_eligible": 0.0,
+          "mean_score_scored_only": null,
+          "abstained": 10,
+          "other_unscored": 0,
+          "mean_agent_ms": 0.333,
+          "total_tool_calls": 0,
+          "total_invalid_actions": 0,
+          "provider_request_attempts": 0,
+          "usage_records": 0,
+          "input_token_records": 0,
+          "output_token_records": 0,
+          "observed_input_tokens": null,
+          "observed_output_tokens": null,
+          "estimated_cost_records": 0,
+          "estimated_cost_usd_partial": null,
+          "reported_models": []
+        },
+        "deterministic_devops_rules_v1": {
+          "attempted": 10,
+          "scored": 0,
+          "fully_correct": 0,
+          "pass_fraction_all_attempted": 0.0,
+          "eligible": 10,
+          "pass_fraction_eligible": 0.0,
+          "mean_score_scored_only": null,
+          "abstained": 10,
+          "other_unscored": 0,
+          "mean_agent_ms": 0.28900000000000003,
+          "total_tool_calls": 0,
+          "total_invalid_actions": 0,
+          "provider_request_attempts": 0,
+          "usage_records": 0,
+          "input_token_records": 0,
+          "output_token_records": 0,
+          "observed_input_tokens": null,
+          "observed_output_tokens": null,
+          "estimated_cost_records": 0,
+          "estimated_cost_usd_partial": null,
+          "reported_models": []
+        }
+      }
+    }
+  },
+  "paired_constraint_shift": {
+    "deterministic_public_rules_v1": {
+      "shared_tasks": 10,
+      "paired_eligible": 10,
+      "omitted_unscored_pairs": 0,
+      "right_only_pass": 0,
+      "left_only_pass": 0,
+      "same_full_pass_status": 10,
+      "family_weighted_pass_difference_right_minus_left": 0.0,
+      "family_cluster_bootstrap_95_exploratory": [
+        0.0,
+        0.0
+      ],
+      "families": 5,
+      "replicates": 1000,
+      "scope": "descriptive paired comparison; family-level resampling, not general-model significance"
+    },
+    "deterministic_sql_preview_v1": {
+      "shared_tasks": 10,
+      "paired_eligible": 10,
+      "omitted_unscored_pairs": 0,
+      "right_only_pass": 0,
+      "left_only_pass": 0,
+      "same_full_pass_status": 10,
+      "family_weighted_pass_difference_right_minus_left": 0.0,
+      "family_cluster_bootstrap_95_exploratory": [
+        0.0,
+        0.0
+      ],
+      "families": 5,
+      "replicates": 1000,
+      "scope": "descriptive paired comparison; family-level resampling, not general-model significance"
+    },
+    "deterministic_devops_rules_v1": {
+      "shared_tasks": 10,
+      "paired_eligible": 10,
+      "omitted_unscored_pairs": 0,
+      "right_only_pass": 0,
+      "left_only_pass": 0,
+      "same_full_pass_status": 10,
+      "family_weighted_pass_difference_right_minus_left": 0.0,
+      "family_cluster_bootstrap_95_exploratory": [
+        0.0,
+        0.0
+      ],
+      "families": 5,
+      "replicates": 1000,
+      "scope": "descriptive paired comparison; family-level resampling, not general-model significance"
+    }
+  },
+  "outcomes": {
+    "seen_family_new_seed": {
+      "deterministic_public_rules_v1": [
+        {
+          "task_id": "sf2-25092283e6d7f63352827a35",
+          "family": "ai.retrieval_ranking",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 100.95,
+          "validation_ms": 100.68,
+          "agent_ms": 0.25,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-df7a43f2978d5e024812de58",
+          "family": "ai.retrieval_ranking",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 100.63,
+          "validation_ms": 100.44,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-3fffed7d3458a5ddc5ac683f",
+          "family": "ai.structured_response",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "scored_trusted_starter_control",
+          "proposal_kind": "python",
+          "proposal_sha256": "624d8e8df54b63c98eea03df888ef1421312ed58a6480b1ebf7e1a4e20df0c82",
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unchanged public starter control",
+          "score": {
+            "passed": false,
+            "score": 0.4,
+            "points": 2,
+            "max_points": 5,
+            "reason": "one or more executable cases failed",
+            "cases_passed": 2,
+            "cases_total": 5
+          },
+          "trace": [
+            {
+              "action": "read",
+              "path": "solution.py",
+              "bytes": 81,
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "python",
+              "candidate_sha256": "624d8e8df54b63c98eea03df888ef1421312ed58a6480b1ebf7e1a4e20df0c82"
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "scored_trusted_starter_control"
+            }
+          ],
+          "elapsed_ms": 166.58,
+          "validation_ms": 133.19,
+          "agent_ms": 0.29,
+          "score_ms": 33.06,
+          "tool_calls": 1,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-878b4fb0526621dd95a8eea3",
+          "family": "ai.structured_response",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "scored_trusted_starter_control",
+          "proposal_kind": "python",
+          "proposal_sha256": "624d8e8df54b63c98eea03df888ef1421312ed58a6480b1ebf7e1a4e20df0c82",
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unchanged public starter control",
+          "score": {
+            "passed": false,
+            "score": 0.4,
+            "points": 2,
+            "max_points": 5,
+            "reason": "one or more executable cases failed",
+            "cases_passed": 2,
+            "cases_total": 5
+          },
+          "trace": [
+            {
+              "action": "read",
+              "path": "solution.py",
+              "bytes": 81,
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "python",
+              "candidate_sha256": "624d8e8df54b63c98eea03df888ef1421312ed58a6480b1ebf7e1a4e20df0c82"
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "scored_trusted_starter_control"
+            }
+          ],
+          "elapsed_ms": 166.72,
+          "validation_ms": 133.36,
+          "agent_ms": 0.26,
+          "score_ms": 33.06,
+          "tool_calls": 1,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-cc5e3ec0e822a6ea9f624b1d",
+          "family": "analytics.duplicate_events",
+          "domain": "data_analytics",
+          "declared_difficulty": 2,
+          "agent": "deterministic_public_rules_v1",
+          "status": "scored",
+          "proposal_kind": "sql",
+          "proposal_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5",
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "",
+          "score": {
+            "passed": true,
+            "score": 1.0,
+            "points": 1,
+            "max_points": 1,
+            "reason": "correct",
+            "cases_passed": 1,
+            "cases_total": 1
+          },
+          "trace": [
+            {
+              "action": "read",
+              "path": "schema.json",
+              "bytes": 437,
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "sql",
+              "candidate_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5"
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "scored"
+            }
+          ],
+          "elapsed_ms": 7.75,
+          "validation_ms": 6.22,
+          "agent_ms": 0.36,
+          "score_ms": 1.15,
+          "tool_calls": 1,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-e706db4329fe587d6664686f",
+          "family": "analytics.duplicate_events",
+          "domain": "data_analytics",
+          "declared_difficulty": 2,
+          "agent": "deterministic_public_rules_v1",
+          "status": "scored",
+          "proposal_kind": "sql",
+          "proposal_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5",
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "",
+          "score": {
+            "passed": true,
+            "score": 1.0,
+            "points": 1,
+            "max_points": 1,
+            "reason": "correct",
+            "cases_passed": 1,
+            "cases_total": 1
+          },
+          "trace": [
+            {
+              "action": "read",
+              "path": "schema.json",
+              "bytes": 437,
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "sql",
+              "candidate_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5"
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "scored"
+            }
+          ],
+          "elapsed_ms": 7.78,
+          "validation_ms": 5.93,
+          "agent_ms": 0.36,
+          "score_ms": 1.47,
+          "tool_calls": 1,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-2a5feebf267839d0fae6d849",
+          "family": "data.latest_record_dedup",
+          "domain": "data_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "scored_trusted_starter_control",
+          "proposal_kind": "python",
+          "proposal_sha256": "aa317d5aa8a0daee50f932cf63ea8d85ea30c2f0319b5db692c9e04aa4c88fce",
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unchanged public starter control",
+          "score": {
+            "passed": false,
+            "score": 0.6,
+            "points": 3,
+            "max_points": 5,
+            "reason": "one or more executable cases failed",
+            "cases_passed": 3,
+            "cases_total": 5
+          },
+          "trace": [
+            {
+              "action": "read",
+              "path": "solution.py",
+              "bytes": 116,
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "python",
+              "candidate_sha256": "aa317d5aa8a0daee50f932cf63ea8d85ea30c2f0319b5db692c9e04aa4c88fce"
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "scored_trusted_starter_control"
+            }
+          ],
+          "elapsed_ms": 167.46,
+          "validation_ms": 133.31,
+          "agent_ms": 0.25,
+          "score_ms": 33.88,
+          "tool_calls": 1,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-27250530c3e6ff9d4e3dc2eb",
+          "family": "data.latest_record_dedup",
+          "domain": "data_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "scored_trusted_starter_control",
+          "proposal_kind": "python",
+          "proposal_sha256": "aa317d5aa8a0daee50f932cf63ea8d85ea30c2f0319b5db692c9e04aa4c88fce",
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unchanged public starter control",
+          "score": {
+            "passed": false,
+            "score": 0.6,
+            "points": 3,
+            "max_points": 5,
+            "reason": "one or more executable cases failed",
+            "cases_passed": 3,
+            "cases_total": 5
+          },
+          "trace": [
+            {
+              "action": "read",
+              "path": "solution.py",
+              "bytes": 116,
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "python",
+              "candidate_sha256": "aa317d5aa8a0daee50f932cf63ea8d85ea30c2f0319b5db692c9e04aa4c88fce"
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "scored_trusted_starter_control"
+            }
+          ],
+          "elapsed_ms": 166.82,
+          "validation_ms": 133.26,
+          "agent_ms": 0.26,
+          "score_ms": 33.27,
+          "tool_calls": 1,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-523cd27f52b927153b9410bc",
+          "family": "devops.dependency_impact",
+          "domain": "devops_reliability",
+          "declared_difficulty": 4,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 102.08,
+          "validation_ms": 101.67,
+          "agent_ms": 0.4,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-3ec6f0e04deedafd0e23493a",
+          "family": "devops.dependency_impact",
+          "domain": "devops_reliability",
+          "declared_difficulty": 4,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 102.15,
+          "validation_ms": 101.98,
+          "agent_ms": 0.16,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-729cb0fab522212e4ed833d4",
+          "family": "document.invoice_extract",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.53,
+          "validation_ms": 103.11,
+          "agent_ms": 0.41,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-0bc59da0ac6cb35e714bc16f",
+          "family": "document.invoice_extract",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.85,
+          "validation_ms": 103.48,
+          "agent_ms": 0.32,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-15da67c2d0738a1c8a609f12",
+          "family": "document.table_normalization",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.39,
+          "validation_ms": 101.14,
+          "agent_ms": 0.23,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-487d21a4441ed072d4e4b5dc",
+          "family": "document.table_normalization",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.42,
+          "validation_ms": 101.18,
+          "agent_ms": 0.23,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-62704283caa19a4f68fc0481",
+          "family": "software.pagination",
+          "domain": "software_engineering",
+          "declared_difficulty": 2,
+          "agent": "deterministic_public_rules_v1",
+          "status": "scored_trusted_starter_control",
+          "proposal_kind": "python",
+          "proposal_sha256": "f37f8103fbc4cee3a3ef835906ec550a42d156bc84e1669e53660ec64dbc1541",
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unchanged public starter control",
+          "score": {
+            "passed": false,
+            "score": 0.2,
+            "points": 1,
+            "max_points": 5,
+            "reason": "one or more executable cases failed",
+            "cases_passed": 1,
+            "cases_total": 5
+          },
+          "trace": [
+            {
+              "action": "read",
+              "path": "solution.py",
+              "bytes": 180,
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "python",
+              "candidate_sha256": "f37f8103fbc4cee3a3ef835906ec550a42d156bc84e1669e53660ec64dbc1541"
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "scored_trusted_starter_control"
+            }
+          ],
+          "elapsed_ms": 166.35,
+          "validation_ms": 132.98,
+          "agent_ms": 0.37,
+          "score_ms": 32.98,
+          "tool_calls": 1,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-fc4d8cea4eb12fc5aebd305d",
+          "family": "software.pagination",
+          "domain": "software_engineering",
+          "declared_difficulty": 2,
+          "agent": "deterministic_public_rules_v1",
+          "status": "scored_trusted_starter_control",
+          "proposal_kind": "python",
+          "proposal_sha256": "f37f8103fbc4cee3a3ef835906ec550a42d156bc84e1669e53660ec64dbc1541",
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unchanged public starter control",
+          "score": {
+            "passed": false,
+            "score": 0.2,
+            "points": 1,
+            "max_points": 5,
+            "reason": "one or more executable cases failed",
+            "cases_passed": 1,
+            "cases_total": 5
+          },
+          "trace": [
+            {
+              "action": "read",
+              "path": "solution.py",
+              "bytes": 180,
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "python",
+              "candidate_sha256": "f37f8103fbc4cee3a3ef835906ec550a42d156bc84e1669e53660ec64dbc1541"
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "scored_trusted_starter_control"
+            }
+          ],
+          "elapsed_ms": 166.24,
+          "validation_ms": 132.62,
+          "agent_ms": 0.26,
+          "score_ms": 33.33,
+          "tool_calls": 1,
+          "invalid_actions": 0
+        }
+      ],
+      "deterministic_sql_preview_v1": [
+        {
+          "task_id": "sf2-25092283e6d7f63352827a35",
+          "family": "ai.retrieval_ranking",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.5,
+          "validation_ms": 101.24,
+          "agent_ms": 0.25,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-df7a43f2978d5e024812de58",
+          "family": "ai.retrieval_ranking",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.7,
+          "validation_ms": 101.49,
+          "agent_ms": 0.2,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-3fffed7d3458a5ddc5ac683f",
+          "family": "ai.structured_response",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 133.62,
+          "validation_ms": 133.35,
+          "agent_ms": 0.26,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-878b4fb0526621dd95a8eea3",
+          "family": "ai.structured_response",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 133.01,
+          "validation_ms": 132.76,
+          "agent_ms": 0.24,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-cc5e3ec0e822a6ea9f624b1d",
+          "family": "analytics.duplicate_events",
+          "domain": "data_analytics",
+          "declared_difficulty": 2,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "scored",
+          "proposal_kind": "sql",
+          "proposal_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5",
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "",
+          "score": {
+            "passed": true,
+            "score": 1.0,
+            "points": 1,
+            "max_points": 1,
+            "reason": "correct",
+            "cases_passed": 1,
+            "cases_total": 1
+          },
+          "trace": [
+            {
+              "action": "read",
+              "path": "schema.json",
+              "bytes": 437,
+              "sequence": 1
+            },
+            {
+              "action": "read",
+              "path": "schema.json",
+              "bytes": 437,
+              "sequence": 2
+            },
+            {
+              "action": "sql_preview",
+              "status": "ok",
+              "query_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5",
+              "rows": 3,
+              "sequence": 3
+            },
+            {
+              "action": "submit",
+              "status": "ok",
+              "submission": "sql",
+              "candidate_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5",
+              "sequence": 4
+            },
+            {
+              "sequence": 5,
+              "action": "proposal",
+              "kind": "sql",
+              "candidate_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5"
+            },
+            {
+              "sequence": 6,
+              "action": "grade",
+              "status": "scored"
+            }
+          ],
+          "elapsed_ms": 8.72,
+          "validation_ms": 6.79,
+          "agent_ms": 0.72,
+          "score_ms": 1.18,
+          "tool_calls": 3,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-e706db4329fe587d6664686f",
+          "family": "analytics.duplicate_events",
+          "domain": "data_analytics",
+          "declared_difficulty": 2,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "scored",
+          "proposal_kind": "sql",
+          "proposal_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5",
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "",
+          "score": {
+            "passed": true,
+            "score": 1.0,
+            "points": 1,
+            "max_points": 1,
+            "reason": "correct",
+            "cases_passed": 1,
+            "cases_total": 1
+          },
+          "trace": [
+            {
+              "action": "read",
+              "path": "schema.json",
+              "bytes": 437,
+              "sequence": 1
+            },
+            {
+              "action": "read",
+              "path": "schema.json",
+              "bytes": 437,
+              "sequence": 2
+            },
+            {
+              "action": "sql_preview",
+              "status": "ok",
+              "query_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5",
+              "rows": 3,
+              "sequence": 3
+            },
+            {
+              "action": "submit",
+              "status": "ok",
+              "submission": "sql",
+              "candidate_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5",
+              "sequence": 4
+            },
+            {
+              "sequence": 5,
+              "action": "proposal",
+              "kind": "sql",
+              "candidate_sha256": "0659f4f4d14a62aa6c39322a3891ff7359283bd135d54d29c744f2f8df6d7be5"
+            },
+            {
+              "sequence": 6,
+              "action": "grade",
+              "status": "scored"
+            }
+          ],
+          "elapsed_ms": 8.22,
+          "validation_ms": 6.37,
+          "agent_ms": 0.64,
+          "score_ms": 1.17,
+          "tool_calls": 3,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-2a5feebf267839d0fae6d849",
+          "family": "data.latest_record_dedup",
+          "domain": "data_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 133.53,
+          "validation_ms": 133.2,
+          "agent_ms": 0.32,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-27250530c3e6ff9d4e3dc2eb",
+          "family": "data.latest_record_dedup",
+          "domain": "data_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 133.38,
+          "validation_ms": 133.12,
+          "agent_ms": 0.25,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-523cd27f52b927153b9410bc",
+          "family": "devops.dependency_impact",
+          "domain": "devops_reliability",
+          "declared_difficulty": 4,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 100.98,
+          "validation_ms": 100.78,
+          "agent_ms": 0.19,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-3ec6f0e04deedafd0e23493a",
+          "family": "devops.dependency_impact",
+          "domain": "devops_reliability",
+          "declared_difficulty": 4,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 184.85,
+          "validation_ms": 184.5,
+          "agent_ms": 0.3,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-729cb0fab522212e4ed833d4",
+          "family": "document.invoice_extract",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.46,
+          "validation_ms": 103.08,
+          "agent_ms": 0.37,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-0bc59da0ac6cb35e714bc16f",
+          "family": "document.invoice_extract",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 102.56,
+          "validation_ms": 102.21,
+          "agent_ms": 0.34,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-15da67c2d0738a1c8a609f12",
+          "family": "document.table_normalization",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.98,
+          "validation_ms": 101.71,
+          "agent_ms": 0.26,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-487d21a4441ed072d4e4b5dc",
+          "family": "document.table_normalization",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.66,
+          "validation_ms": 102.98,
+          "agent_ms": 0.66,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-62704283caa19a4f68fc0481",
+          "family": "software.pagination",
+          "domain": "software_engineering",
+          "declared_difficulty": 2,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 133.78,
+          "validation_ms": 133.49,
+          "agent_ms": 0.28,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-fc4d8cea4eb12fc5aebd305d",
+          "family": "software.pagination",
+          "domain": "software_engineering",
+          "declared_difficulty": 2,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 133.22,
+          "validation_ms": 133.0,
+          "agent_ms": 0.21,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        }
+      ],
+      "deterministic_devops_rules_v1": [
+        {
+          "task_id": "sf2-25092283e6d7f63352827a35",
+          "family": "ai.retrieval_ranking",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 100.88,
+          "validation_ms": 100.69,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-df7a43f2978d5e024812de58",
+          "family": "ai.retrieval_ranking",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.51,
+          "validation_ms": 100.87,
+          "agent_ms": 0.63,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-3fffed7d3458a5ddc5ac683f",
+          "family": "ai.structured_response",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 167.28,
+          "validation_ms": 167.07,
+          "agent_ms": 0.2,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-878b4fb0526621dd95a8eea3",
+          "family": "ai.structured_response",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 134.01,
+          "validation_ms": 133.79,
+          "agent_ms": 0.2,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-cc5e3ec0e822a6ea9f624b1d",
+          "family": "analytics.duplicate_events",
+          "domain": "data_analytics",
+          "declared_difficulty": 2,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 7.15,
+          "validation_ms": 6.7,
+          "agent_ms": 0.44,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-e706db4329fe587d6664686f",
+          "family": "analytics.duplicate_events",
+          "domain": "data_analytics",
+          "declared_difficulty": 2,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 7.09,
+          "validation_ms": 6.73,
+          "agent_ms": 0.35,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-2a5feebf267839d0fae6d849",
+          "family": "data.latest_record_dedup",
+          "domain": "data_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 133.89,
+          "validation_ms": 133.59,
+          "agent_ms": 0.29,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-27250530c3e6ff9d4e3dc2eb",
+          "family": "data.latest_record_dedup",
+          "domain": "data_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 166.02,
+          "validation_ms": 165.8,
+          "agent_ms": 0.21,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-523cd27f52b927153b9410bc",
+          "family": "devops.dependency_impact",
+          "domain": "devops_reliability",
+          "declared_difficulty": 4,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "scored",
+          "proposal_kind": "json",
+          "proposal_sha256": "5be083bf10a2d8e6ea4088754b96a1e94299e714275ee92fb089424589a02440",
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "",
+          "score": {
+            "passed": true,
+            "score": 1.0,
+            "points": 1,
+            "max_points": 1,
+            "reason": "correct",
+            "cases_passed": 1,
+            "cases_total": 1
+          },
+          "trace": [
+            {
+              "action": "read",
+              "path": "input.json",
+              "bytes": 421,
+              "sequence": 1
+            },
+            {
+              "action": "submit",
+              "status": "ok",
+              "submission": "json",
+              "candidate_sha256": "5be083bf10a2d8e6ea4088754b96a1e94299e714275ee92fb089424589a02440",
+              "sequence": 2
+            },
+            {
+              "sequence": 3,
+              "action": "proposal",
+              "kind": "json",
+              "candidate_sha256": "5be083bf10a2d8e6ea4088754b96a1e94299e714275ee92fb089424589a02440"
+            },
+            {
+              "sequence": 4,
+              "action": "grade",
+              "status": "scored"
+            }
+          ],
+          "elapsed_ms": 145.32,
+          "validation_ms": 144.0,
+          "agent_ms": 0.37,
+          "score_ms": 0.93,
+          "tool_calls": 1,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-3ec6f0e04deedafd0e23493a",
+          "family": "devops.dependency_impact",
+          "domain": "devops_reliability",
+          "declared_difficulty": 4,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "scored",
+          "proposal_kind": "json",
+          "proposal_sha256": "6a230880d9b54b26fbf405a9274cb1eba93dcc9b183a097d82aa382d72d388d2",
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "",
+          "score": {
+            "passed": true,
+            "score": 1.0,
+            "points": 1,
+            "max_points": 1,
+            "reason": "correct",
+            "cases_passed": 1,
+            "cases_total": 1
+          },
+          "trace": [
+            {
+              "action": "read",
+              "path": "input.json",
+              "bytes": 419,
+              "sequence": 1
+            },
+            {
+              "action": "submit",
+              "status": "ok",
+              "submission": "json",
+              "candidate_sha256": "6a230880d9b54b26fbf405a9274cb1eba93dcc9b183a097d82aa382d72d388d2",
+              "sequence": 2
+            },
+            {
+              "sequence": 3,
+              "action": "proposal",
+              "kind": "json",
+              "candidate_sha256": "6a230880d9b54b26fbf405a9274cb1eba93dcc9b183a097d82aa382d72d388d2"
+            },
+            {
+              "sequence": 4,
+              "action": "grade",
+              "status": "scored"
+            }
+          ],
+          "elapsed_ms": 102.59,
+          "validation_ms": 101.56,
+          "agent_ms": 0.24,
+          "score_ms": 0.77,
+          "tool_calls": 1,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-729cb0fab522212e4ed833d4",
+          "family": "document.invoice_extract",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 107.04,
+          "validation_ms": 106.63,
+          "agent_ms": 0.4,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-0bc59da0ac6cb35e714bc16f",
+          "family": "document.invoice_extract",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.01,
+          "validation_ms": 102.56,
+          "agent_ms": 0.43,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-15da67c2d0738a1c8a609f12",
+          "family": "document.table_normalization",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 105.03,
+          "validation_ms": 104.76,
+          "agent_ms": 0.25,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-487d21a4441ed072d4e4b5dc",
+          "family": "document.table_normalization",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.25,
+          "validation_ms": 101.0,
+          "agent_ms": 0.24,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-62704283caa19a4f68fc0481",
+          "family": "software.pagination",
+          "domain": "software_engineering",
+          "declared_difficulty": 2,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 132.77,
+          "validation_ms": 132.54,
+          "agent_ms": 0.22,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-fc4d8cea4eb12fc5aebd305d",
+          "family": "software.pagination",
+          "domain": "software_engineering",
+          "declared_difficulty": 2,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 234.04,
+          "validation_ms": 233.79,
+          "agent_ms": 0.24,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        }
+      ]
+    },
+    "unseen_family": {
+      "deterministic_public_rules_v1": [
+        {
+          "task_id": "sf2-56c9910f0db1a83f60b108b6",
+          "family": "document.policy_version",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 104.32,
+          "validation_ms": 103.86,
+          "agent_ms": 0.45,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-ef88ba74cab4b452e5c6985f",
+          "family": "document.classification",
+          "domain": "document_intelligence",
+          "declared_difficulty": 2,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.97,
+          "validation_ms": 101.6,
+          "agent_ms": 0.36,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-b93f07a3bd7f2cfc85e64d3f",
+          "family": "ai.tool_routing",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 134.76,
+          "validation_ms": 134.57,
+          "agent_ms": 0.19,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-1e5ad36c7b3ae7ede0bd5055",
+          "family": "ai.citation_audit",
+          "domain": "ai_engineering",
+          "declared_difficulty": 4,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 102.52,
+          "validation_ms": 102.34,
+          "agent_ms": 0.17,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-f415e9f75f9bc2725101c473",
+          "family": "document.classification",
+          "domain": "document_intelligence",
+          "declared_difficulty": 2,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.31,
+          "validation_ms": 102.96,
+          "agent_ms": 0.33,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+          "family": "ai.tool_routing",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.07,
+          "validation_ms": 100.89,
+          "agent_ms": 0.17,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-342f9a9a64a0520917108bc4",
+          "family": "devops.telemetry_regression",
+          "domain": "devops_reliability",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.57,
+          "validation_ms": 101.38,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-a2f88f4562008b4e4a590a71",
+          "family": "document.policy_version",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.84,
+          "validation_ms": 103.28,
+          "agent_ms": 0.55,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-e168ecc22ed27c7f96899877",
+          "family": "devops.telemetry_regression",
+          "domain": "devops_reliability",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.12,
+          "validation_ms": 100.94,
+          "agent_ms": 0.17,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+          "family": "ai.citation_audit",
+          "domain": "ai_engineering",
+          "declared_difficulty": 4,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.31,
+          "validation_ms": 101.13,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        }
+      ],
+      "deterministic_sql_preview_v1": [
+        {
+          "task_id": "sf2-56c9910f0db1a83f60b108b6",
+          "family": "document.policy_version",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 104.34,
+          "validation_ms": 103.84,
+          "agent_ms": 0.48,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-ef88ba74cab4b452e5c6985f",
+          "family": "document.classification",
+          "domain": "document_intelligence",
+          "declared_difficulty": 2,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.8,
+          "validation_ms": 103.43,
+          "agent_ms": 0.36,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-b93f07a3bd7f2cfc85e64d3f",
+          "family": "ai.tool_routing",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 100.83,
+          "validation_ms": 100.63,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-1e5ad36c7b3ae7ede0bd5055",
+          "family": "ai.citation_audit",
+          "domain": "ai_engineering",
+          "declared_difficulty": 4,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 102.92,
+          "validation_ms": 102.73,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-f415e9f75f9bc2725101c473",
+          "family": "document.classification",
+          "domain": "document_intelligence",
+          "declared_difficulty": 2,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.05,
+          "validation_ms": 102.71,
+          "agent_ms": 0.33,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+          "family": "ai.tool_routing",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.11,
+          "validation_ms": 100.87,
+          "agent_ms": 0.22,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-342f9a9a64a0520917108bc4",
+          "family": "devops.telemetry_regression",
+          "domain": "devops_reliability",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.63,
+          "validation_ms": 101.44,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-a2f88f4562008b4e4a590a71",
+          "family": "document.policy_version",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.72,
+          "validation_ms": 103.27,
+          "agent_ms": 0.43,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-e168ecc22ed27c7f96899877",
+          "family": "devops.telemetry_regression",
+          "domain": "devops_reliability",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.43,
+          "validation_ms": 101.2,
+          "agent_ms": 0.21,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+          "family": "ai.citation_audit",
+          "domain": "ai_engineering",
+          "declared_difficulty": 4,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 110.15,
+          "validation_ms": 109.91,
+          "agent_ms": 0.23,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        }
+      ],
+      "deterministic_devops_rules_v1": [
+        {
+          "task_id": "sf2-56c9910f0db1a83f60b108b6",
+          "family": "document.policy_version",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 104.5,
+          "validation_ms": 104.04,
+          "agent_ms": 0.45,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-ef88ba74cab4b452e5c6985f",
+          "family": "document.classification",
+          "domain": "document_intelligence",
+          "declared_difficulty": 2,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.02,
+          "validation_ms": 102.61,
+          "agent_ms": 0.4,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-b93f07a3bd7f2cfc85e64d3f",
+          "family": "ai.tool_routing",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.59,
+          "validation_ms": 101.24,
+          "agent_ms": 0.22,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-1e5ad36c7b3ae7ede0bd5055",
+          "family": "ai.citation_audit",
+          "domain": "ai_engineering",
+          "declared_difficulty": 4,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.01,
+          "validation_ms": 100.83,
+          "agent_ms": 0.17,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-f415e9f75f9bc2725101c473",
+          "family": "document.classification",
+          "domain": "document_intelligence",
+          "declared_difficulty": 2,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 102.85,
+          "validation_ms": 102.27,
+          "agent_ms": 0.57,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-ed098ffeaf7a46f6fab2df62",
+          "family": "ai.tool_routing",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 134.0,
+          "validation_ms": 133.81,
+          "agent_ms": 0.19,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-342f9a9a64a0520917108bc4",
+          "family": "devops.telemetry_regression",
+          "domain": "devops_reliability",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.45,
+          "validation_ms": 101.25,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-a2f88f4562008b4e4a590a71",
+          "family": "document.policy_version",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.68,
+          "validation_ms": 103.22,
+          "agent_ms": 0.44,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-e168ecc22ed27c7f96899877",
+          "family": "devops.telemetry_regression",
+          "domain": "devops_reliability",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.45,
+          "validation_ms": 101.21,
+          "agent_ms": 0.23,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-7c708c74b0f583a40fe1f2c3",
+          "family": "ai.citation_audit",
+          "domain": "ai_engineering",
+          "declared_difficulty": 4,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 100.98,
+          "validation_ms": 100.74,
+          "agent_ms": 0.23,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        }
+      ]
+    },
+    "unseen_family_tighter_budget": {
+      "deterministic_public_rules_v1": [
+        {
+          "task_id": "sf2-0c393caa6b41e60e6f94318e",
+          "family": "document.policy_version",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 104.23,
+          "validation_ms": 103.78,
+          "agent_ms": 0.44,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-7c17925b1343e67c61117cc2",
+          "family": "document.classification",
+          "domain": "document_intelligence",
+          "declared_difficulty": 2,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 102.89,
+          "validation_ms": 102.47,
+          "agent_ms": 0.41,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-cc8c39251ba1076dfc49d276",
+          "family": "ai.tool_routing",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.23,
+          "validation_ms": 101.05,
+          "agent_ms": 0.17,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-437677ac8c33e4d91dde4777",
+          "family": "ai.citation_audit",
+          "domain": "ai_engineering",
+          "declared_difficulty": 4,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 100.93,
+          "validation_ms": 100.75,
+          "agent_ms": 0.17,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-9c02b04e45acc0a10ac7ee8c",
+          "family": "document.classification",
+          "domain": "document_intelligence",
+          "declared_difficulty": 2,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 102.77,
+          "validation_ms": 102.4,
+          "agent_ms": 0.36,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-ab9a95f6f8a562f166320387",
+          "family": "ai.tool_routing",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 102.08,
+          "validation_ms": 101.89,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-cba8c969a19f7968f4d3f182",
+          "family": "devops.telemetry_regression",
+          "domain": "devops_reliability",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.4,
+          "validation_ms": 101.17,
+          "agent_ms": 0.22,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-8703148ac427ec9917003abe",
+          "family": "document.policy_version",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 112.09,
+          "validation_ms": 111.63,
+          "agent_ms": 0.46,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-00a0716ba2a1a224488c1acc",
+          "family": "devops.telemetry_regression",
+          "domain": "devops_reliability",
+          "declared_difficulty": 3,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.26,
+          "validation_ms": 101.07,
+          "agent_ms": 0.17,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-e3222b6284bf9260f7b5a0f1",
+          "family": "ai.citation_audit",
+          "domain": "ai_engineering",
+          "declared_difficulty": 4,
+          "agent": "deterministic_public_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "unsupported output",
+          "score": null,
+          "trace": [
+            {
+              "sequence": 1,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 2,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.11,
+          "validation_ms": 100.92,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        }
+      ],
+      "deterministic_sql_preview_v1": [
+        {
+          "task_id": "sf2-0c393caa6b41e60e6f94318e",
+          "family": "document.policy_version",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 104.1,
+          "validation_ms": 103.59,
+          "agent_ms": 0.5,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-7c17925b1343e67c61117cc2",
+          "family": "document.classification",
+          "domain": "document_intelligence",
+          "declared_difficulty": 2,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 104.57,
+          "validation_ms": 103.77,
+          "agent_ms": 0.79,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-cc8c39251ba1076dfc49d276",
+          "family": "ai.tool_routing",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 102.23,
+          "validation_ms": 102.03,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-437677ac8c33e4d91dde4777",
+          "family": "ai.citation_audit",
+          "domain": "ai_engineering",
+          "declared_difficulty": 4,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.97,
+          "validation_ms": 101.78,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-9c02b04e45acc0a10ac7ee8c",
+          "family": "document.classification",
+          "domain": "document_intelligence",
+          "declared_difficulty": 2,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.46,
+          "validation_ms": 103.08,
+          "agent_ms": 0.38,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-ab9a95f6f8a562f166320387",
+          "family": "ai.tool_routing",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.51,
+          "validation_ms": 101.31,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-cba8c969a19f7968f4d3f182",
+          "family": "devops.telemetry_regression",
+          "domain": "devops_reliability",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.39,
+          "validation_ms": 101.12,
+          "agent_ms": 0.27,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-8703148ac427ec9917003abe",
+          "family": "document.policy_version",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 104.27,
+          "validation_ms": 103.77,
+          "agent_ms": 0.49,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-00a0716ba2a1a224488c1acc",
+          "family": "devops.telemetry_regression",
+          "domain": "devops_reliability",
+          "declared_difficulty": 3,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.04,
+          "validation_ms": 100.85,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-e3222b6284bf9260f7b5a0f1",
+          "family": "ai.citation_audit",
+          "domain": "ai_engineering",
+          "declared_difficulty": 4,
+          "agent": "deterministic_sql_preview_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 104.11,
+          "validation_ms": 103.92,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        }
+      ],
+      "deterministic_devops_rules_v1": [
+        {
+          "task_id": "sf2-0c393caa6b41e60e6f94318e",
+          "family": "document.policy_version",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 104.4,
+          "validation_ms": 103.74,
+          "agent_ms": 0.65,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-7c17925b1343e67c61117cc2",
+          "family": "document.classification",
+          "domain": "document_intelligence",
+          "declared_difficulty": 2,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 103.51,
+          "validation_ms": 103.16,
+          "agent_ms": 0.33,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-cc8c39251ba1076dfc49d276",
+          "family": "ai.tool_routing",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.5,
+          "validation_ms": 101.3,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-437677ac8c33e4d91dde4777",
+          "family": "ai.citation_audit",
+          "domain": "ai_engineering",
+          "declared_difficulty": 4,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.46,
+          "validation_ms": 101.26,
+          "agent_ms": 0.19,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-9c02b04e45acc0a10ac7ee8c",
+          "family": "document.classification",
+          "domain": "document_intelligence",
+          "declared_difficulty": 2,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 102.87,
+          "validation_ms": 102.52,
+          "agent_ms": 0.33,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-ab9a95f6f8a562f166320387",
+          "family": "ai.tool_routing",
+          "domain": "ai_engineering",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.32,
+          "validation_ms": 101.09,
+          "agent_ms": 0.22,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-cba8c969a19f7968f4d3f182",
+          "family": "devops.telemetry_regression",
+          "domain": "devops_reliability",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.71,
+          "validation_ms": 101.51,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-8703148ac427ec9917003abe",
+          "family": "document.policy_version",
+          "domain": "document_intelligence",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 104.04,
+          "validation_ms": 103.59,
+          "agent_ms": 0.44,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-00a0716ba2a1a224488c1acc",
+          "family": "devops.telemetry_regression",
+          "domain": "devops_reliability",
+          "declared_difficulty": 3,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 101.84,
+          "validation_ms": 101.64,
+          "agent_ms": 0.19,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        },
+        {
+          "task_id": "sf2-e3222b6284bf9260f7b5a0f1",
+          "family": "ai.citation_audit",
+          "domain": "ai_engineering",
+          "declared_difficulty": 4,
+          "agent": "deterministic_devops_rules_v1",
+          "status": "abstained",
+          "proposal_kind": "abstain",
+          "proposal_sha256": null,
+          "model": null,
+          "usage": null,
+          "cost": null,
+          "reason": "policy_abstained",
+          "score": null,
+          "trace": [
+            {
+              "action": "abstain",
+              "status": "ok",
+              "sequence": 1
+            },
+            {
+              "sequence": 2,
+              "action": "proposal",
+              "kind": "abstain",
+              "candidate_sha256": null
+            },
+            {
+              "sequence": 3,
+              "action": "grade",
+              "status": "abstained"
+            }
+          ],
+          "elapsed_ms": 102.64,
+          "validation_ms": 102.46,
+          "agent_ms": 0.18,
+          "score_ms": 0.0,
+          "tool_calls": 0,
+          "invalid_actions": 0
+        }
+      ]
+    }
+  },
+  "scope": "fixed hand-written policies, no fitting; seen/unseen families have different composition, not a causal comparison; paired tightened budgets reuse parents; no unseen execution environment or LLM generalization claim"
+}

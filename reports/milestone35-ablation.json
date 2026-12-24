@@ -1,0 +1,248 @@
+{
+  "kind": "matched_component_ablation",
+  "n_roots": 16,
+  "validation_gate": {
+    "without_gate_admitted": 32,
+    "without_gate_bad_admitted": 16,
+    "with_gate_admitted": 16,
+    "with_gate_bad_admitted": 0,
+    "rows": [
+      {
+        "task_id": "sf2-0bb80ca5d3697ec92f7792e8",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-57c6a79ec02bac6012279abb",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-6fa97eff920d174f1e95520c",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-70b24b3639e304caf79fa34f",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-747469d461503d93bf356786",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-bb62f80cb157dbba95278457",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-097eda9f45a489adfe95ebdf",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-0ca06d643aa68330e15d7a43",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-68ba81b0eb549dc96d2da3fd",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-1e5ad36c7b3ae7ede0bd5055",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-342f9a9a64a0520917108bc4",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-56c9910f0db1a83f60b108b6",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-b93f07a3bd7f2cfc85e64d3f",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      },
+      {
+        "task_id": "sf2-ef88ba74cab4b452e5c6985f",
+        "valid_accepted": true,
+        "corrupt_accepted": false
+      }
+    ]
+  },
+  "mutation": {
+    "without_mutation_new_exact_content": 0,
+    "with_mutation_accepted": 16,
+    "with_mutation_new_exact_content": 16,
+    "with_mutation_new_logical_content": 16,
+    "rows": [
+      {
+        "parent": "sf2-0bb80ca5d3697ec92f7792e8",
+        "child": "sf2-743f0556c63d7a67fa11ce25",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-45e1ad0c5ce33ce897a959d2",
+        "child": "sf2-1b8d0dbc6bed62e87a5a0f73",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-57c6a79ec02bac6012279abb",
+        "child": "sf2-b4affdf007818a2c70cd7a8f",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-6fa97eff920d174f1e95520c",
+        "child": "sf2-531dec0a8fb3152a0892951b",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-70b24b3639e304caf79fa34f",
+        "child": "sf2-15a394c28950127696fdffd9",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-747469d461503d93bf356786",
+        "child": "sf2-d9a2309a0ac924773608466d",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-7fc3f5dd00a1129e6d67c66f",
+        "child": "sf2-2e20e45348fab55cf8cd496c",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-bb62f80cb157dbba95278457",
+        "child": "sf2-b9bfeb69a1cadee4c9ab9c57",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-097eda9f45a489adfe95ebdf",
+        "child": "sf2-727f01ce83f37de0628d685d",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-0ca06d643aa68330e15d7a43",
+        "child": "sf2-40def39def2a3395f8be049e",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-68ba81b0eb549dc96d2da3fd",
+        "child": "sf2-4cc6fd04172240aea41a2e2e",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-1e5ad36c7b3ae7ede0bd5055",
+        "child": "sf2-e9bc993bda9dee613426cc62",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-342f9a9a64a0520917108bc4",
+        "child": "sf2-483c13601232f02c59682753",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-56c9910f0db1a83f60b108b6",
+        "child": "sf2-a98435f84ad6c95fdd52af8d",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-b93f07a3bd7f2cfc85e64d3f",
+        "child": "sf2-9375a7d541e804e3b83a2813",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      },
+      {
+        "parent": "sf2-ef88ba74cab4b452e5c6985f",
+        "child": "sf2-e5351153cf7a841c8d07b7f7",
+        "accepted": true,
+        "new_exact_content": true,
+        "new_logical_content": true
+      }
+    ]
+  },
+  "hidden_cases": {
+    "n": 4,
+    "public_only_wrong_pass": 4,
+    "full_wrong_pass": 0,
+    "rows": [
+      {
+        "task_id": "sf2-45e1ad0c5ce33ce897a959d2",
+        "public_only_pass": true,
+        "full_pass": false,
+        "public_cases": 1,
+        "total_cases": 5
+      },
+      {
+        "task_id": "sf2-6fa97eff920d174f1e95520c",
+        "public_only_pass": true,
+        "full_pass": false,
+        "public_cases": 1,
+        "total_cases": 5
+      },
+      {
+        "task_id": "sf2-7fc3f5dd00a1129e6d67c66f",
+        "public_only_pass": true,
+        "full_pass": false,
+        "public_cases": 1,
+        "total_cases": 5
+      },
+      {
+        "task_id": "sf2-68ba81b0eb549dc96d2da3fd",
+        "public_only_pass": true,
+        "full_pass": false,
+        "public_cases": 1,
+        "total_cases": 5
+      }
+    ]
+  },
+  "scope": "controlled matched corrupted-artifact/reseed/public-memorization fixtures; disabled gates are diagnostic only, never admitted to real registry; no model effect or production prevalence estimates"
+}

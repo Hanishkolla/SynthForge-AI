@@ -1,0 +1,18 @@
+{
+  "dashboard_quality": {
+    "catalog_ids_validated": 380,
+    "legacy_tasks_validated": 24,
+    "distinct_public_content": 326,
+    "distinct_logical_content": 310,
+    "initial_duplicate_quarantined": 1,
+    "incorrect_reward_probes_rejected": 248
+  },
+  "dashboard_failures": {
+    "incorrect_reward_probes_accepted": 0,
+    "wrong_memorization_full_pass": 0,
+    "ablation_corrupt_tasks_rejected": 16,
+    "no_op_mutation_rejected": 1,
+    "live_llm_runs": 0
+  },
+  "scope": "Local verified release aggregate. Related variants are not independent tasks."
+}

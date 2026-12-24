@@ -1,0 +1,11 @@
+m7_roots 128
+m19_roots 40
+m12_mutations 63
+m26_roots 80
+m26_mutations 14
+m26_compositions 6
+m26_improvements 7
+m28_new_seeds 16
+m28_budget_shift 10
+m29_reseed 16
+release dataset 380 24 replays 32 exports 6
