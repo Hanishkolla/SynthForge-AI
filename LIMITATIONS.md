@@ -1,10 +1,10 @@
-# Limitations — v0.12.0
+# Limitations — v0.19.0
 
-- 17 executable families across three professional domains; DevOps, document intelligence,
-  AI engineering domains remain schema-only.
-- 16 new families with eight seeds each are a small procedural convenience sample.
+- 22 executable families across four professional domains; document intelligence and
+  AI engineering remain schema-only. DevOps tasks are offline incident reports, not live failures.
+- 21 catalog families with eight seeds each are a small procedural convenience sample.
   Similar templates and public generator source mean no hidden professional benchmark.
-  No human expert realism validation, semantic embeddings or empirical difficulty calibration.
+  No verified expert realism validation or generated semantic embeddings. Exploratory agent-specific calibration uses observed outcomes, not universal difficulty levels.
 - Software repairs are function/module-level with public examples and hidden tests.
   Arbitrary repository-level multi-file fixes, real REST networks, dependency conflicts,
   performance optimization tasks and codebase-wide changes are not covered.
@@ -23,6 +23,20 @@
 - Batch admission and the single-writer local registry reject exact and order-insensitive SQL structural duplicates inside snapshots; semantic/cross-family contamination remains unmeasured.
 - Five mutation operators and a versioned registry are implemented; no feedback-driven learning loop or truly held-out benchmark. Repeated templates are not independent workflows.
 - Public-only traces and provider interfaces exist; no live model calls, training, learning claims, leaderboard, deployment, REST API/dashboard, Redis or distributed evaluation. Docker execution remains live-unverified.
-- 247 passing tests and one skipped Docker test, 128 previously accepted root catalog instances, 63 validated derivatives and 24 legacy pilot tasks. 300 tests and 10,000 tasks remain targets.
+- 307 passing tests and one skipped Docker test, 168 accepted root catalog instances (128 prior + 40 DevOps), 63 validated derivatives and 24 legacy pilot tasks. 10,000 validated tasks remain a target.
 - Windows and Python 3.11 are CI targets; only the Linux 3.12 environment has been
   executed. GitHub Actions has not run in this workspace.
+
+- M19 evaluates deterministic policies only; provider paths are mock-tested.
+  Some policies abstain systematically by family, so conditional score averages
+  can be misleading unless accompanied by attempt and coverage denominators.
+- TF-IDF is lexical similarity, not semantic diversity. Human review and external
+  embeddings are optional inputs, not observed evidence in the release.
+- Calibration uses full-pass/noncompletion labels for one policy at a time. Some
+  levels have no observations, and family-level correlations limit interpretation.
+- The action-loop deadline is cooperative between adapter calls, not a hard
+  timeout for arbitrary plugin code. Requested model output token caps are reserved;
+  input token limits are approximated by prompt bytes. Usage omitted by a provider
+  is not invented. Cost estimates require supplied rates and are not invoices.
+- SQLite tracking is local and checksum-bound, not signed, distributed or
+  proof against malicious modification of the database and checksums together.

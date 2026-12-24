@@ -85,3 +85,14 @@ provider may retain sent synthetic data. PublicWorkspace is a capability-style
 interface for trusted in-process adapters, not a sandbox for arbitrary plugins.
 Local registry digests detect inconsistency, not malicious rewriting of all
 checksums; it is single-writer and not a signed or access-controlled store.
+
+## M13–19 additional boundaries
+Trace data excludes raw candidate source, hidden outputs and raw preview
+responses. Provider requests contain only declared public observations, still
+potentially retained by an external API. Action adapter code is trusted and
+cooperatively bounded; neither the policy deadline nor the local SQL preview
+is a hard OS sandbox. Model-generated Python execution has no host fallback.
+The SQLite tracker stores local researcher-only contract digests and outcomes,
+not provider secrets. Checksums detect accidental inconsistency, not deliberate
+rewrites by somebody with database write access. Optional external review or
+embedding files are unverified inputs. DevOps fixtures never contact live services.

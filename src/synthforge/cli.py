@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import sqlite3
 from dataclasses import asdict
 from pathlib import Path
 
@@ -49,6 +50,11 @@ def write_report(path: Path, bundle: Path, report: dict) -> None:
         json.dump(report, handle, indent=2)
         handle.write("\n")
 
+
+def read_bounded_json(path:Path):
+    if not path.is_file() or path.is_symlink() or path.stat().st_size>20_000_000:
+        raise ValueError("JSON report missing, symlinked or too large")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="synthforge", description=__doc__)
@@ -128,7 +134,41 @@ def main(argv: list[str] | None = None) -> int:
     provider.add_argument("--max-tokens", type=int, default=2048)
     provider.add_argument("--token-field", choices=["max_tokens","max_completion_tokens"], default="max_completion_tokens")
     provider.add_argument("--allow-network", action="store_true")
+    provider.add_argument("--multi-step",action="store_true")
+    provider.add_argument("--max-steps",type=int,default=6)
+    provider.add_argument("--max-total-output-tokens",type=int,default=4096)
     provider.add_argument("--image", default="synthforge-worker:0.12")
+    trajectory = sub.add_parser("trajectory",help="run a bounded public-only deterministic action policy")
+    trajectory.add_argument("bundle",type=Path)
+    trajectory.add_argument("--policy",choices=["sql","devops"],default="sql")
+    trajectory.add_argument("--max-steps",type=int,default=8)
+    trajectory.add_argument("--output",type=Path)
+    metrics = sub.add_parser("metrics",help="measure dataset diversity and workflow-completeness proxies")
+    metrics.add_argument("dataset",type=Path)
+    metrics.add_argument("--per-family",type=int,default=8)
+    metrics.add_argument("--pair-cap",type=int,default=5000)
+    metrics.add_argument("--seed",type=int,default=42)
+    metrics.add_argument("--embeddings",type=Path)
+    metrics.add_argument("--reviews",type=Path)
+    metrics.add_argument("--output",type=Path)
+    for name in ("calibrate","failures"):
+        cmd=sub.add_parser(name,help="analyze actual evaluation outcomes")
+        cmd.add_argument("report",type=Path)
+        cmd.add_argument("--agent")
+        cmd.add_argument("--output",type=Path)
+        if name=="failures":cmd.add_argument("--reviews",type=Path)
+    bench=sub.add_parser("benchmark",help="compare agents on identical validated tasks")
+    bench.add_argument("dataset",type=Path)
+    bench.add_argument("--registry-version")
+    bench.add_argument("--per-family",type=int,default=1)
+    bench.add_argument("--config",type=Path)
+    bench.add_argument("--store",type=Path,required=True)
+    bench.add_argument("--output",type=Path,required=True)
+    bench.add_argument("--allow-network",action="store_true")
+    track=sub.add_parser("experiments",help="list or inspect tracked SQLite experiments")
+    track.add_argument("store",type=Path)
+    track.add_argument("action",choices=["list","show"])
+    track.add_argument("--id")
     args = parser.parse_args(argv)
     try:
         if args.command == "generate":
@@ -261,23 +301,81 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "provider-evaluate":
             from .agents import evaluate_bundle
-            from .providers import ProviderAgent, ProviderConfig
+            from .providers import ProviderAgent, ProviderActionAgent, ProviderConfig
             if not args.allow_network:
                 raise ValueError("provider evaluation requires explicit --allow-network")
             base = args.base_url or ("https://api.openai.com/v1" if args.provider=="openai" else "https://api.anthropic.com/v1")
             config = ProviderConfig(args.provider,args.model,base,args.key_env or
                     ("OPENAI_API_KEY" if args.provider=="openai" else "ANTHROPIC_API_KEY"),
                     max_tokens=args.max_tokens,token_field=args.token_field)
-            result = evaluate_bundle(args.bundle,ProviderAgent(config,allow_network=True),image=args.image)
+            agent=ProviderActionAgent(config,allow_network=True,max_steps=args.max_steps,max_total_output_tokens=args.max_total_output_tokens,image=args.image) if args.multi_step else ProviderAgent(config,allow_network=True)
+            result = evaluate_bundle(args.bundle,agent,image=args.image)
             emit(result)
             return 0 if result["score"] and result["score"]["passed"] else 1
+        if args.command == "trajectory":
+            from .agents import evaluate_bundle
+            from .trajectory import StepAgent,PreviewSQLPolicy,LoopBudget
+            from .devops_policy import DevOpsPolicy
+            result=evaluate_bundle(args.bundle,StepAgent(PreviewSQLPolicy() if args.policy=="sql" else DevOpsPolicy(),budget=LoopBudget(max_steps=args.max_steps)))
+            if args.output:write_report(args.output,args.bundle,result)
+            emit(result)
+            return 0
+        if args.command == "metrics":
+            from .quality_metrics import measure
+            from .agents import select_bundles
+            result=measure(select_bundles(args.dataset,args.per_family),seed=args.seed,pair_cap=args.pair_cap,
+                           embeddings=read_bounded_json(args.embeddings) if args.embeddings else None,
+                           reviews=read_bounded_json(args.reviews) if args.reviews else None)
+            if args.output:write_report(args.output,args.dataset,result)
+            emit(result)
+            return 0
+        if args.command in ("calibrate","failures"):
+            from .calibration import calibrate
+            from .failures import failure_report
+            data=read_bounded_json(args.report)
+            rows=data.get("outcomes",data.get("runs"))
+            if not isinstance(rows,list):raise ValueError("evaluation report must contain outcomes or runs")
+            if args.agent:rows=[r for r in rows if r["agent"]==args.agent]
+            if not rows:raise ValueError("no selected evaluation records")
+            result=calibrate(rows) if args.command=="calibrate" else failure_report(rows,read_bounded_json(args.reviews) if args.reviews else None)
+            if args.output:write_report(args.output,args.report,result)
+            emit(result)
+            return 0
+        if args.command == "benchmark":
+            from .benchmark import controls_spec,BenchmarkSpec,run_benchmark
+            from .agents import select_bundles
+            from .experiments import ExperimentStore
+            if args.output.exists() or args.output.resolve().is_relative_to(args.dataset.resolve()) or args.store.resolve().is_relative_to(args.dataset.resolve()) or args.store.resolve()==args.output.resolve():
+                raise ValueError("benchmark needs fresh report and experiment store outside dataset")
+            spec=BenchmarkSpec.model_validate_json(args.config.read_text()) if args.config else controls_spec()
+            verified=None
+            if args.registry_version:
+                from .registry import read_snapshot,verify_snapshot
+                verified=verify_snapshot(args.dataset,args.registry_version)
+                snap=read_snapshot(args.dataset,args.registry_version)
+                if any(e.split!="pilot" and e.split!="evaluation" for e in snap.entries):
+                    raise ValueError("benchmark registry snapshot must contain only pilot/evaluation entries")
+                selected=[args.dataset/"objects"/e.object_id/"bundle" for e in snap.entries]
+            else:
+                selected=select_bundles(args.dataset,args.per_family)
+            result=run_benchmark(selected,spec,ExperimentStore(args.store),allow_network=args.allow_network,source_snapshot=verified)
+            write_report(args.output,args.dataset,result)
+            emit({k:v for k,v in result.items() if k not in ("outcomes","failure_analysis","calibration")})
+            return 0
+        if args.command == "experiments":
+            from .experiments import ExperimentStore
+            if not args.store.is_file():raise ValueError("experiment store missing")
+            store=ExperimentStore(args.store)
+            if args.action=="show" and not args.id:raise ValueError("show requires --id")
+            emit({"experiments":store.list()} if args.action=="list" else store.report(args.id))
+            return 0
         if args.command == "validate-manifest":
             dataset = model_json(args.manifest, DatasetManifest)
             emit({"accepted": True, "dataset_id": dataset.dataset_id,
                   "dataset_version": dataset.dataset_version, "entries": len(dataset.entries),
                   "scope": "manifest structure and within-manifest family splits only"})
             return 0
-    except (OSError, ValueError, TypeError, RecursionError) as exc:
+    except (OSError, ValueError, TypeError, RecursionError, KeyError, sqlite3.Error) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     return 2

@@ -112,3 +112,27 @@ workers. See runtime metadata for exact software versions.
 
 Concurrency, versioned registry, production storage, cleanup of rejected bundles, APIs,
 and robust sandboxing are deferred rather than simulated with placeholders.
+
+## M13–19 research pipeline
+
+```mermaid
+flowchart LR
+  A[Seeded catalog including DevOps] --> B[Canonical validation]
+  B --> C[Versioned registry]
+  C --> D[Public-only action loop]
+  D --> E[SQL / JSON scorer or Docker candidate worker]
+  E --> F[Ordered outcome traces]
+  F --> G[SQLite experiment store]
+  G --> H[Paired benchmark and failure analysis]
+  G --> I[Difficulty diagnostics]
+  C --> J[Dataset structural and lexical metrics]
+  J --> K[Matched mutation diagnostics]
+```
+
+One-shot and bounded action provider adapters send only public metadata and
+declared artifacts/observations. The private evaluator remains in the researcher
+process; candidate Python is routed only to Docker except the existing exact
+trusted starter control. Experiment rows bind task IDs, public/private digests,
+configuration, status and observed results. Provider requests require explicit
+network authorization. Docker is implemented but unverified on a live daemon
+here. The M19 DevOps tasks are offline report oracles, not cluster simulators.

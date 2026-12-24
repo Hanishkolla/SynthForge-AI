@@ -114,3 +114,29 @@ families is diagnostic only. No p-value or broad reliability interval is appropr
 The completed experiment is recorded in EXPERIMENT_RESULTS.md. Future research
 must expand family-disjoint sets and independent expert review, evaluate actual agents,
 control costs, and separate held-out data before any claims about learnability.
+
+## M19 exploratory experiment design
+
+Research questions: Do the mutation operators preserve correctness and change
+public-task content? Can declared difficulty predict complete task success on
+different task families? How do bounded, deliberately specialized deterministic
+policies behave on identical task membership?
+
+Hypotheses: reseed changes input signatures, row reorder does not change logical
+records, context mutation alters text, case expansion/budget mutation preserve
+public content; higher heuristic difficulty may correlate with lower completion;
+specialist policy coverage differs by family. The experiment tests these
+hypotheses with 63 immediate parent-child pairs, a balanced versioned 84-entry
+pilot snapshot, and three authored controls (252 outcome rows). No provider
+models, training runs or external review are involved. Independent variables:
+mutation operator and policy. Dependent variables: canonical correctness,
+exact/logical signature change, shared lexical distance, full-pass, partial score,
+abstention, action counts and wall timings. Use original public rules control as
+the descriptive paired comparison anchor; do not treat the specialist policies
+as trained models. Difficulty model excludes whole task-family groups in
+prediction folds. Bootstrap resamples family-level mean paired differences,
+not individual correlated siblings; naïve Wilson intervals are explicitly
+limited. The small procedural sample and open oracle code prevent claims about
+model capability, statistical significance or real-world generalization.
+Report actual outcome values and grouped categories including unscored outcomes.
+Reproduction: docs/MILESTONES_13_19.md and scripts/release19_experiment.py.

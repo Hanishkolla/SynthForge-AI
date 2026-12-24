@@ -65,6 +65,8 @@ def _apply(b: Blueprint,budget: ResourceBudget,step: MutationStep,index: int) ->
                               "A retail reporting team is reviewing a month-end data quality ticket."),
             "software_engineering":("A maintenance engineer is investigating a reproducible production regression.",
                                     "An internal platform team needs to fix a regression before release."),
+            "devops_reliability":("A reliability engineer is reviewing a synthetic incident handoff.",
+                                  "A platform operations team is auditing a reproducible incident report."),
             "data_engineering":("A batch ingestion team is resolving a data contract incident.",
                                 "A data platform engineer is preparing a quality-controlled handoff."),
         }
@@ -114,7 +116,7 @@ def materialize_variant(family:str,root_seed:int,steps:tuple[MutationStep,...],o
     variant=resolve_variant(family,root_seed,steps)
     if not steps:return generate_family(family,root_seed,output)
     return materialize_blueprint(variant.blueprint,root_seed,output,record_override=variant.generation,
-        lineage_override=variant.lineage,budget_override=variant.budget,dataset_version="0.12.0")
+        lineage_override=variant.lineage,budget_override=variant.budget,dataset_version="0.19.0" if variant.blueprint.domain=="devops_reliability" else "0.12.0")
 
 def mutate_bundle(parent:Path,step:MutationStep,output:Path):
     from .catalog_validation import load_catalog,validate_catalog

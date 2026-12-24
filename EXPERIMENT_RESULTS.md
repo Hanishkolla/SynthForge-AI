@@ -166,3 +166,48 @@ were rejected. Two four-entry registry snapshots were verified; 3 objects reused
 tasks and 18.75% full-pass fraction across all attempted tasks. This is not model
 accuracy. 247 tests passed, 1 skipped; Docker CLI absent. Mock provider fixtures
 only, zero real provider API calls. Raw results: reports/milestone12-experiment.json.
+
+## M13–19 verified experiment (v0.19.0)
+
+- 308 tests discovered: 307 passed, zero failed, one optional live Docker skipped.
+- 40/40 new DevOps tasks accepted (5 families × 8 seeds), all reference outputs
+  correct, 80/80 incorrect controls rejected. Cumulative roots: 168 catalog tasks
+  plus separately executed 24 legacy pilot tasks; 63 validated derivatives from M12.
+- Verified local snapshot 0.19.0: 84 accepted objects (4 per 21 catalog families).
+  24 analytics, 20 software, 20 data engineering, 20 DevOps. Balanced family
+  entropy 4.3923 bits; 3 structural signatures under declared artifact/output/tool
+  representation. Lexical TF-IDF evaluated all 3,486 pairs: 126 near pairs at
+  cosine >= 0.9, zero cross-family near pairs at that threshold. This is not
+  proof of semantic uniqueness or contamination absence.
+- Matched 63 parent/child mutations in a shared lexical space: reseed changed
+  16/16 logical signatures; shuffle changed 6/6 exact but 0/6 logical
+  signatures; context mutation changed lexical context (mean distance 0.1346)
+  but 0/16 exact signatures; case expansion and budget tightening left public
+  signatures unchanged. Root+variant convenience sample shows 41 exact and
+  47 logical duplicate excess entries out of 79. Do not count derivatives as
+  independent new tasks or infer semantic novelty.
+- 252 actual evaluation outcomes in one complete SQLite experiment. All policies
+  used identical snapshot membership (84 each). No live models were evaluated:
+
+| Hand-authored control | Fully correct / attempted | Scored | Abstained | Mean partial score, scored only |
+|---|---:|---:|---:|---:|
+| Public rules v1 | 12/84 | 48 | 36 | 0.5986 |
+| SQL preview v1 | 16/84 | 16 | 68 | 1.0 |
+| DevOps rules v1 | 12/84 | 12 | 72 | 1.0 |
+
+The conditional means of 1.0 simply indicate that these narrow policies
+abstain outside their authored rules. Full-pass fractions are 14.29%, 19.05%,
+and 14.29% respectively. Failure observations: 176 incomplete/abstentions,
+36 executable case failures, 40 successes across all policy attempts.
+Leave-family-out Brier scores: public 0.1340 vs constant 0.1350, SQL 0.1810 vs
+constant 0.1700, DevOps 0.1448 vs constant 0.1350. Calibration does not clearly
+generalize better than a constant rate across controls and labels remain
+heuristic. No learnability or training improvement is inferred.
+
+Evidence: reports/milestone19-summary.json, milestone19-benchmark.json,
+milestone19-quality-metrics.json, milestone19-mutation-metrics.json,
+milestone19-tracked-experiment.json, milestone19-devops.json, and test log.
+The separate data/results package contains the SQLite store and verified
+snapshot. Mock cross-provider and multistep fixtures are exercised in the test
+suite only. No real LLM API calls, expert reviews, generated semantic embeddings
+or live infrastructure runs. Docker CLI and security verification remain pending.

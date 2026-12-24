@@ -1,0 +1,1698 @@
+{
+  "experiment": "milestones_3_7_catalog_correctness",
+  "dataset_version": "0.19.0",
+  "families": [
+    "devops.dependency_impact",
+    "devops.telemetry_regression",
+    "devops.deployment_audit",
+    "devops.circuit_breaker",
+    "devops.resource_pressure"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "counts": {
+    "generated": 40,
+    "validated": 40,
+    "accepted": 40,
+    "quarantined": 0,
+    "references_correct": 40,
+    "negative_controls": 80,
+    "negative_controls_rejected": 80,
+    "duplicates": 0
+  },
+  "domain_counts": {
+    "devops_reliability": 40
+  },
+  "family_counts": {
+    "devops.dependency_impact": 8,
+    "devops.telemetry_regression": 8,
+    "devops.deployment_audit": 8,
+    "devops.circuit_breaker": 8,
+    "devops.resource_pressure": 8
+  },
+  "difficulty_counts_heuristic": {
+    "4": 16,
+    "3": 16,
+    "2": 8
+  },
+  "unique_content_signatures": 40,
+  "instruction_overlap": {
+    "unique_normalized_instruction_templates": 5,
+    "identical_instruction_pairs": 140,
+    "cross_family_token_jaccard_ge_0_85_pairs": 0,
+    "scope": "lexical diagnostic only; repeated same-family templates are intentional"
+  },
+  "all_expected": true,
+  "elapsed_seconds": 4.988603,
+  "scope": "offline seeded correctness and exact admission; no model, expert realism, or semantic contamination inference",
+  "runs": [
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family": "devops.dependency_impact",
+      "seed": 0,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.dependency_impact-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "f673327439228d07fc7ce223b776d2cc6f05122a254a1e0ec2832fdbecdd4435",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-c176605fee84015bfa2bfd8e",
+      "family": "devops.dependency_impact",
+      "seed": 1,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.dependency_impact-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "02abe738cd69ba90a0671510cbfc3a903169bcfe6c63f2dc258e46cfd07261be",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-afb0297c48d5b20fe2bf3443",
+      "family": "devops.dependency_impact",
+      "seed": 2,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.dependency_impact-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "9a075f3bd11af2f4498f8f9226e32bcfb6ba4ec15c9006fc3647429839d4a218",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-085d2b182692fa76f63722b6",
+      "family": "devops.dependency_impact",
+      "seed": 3,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.dependency_impact-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "e416c028a5adf1283fa36d8ab90d2e79eff6dbef269f6edae084c2b29b26c026",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-e8d288d1a1c5eee7d0bed48a",
+      "family": "devops.dependency_impact",
+      "seed": 4,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.dependency_impact-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "454220f531f557d1b3ccc915758c2cf878a65d46682d81cd8e6308795f072d78",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-71f2a26d3e9f9df9be7faf25",
+      "family": "devops.dependency_impact",
+      "seed": 5,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.dependency_impact-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "034545c58ff5c94bffccace92787125cf9a50164a366b89bbe3db154f269a39f",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-581d9cdabc8aeb403b22bf25",
+      "family": "devops.dependency_impact",
+      "seed": 6,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.dependency_impact-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "34b7013cdf5fa4bf6e1837d6dc0898e4f7cd63b15641804d68550f9f034dcbf9",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-a7cfe331179b00d283124a68",
+      "family": "devops.dependency_impact",
+      "seed": 7,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.dependency_impact-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "d9eaced711dddc9f6e207cbc0e887c8d21258f24d509498e06055b89aa98fa98",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-e168ecc22ed27c7f96899877",
+      "family": "devops.telemetry_regression",
+      "seed": 0,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.telemetry_regression-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "be3367904a4f09035a4045c71afbcd04858ccac8d813d1815645681604aed1fc",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-342f9a9a64a0520917108bc4",
+      "family": "devops.telemetry_regression",
+      "seed": 1,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.telemetry_regression-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "fbddea96dd0cb5c1b7d15487d6a55c86778d3bc49f11028ddfca725fcd9e365a",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-3361898a3386180b43c411e1",
+      "family": "devops.telemetry_regression",
+      "seed": 2,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.telemetry_regression-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "4c3a3c472c97260be29cc8b234e7a5ef4c06879db1722a6fce7f295da95e7282",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-8c20dec3ee9623ec9f556382",
+      "family": "devops.telemetry_regression",
+      "seed": 3,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.telemetry_regression-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "950c539d9ac24b063e5c9ba226fa2fda834f94d27ac96909e793ba96eb811113",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-448849439a46a8e3fc797f5a",
+      "family": "devops.telemetry_regression",
+      "seed": 4,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.telemetry_regression-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "030fa51b2dee95a5a387604789d1c3046d808290d836693424a208b9abe3f555",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-793b85fefac9d15d5173b98c",
+      "family": "devops.telemetry_regression",
+      "seed": 5,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.telemetry_regression-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "036a7325737728509a25a5fe0886a53272ed100a4499b2adfdd890a8891f0d9d",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-11d9b52971115d359be631bb",
+      "family": "devops.telemetry_regression",
+      "seed": 6,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.telemetry_regression-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "85dcbcc5110a71c1b1bae83df098aa67e512665645ec850100a4cd5cd49fdfa3",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-aa6c3e8aa3c4531268a169b3",
+      "family": "devops.telemetry_regression",
+      "seed": 7,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.telemetry_regression-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "6220bb78bc0962c03dc07affca5d9521f890537d27dff1e88fe4def047a8ea81",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-b5ced3903abc18f51fcc089d",
+      "family": "devops.deployment_audit",
+      "seed": 0,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.deployment_audit-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "ac4b4f15ea489d29db97c848ede491c19adeae770fbbf5dfaa7e751601a2b1c9",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-b7607f8feff888f06b7f2772",
+      "family": "devops.deployment_audit",
+      "seed": 1,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.deployment_audit-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "ff2dcb3b044766552561fa66e6b1c82045ac8b5d55b5340fd0f56d028c8a7193",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-91949bdee19a4da3a58226ef",
+      "family": "devops.deployment_audit",
+      "seed": 2,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.deployment_audit-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "e950edf34e4115431fffc9ef6f97cf5bfc0911e7d8efb8465e92363e79e5d575",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-30414c7297352bb0aa13e335",
+      "family": "devops.deployment_audit",
+      "seed": 3,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.deployment_audit-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "245db65eb32ee8988732b0945a706a3b386523de64d98de2034656d2324b2a8d",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-5965ab8b3e35c7521db8cac9",
+      "family": "devops.deployment_audit",
+      "seed": 4,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.deployment_audit-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "169d101e6447659a303202cea85e72e6d34c5a8b7f259f973595703e8969756b",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-e1fc2833a6f31b8682a0dc47",
+      "family": "devops.deployment_audit",
+      "seed": 5,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.deployment_audit-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "5f08131f984176f480f7d89051cf334b5fbfa01a0368db0fccd4566f668d9309",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-5976ba705ac353b7582c2658",
+      "family": "devops.deployment_audit",
+      "seed": 6,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.deployment_audit-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "68e9253b47ef67c785f1e1b068505d59f841ab9da691968e7b6a9c93b04d71f7",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-dc1ca1df7f565b1a65a1b0e5",
+      "family": "devops.deployment_audit",
+      "seed": 7,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.deployment_audit-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "c77d3695e949d5594b6af53c3c8a5ea627f2e84c65388df616c44d532ac79baf",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-1488da678eba08575ab3ce0f",
+      "family": "devops.circuit_breaker",
+      "seed": 0,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.circuit_breaker-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "0441975e396c279aee9488c77c874d608c845bcb674618254f74e2f042250d90",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-9edaf3b0d2a5550eea543fa3",
+      "family": "devops.circuit_breaker",
+      "seed": 1,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.circuit_breaker-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "d4ffcd193865ff810c176302835a52c317ed239aa1c8038b9c53dd9f48807485",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-f79a5f29f4d6f147c776e1d3",
+      "family": "devops.circuit_breaker",
+      "seed": 2,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.circuit_breaker-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "becbb97f8d615d09ce6b009dfddead29feb217b567f462a38db7ba0668653d8f",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-48d737750eb54a28e5e382b6",
+      "family": "devops.circuit_breaker",
+      "seed": 3,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.circuit_breaker-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "e7bbbe08784d3b64dfd5dd838d668e8fddce0d3ee54add6bdb25ff1de4d59e07",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-286df85fc83fab4c08c6974f",
+      "family": "devops.circuit_breaker",
+      "seed": 4,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.circuit_breaker-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "98333daa86ab7eb1d78f5a22c954dc4268f9334851842b103c44763ba0e5e78d",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-95959c84de32cfa1044ded02",
+      "family": "devops.circuit_breaker",
+      "seed": 5,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.circuit_breaker-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "ce7e6e3ee0f20784e00c1dfd8801aea47d79e4f432b475517dc1af0839a9d919",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-1165f679826d5631767f9262",
+      "family": "devops.circuit_breaker",
+      "seed": 6,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.circuit_breaker-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "69c1f43c028952a3a5612e9ad9ae3b908fdae3be52eacd9cc9b0a415d5e69b9b",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-e3c076abda71ae54496dc70a",
+      "family": "devops.circuit_breaker",
+      "seed": 7,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.circuit_breaker-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "79493d5dba4893e7497d40ad3a6a30e6d1402fa47455a2524375241cb214ebc6",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-d71ec4bfe23953c1c6d1bf8f",
+      "family": "devops.resource_pressure",
+      "seed": 0,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.resource_pressure-0000000000",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "af844ba98e3660cf13e846ed13c6fe17c8ae09700aecf285dca8dc4549b01d4c",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-4acdedce53eed9e210f5bbd5",
+      "family": "devops.resource_pressure",
+      "seed": 1,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.resource_pressure-0000000001",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "8a5dfd94ecba32d5a651eb14e99148a75db378d233beadf0697f3c0ad843268f",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-683dac0bfb4e0ec8f6e2331a",
+      "family": "devops.resource_pressure",
+      "seed": 2,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.resource_pressure-0000000002",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "89aebb52dee23f8d26dbce59a72b4d1c93561dd3a81604047124b292b49b49a5",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-48b724152259c8eda250d541",
+      "family": "devops.resource_pressure",
+      "seed": 3,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.resource_pressure-0000000003",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "8e1fe8f47918c95dc25695da892a703790c224b38d6cd9b313254cf9fffab660",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-cf0b9577f1a997b9393bfbd3",
+      "family": "devops.resource_pressure",
+      "seed": 4,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.resource_pressure-0000000004",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "feb0c4f558cdf7d8010331f6f3e2e525b1cc897fe4ede7ebda52644a2d688c44",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-abfc1cf993d1e915c1bd7b56",
+      "family": "devops.resource_pressure",
+      "seed": 5,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.resource_pressure-0000000005",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "0d92ee85c580b447663b42983c20fb652678584ed77ebc6c2be5ddf5a1f5a278",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-131e3ce21ad05cc2da3ab948",
+      "family": "devops.resource_pressure",
+      "seed": 6,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.resource_pressure-0000000006",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "9c7141105908236fe6a7ef7590c9b14a105c5bf0d1634335cb61fb758186570e",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    },
+    {
+      "task_id": "sf2-9bd80310d9ff9b0385fdf790",
+      "family": "devops.resource_pressure",
+      "seed": 7,
+      "domain": "devops_reliability",
+      "path": "accepted/devops.resource_pressure-0000000007",
+      "accepted": true,
+      "validation_accepted": true,
+      "duplicate": false,
+      "fingerprint": "1529d3fd63233842e6e7de81f93ef62aedffb6fa7b69f1f8e7b127feb4064e68",
+      "reference": {
+        "passed": true,
+        "score": 1.0,
+        "points": 1,
+        "max_points": 1,
+        "reason": "correct",
+        "cases_passed": 1,
+        "cases_total": 1
+      },
+      "controls": {
+        "buggy_starter": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "one or more executable cases failed",
+          "cases_passed": 0,
+          "cases_total": 1
+        },
+        "empty_report": {
+          "passed": false,
+          "score": 0.0,
+          "points": 0,
+          "max_points": 1,
+          "reason": "incorrect structured output",
+          "cases_passed": 0,
+          "cases_total": 1
+        }
+      },
+      "rejections": []
+    }
+  ]
+}

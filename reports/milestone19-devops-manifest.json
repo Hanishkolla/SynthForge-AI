@@ -1,0 +1,208 @@
+{
+  "schema_version": "0.2",
+  "kind": "dataset_manifest",
+  "dataset_id": "synthforge.catalog.pilot",
+  "dataset_version": "0.19.0",
+  "entries": [
+    {
+      "task_id": "sf2-bb62f80cb157dbba95278457",
+      "family_group": "devops.dependency_impact",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-c176605fee84015bfa2bfd8e",
+      "family_group": "devops.dependency_impact",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-afb0297c48d5b20fe2bf3443",
+      "family_group": "devops.dependency_impact",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-085d2b182692fa76f63722b6",
+      "family_group": "devops.dependency_impact",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-e8d288d1a1c5eee7d0bed48a",
+      "family_group": "devops.dependency_impact",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-71f2a26d3e9f9df9be7faf25",
+      "family_group": "devops.dependency_impact",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-581d9cdabc8aeb403b22bf25",
+      "family_group": "devops.dependency_impact",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-a7cfe331179b00d283124a68",
+      "family_group": "devops.dependency_impact",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-e168ecc22ed27c7f96899877",
+      "family_group": "devops.telemetry_regression",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-342f9a9a64a0520917108bc4",
+      "family_group": "devops.telemetry_regression",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-3361898a3386180b43c411e1",
+      "family_group": "devops.telemetry_regression",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-8c20dec3ee9623ec9f556382",
+      "family_group": "devops.telemetry_regression",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-448849439a46a8e3fc797f5a",
+      "family_group": "devops.telemetry_regression",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-793b85fefac9d15d5173b98c",
+      "family_group": "devops.telemetry_regression",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-11d9b52971115d359be631bb",
+      "family_group": "devops.telemetry_regression",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-aa6c3e8aa3c4531268a169b3",
+      "family_group": "devops.telemetry_regression",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b5ced3903abc18f51fcc089d",
+      "family_group": "devops.deployment_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-b7607f8feff888f06b7f2772",
+      "family_group": "devops.deployment_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-91949bdee19a4da3a58226ef",
+      "family_group": "devops.deployment_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-30414c7297352bb0aa13e335",
+      "family_group": "devops.deployment_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-5965ab8b3e35c7521db8cac9",
+      "family_group": "devops.deployment_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-e1fc2833a6f31b8682a0dc47",
+      "family_group": "devops.deployment_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-5976ba705ac353b7582c2658",
+      "family_group": "devops.deployment_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-dc1ca1df7f565b1a65a1b0e5",
+      "family_group": "devops.deployment_audit",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-1488da678eba08575ab3ce0f",
+      "family_group": "devops.circuit_breaker",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-9edaf3b0d2a5550eea543fa3",
+      "family_group": "devops.circuit_breaker",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-f79a5f29f4d6f147c776e1d3",
+      "family_group": "devops.circuit_breaker",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-48d737750eb54a28e5e382b6",
+      "family_group": "devops.circuit_breaker",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-286df85fc83fab4c08c6974f",
+      "family_group": "devops.circuit_breaker",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-95959c84de32cfa1044ded02",
+      "family_group": "devops.circuit_breaker",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-1165f679826d5631767f9262",
+      "family_group": "devops.circuit_breaker",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-e3c076abda71ae54496dc70a",
+      "family_group": "devops.circuit_breaker",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-d71ec4bfe23953c1c6d1bf8f",
+      "family_group": "devops.resource_pressure",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-4acdedce53eed9e210f5bbd5",
+      "family_group": "devops.resource_pressure",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-683dac0bfb4e0ec8f6e2331a",
+      "family_group": "devops.resource_pressure",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-48b724152259c8eda250d541",
+      "family_group": "devops.resource_pressure",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-cf0b9577f1a997b9393bfbd3",
+      "family_group": "devops.resource_pressure",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-abfc1cf993d1e915c1bd7b56",
+      "family_group": "devops.resource_pressure",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-131e3ce21ad05cc2da3ab948",
+      "family_group": "devops.resource_pressure",
+      "split": "pilot"
+    },
+    {
+      "task_id": "sf2-9bd80310d9ff9b0385fdf790",
+      "family_group": "devops.resource_pressure",
+      "split": "pilot"
+    }
+  ]
+}

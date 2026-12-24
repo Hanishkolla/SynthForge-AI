@@ -47,3 +47,16 @@ These comparisons are controls, not AI model runs. A repeated same-family templa
 known generator, exact expected output and accessible researcher artifacts make the
 pilot unsuitable as a hidden benchmark. No performance-based score beyond time limits
 or actual reward-hacking immunity is claimed.
+
+## M19 paired policy experiment
+
+All three hand-authored policies run on the same verified 84-entry pilot snapshot,
+in a fixed seeded task order with independent public workspaces. Baseline includes
+the earlier known-buggy starter control, whereas preview and DevOps policies
+abstain outside their authored rules. Report per-agent full pass over all attempts,
+conditional mean score, abstention, unscored infrastructure, observed usage and
+tool counts. Paired comparisons omit infrastructure-blocked outcomes and resample
+whole families with equal family weight (exploratory 95% interval, not significance).
+No live model providers or model improvement are claimed. A provider plan can
+optionally use a single proposal or bounded multi-step action loop; the mock
+provider tests are contract tests, not benchmark results.

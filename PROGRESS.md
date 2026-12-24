@@ -120,3 +120,21 @@ Secure runner acceptance is a prerequisite before executing untrusted agent code
 248 tests discovered: 247 passed, one skipped, zero failed. All 219 previous tests
 retained. 63 children derive from 16 parent seeds; they are not independent benchmark
 tasks. See reports/milestone12-experiment.json and docs/MILESTONES_8_12.md.
+
+## Milestones 13–19 — v0.19.0
+
+| Milestone | Implemented and verified scope | Pending |
+|---|---|---|
+| M13 trajectory | Bounded multi-step public action loop, SQL preview, virtual edit, Docker-only public test, ordered safe events; one-shot and multistep provider fixtures | Live multistep models, hard process-level caps |
+| M14 quality metrics | Structural diversity, entropy, exact/logical duplicates, TF-IDF, matched mutation diagnostics; optional external vectors/reviews | Actual semantic model embeddings, verified expert realism |
+| M15 calibration | Agent-specific observed levels, isotonic PAVA, Wilson descriptive intervals, leave-family-out Brier | True held-out generalization, all five populated levels, stable difficulty labels |
+| M16 failure intelligence | Deterministic evidence categories and human review overlay | Actual human causal review, robust reward-hacking analysis |
+| M17 experiment tracking | SQLite transaction/status/config/outcome records and digests, 84-entry verified source snapshot, 252 persisted evaluations | Distributed workers, resume interrupted runs |
+| M18 cross-model benchmark | Paired task membership, coverage/usage/cost accounting, per-agent calibration, family-cluster bootstrap; mock OpenAI/Anthropic integration | Real credential-backed cross-model results |
+| M19 DevOps | Five offline structured incident/task families, 40 accepted, 80 incorrect controls rejected | Live service/container failure environments |
+
+Release test discovery: 308 tests, 307 passed, 1 live Docker skipped, 0 failed.
+The benchmark is a deterministic policy comparison (not LLM performance): 84
+tasks × 3 policies = 252 records. All 21 catalog families use four seeds.
+The original legacy pilot is not in this experiment. See raw M19 reports and
+docs/MILESTONES_13_19.md. The user's next requested seven-milestone batch is M20–26.

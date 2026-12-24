@@ -1,0 +1,597 @@
+{
+  "devops": {
+    "experiment": "milestones_3_7_catalog_correctness",
+    "dataset_version": "0.19.0",
+    "families": [
+      "devops.dependency_impact",
+      "devops.telemetry_regression",
+      "devops.deployment_audit",
+      "devops.circuit_breaker",
+      "devops.resource_pressure"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "counts": {
+      "generated": 40,
+      "validated": 40,
+      "accepted": 40,
+      "quarantined": 0,
+      "references_correct": 40,
+      "negative_controls": 80,
+      "negative_controls_rejected": 80,
+      "duplicates": 0
+    },
+    "domain_counts": {
+      "devops_reliability": 40
+    },
+    "family_counts": {
+      "devops.dependency_impact": 8,
+      "devops.telemetry_regression": 8,
+      "devops.deployment_audit": 8,
+      "devops.circuit_breaker": 8,
+      "devops.resource_pressure": 8
+    },
+    "difficulty_counts_heuristic": {
+      "4": 16,
+      "3": 16,
+      "2": 8
+    },
+    "unique_content_signatures": 40,
+    "instruction_overlap": {
+      "unique_normalized_instruction_templates": 5,
+      "identical_instruction_pairs": 140,
+      "cross_family_token_jaccard_ge_0_85_pairs": 0,
+      "scope": "lexical diagnostic only; repeated same-family templates are intentional"
+    },
+    "all_expected": true,
+    "elapsed_seconds": 4.988603,
+    "scope": "offline seeded correctness and exact admission; no model, expert realism, or semantic contamination inference"
+  },
+  "registry": {
+    "version": "0.19.0",
+    "accepted": true,
+    "objects_verified": 84,
+    "snapshot_sha256": "428db559d2bc467eb3867a8b873b1f8ec425e3b0734112892f01a027c038c887"
+  },
+  "metrics": {
+    "input_bundles": 84,
+    "accepted_bundles": 84,
+    "rejected_bundles": 0,
+    "domain_counts": {
+      "software_engineering": 20,
+      "data_analytics": 24,
+      "devops_reliability": 20,
+      "data_engineering": 20
+    },
+    "domain_coverage_of_six": 0.6666666666666666,
+    "family_counts": {
+      "software.api_response": 4,
+      "analytics.regional_average": 4,
+      "analytics.customer_segments": 4,
+      "devops.dependency_impact": 4,
+      "software.inventory_reservation": 4,
+      "analytics.duplicate_events": 4,
+      "data.schema_evolution": 4,
+      "analytics.ranked_orders": 4,
+      "data.quality_quarantine": 4,
+      "devops.circuit_breaker": 4,
+      "data.reconciliation_report": 4,
+      "software.event_idempotency": 4,
+      "devops.deployment_audit": 4,
+      "devops.telemetry_regression": 4,
+      "software.pagination": 4,
+      "devops.resource_pressure": 4,
+      "data.latest_record_dedup": 4,
+      "software.discount_rounding": 4,
+      "analytics.running_revenue": 4,
+      "data.incremental_upsert": 4,
+      "analytics.payment_reconciliation": 4
+    },
+    "domain_entropy": {
+      "bits": 1.995236640510314,
+      "normalized_observed_categories": 0.997618320255157
+    },
+    "family_entropy": {
+      "bits": 4.392317422778761,
+      "normalized_observed_categories": 1.0
+    },
+    "declared_skill_proxy_counts": {
+      "python_repair": 20,
+      "local_python": 60,
+      "sqlite_select": 24,
+      "csv_inspection": 24,
+      "sql_analytics": 24,
+      "offline_incident_analysis": 20,
+      "etl_quality": 20
+    },
+    "structural_signatures": 3,
+    "structural_entropy": {
+      "bits": 1.5566567074628228,
+      "normalized_observed_categories": 0.9821410328348752
+    },
+    "exact_duplicate_excess": 0,
+    "logical_duplicate_excess": 0,
+    "exact_duplicate_fraction": 0.0,
+    "lexical_similarity": {
+      "sampled_pairs": 3486,
+      "mean_cosine_distance": 0.8794385495597552,
+      "near_duplicate_threshold_cosine": 0.9,
+      "near_duplicate_pairs": 126,
+      "near_duplicate_fraction_sampled": 0.03614457831325301,
+      "cross_family_pairs": 3360,
+      "cross_family_near_duplicates": 0
+    },
+    "pair_sampling": {
+      "seed": 42,
+      "cap": 5000,
+      "possible_pairs": 3486
+    },
+    "semantic_embedding_similarity": null,
+    "realism_proxies": {
+      "denominator": 84,
+      "check_counts": {
+        "context_present": 84,
+        "input_artifacts_present": 84,
+        "explicit_constraints": 84,
+        "explicit_output_contract": 84,
+        "canonical_executable_validation_passed": 84
+      },
+      "scope": "structural workflow-completeness proxies; do not demonstrate realism"
+    },
+    "external_review": {
+      "reviews_supplied": 0,
+      "tasks_reviewed": 0,
+      "distinct_reviewer_labels": 0,
+      "mean_ratings": null,
+      "scope": "externally supplied unverified reviewer labels; no expert validation inferred"
+    },
+    "learnability": null
+  },
+  "mutation_metrics": {
+    "roots": {
+      "accepted_bundles": 16,
+      "family_entropy": {
+        "bits": 4.0,
+        "normalized_observed_categories": 1.0
+      },
+      "structural_signatures": 3,
+      "exact_duplicate_excess": 0,
+      "logical_duplicate_excess": 0,
+      "lexical_similarity": {
+        "sampled_pairs": 120,
+        "mean_cosine_distance": 0.8816982759456554,
+        "near_duplicate_threshold_cosine": 0.9,
+        "near_duplicate_pairs": 0,
+        "near_duplicate_fraction_sampled": 0.0,
+        "cross_family_pairs": 120,
+        "cross_family_near_duplicates": 0
+      }
+    },
+    "roots_plus_variants": {
+      "accepted_bundles": 79,
+      "family_entropy": {
+        "bits": 3.9981528099928982,
+        "normalized_observed_categories": 0.9995382024982246
+      },
+      "structural_signatures": 3,
+      "exact_duplicate_excess": 41,
+      "logical_duplicate_excess": 47,
+      "lexical_similarity": {
+        "sampled_pairs": 3081,
+        "mean_cosine_distance": 0.8548795772080635,
+        "near_duplicate_threshold_cosine": 0.9,
+        "near_duplicate_pairs": 109,
+        "near_duplicate_fraction_sampled": 0.03537812398571892,
+        "cross_family_pairs": 2925,
+        "cross_family_near_duplicates": 0
+      }
+    }
+  },
+  "matched_mutation_diagnostics": {
+    "matched_pairs": 63,
+    "missing_parent": 0,
+    "by_operator": {
+      "context_variant": {
+        "matched_pairs": 16,
+        "exact_public_signature_changed": 0,
+        "logical_signature_changed": 0,
+        "mean_shared_tfidf_cosine_distance": 0.13463384878082263
+      },
+      "expand_cases": {
+        "matched_pairs": 9,
+        "exact_public_signature_changed": 0,
+        "logical_signature_changed": 0,
+        "mean_shared_tfidf_cosine_distance": 4.9343245538895844e-17
+      },
+      "reseed": {
+        "matched_pairs": 16,
+        "exact_public_signature_changed": 16,
+        "logical_signature_changed": 16,
+        "mean_shared_tfidf_cosine_distance": 6.245004513516506e-17
+      },
+      "shuffle_rows": {
+        "matched_pairs": 6,
+        "exact_public_signature_changed": 6,
+        "logical_signature_changed": 0,
+        "mean_shared_tfidf_cosine_distance": 9.251858538542972e-17
+      },
+      "tighten_budget": {
+        "matched_pairs": 16,
+        "exact_public_signature_changed": 0,
+        "logical_signature_changed": 0,
+        "mean_shared_tfidf_cosine_distance": 6.245004513516506e-17
+      }
+    },
+    "scope": "matched immediate parent/child public signatures and one shared lexical space, not semantic novelty"
+  },
+  "benchmark": {
+    "experiment_id": "exp-9015553def0f4fcd9e8c85a3d2b171c3",
+    "dataset_sha256": "735461751406d811bf7b3eb22d0f5a4fee73bfca98f7016f30a61e3e5f16cbe9",
+    "comparison_kind": "deterministic_controls_only",
+    "agents": [
+      {
+        "name": "deterministic_public_rules_v1",
+        "kind": "baseline",
+        "attempted": 84,
+        "scored": 48,
+        "fully_correct": 12,
+        "pass_fraction_all_attempted": 0.14285714285714285,
+        "eligible": 84,
+        "pass_fraction_eligible": 0.14285714285714285,
+        "mean_score_scored_only": 0.5986111111111111,
+        "abstained": 36,
+        "other_unscored": 0,
+        "mean_agent_ms": 0.3252380952380952,
+        "total_tool_calls": 64,
+        "total_invalid_actions": 0,
+        "provider_request_attempts": 0,
+        "usage_records": 0,
+        "input_token_records": 0,
+        "output_token_records": 0,
+        "observed_input_tokens": null,
+        "observed_output_tokens": null,
+        "estimated_cost_records": 0,
+        "estimated_cost_usd_partial": null,
+        "reported_models": []
+      },
+      {
+        "name": "deterministic_sql_preview_v1",
+        "kind": "sql_preview",
+        "attempted": 84,
+        "scored": 16,
+        "fully_correct": 16,
+        "pass_fraction_all_attempted": 0.19047619047619047,
+        "eligible": 84,
+        "pass_fraction_eligible": 0.19047619047619047,
+        "mean_score_scored_only": 1.0,
+        "abstained": 68,
+        "other_unscored": 0,
+        "mean_agent_ms": 0.39880952380952384,
+        "total_tool_calls": 48,
+        "total_invalid_actions": 0,
+        "provider_request_attempts": 0,
+        "usage_records": 0,
+        "input_token_records": 0,
+        "output_token_records": 0,
+        "observed_input_tokens": null,
+        "observed_output_tokens": null,
+        "estimated_cost_records": 0,
+        "estimated_cost_usd_partial": null,
+        "reported_models": []
+      },
+      {
+        "name": "deterministic_devops_rules_v1",
+        "kind": "devops_rules",
+        "attempted": 84,
+        "scored": 12,
+        "fully_correct": 12,
+        "pass_fraction_all_attempted": 0.14285714285714285,
+        "eligible": 84,
+        "pass_fraction_eligible": 0.14285714285714285,
+        "mean_score_scored_only": 1.0,
+        "abstained": 72,
+        "other_unscored": 0,
+        "mean_agent_ms": 0.35095238095238096,
+        "total_tool_calls": 12,
+        "total_invalid_actions": 0,
+        "provider_request_attempts": 0,
+        "usage_records": 0,
+        "input_token_records": 0,
+        "output_token_records": 0,
+        "observed_input_tokens": null,
+        "observed_output_tokens": null,
+        "estimated_cost_records": 0,
+        "estimated_cost_usd_partial": null,
+        "reported_models": []
+      }
+    ],
+    "paired": [
+      {
+        "left": "deterministic_public_rules_v1",
+        "right": "deterministic_sql_preview_v1",
+        "shared_tasks": 84,
+        "paired_eligible": 84,
+        "omitted_unscored_pairs": 0,
+        "right_only_pass": 8,
+        "left_only_pass": 4,
+        "same_full_pass_status": 72,
+        "family_weighted_pass_difference_right_minus_left": 0.047619047619047616,
+        "family_cluster_bootstrap_95_exploratory": [
+          -0.09523809523809523,
+          0.23809523809523808
+        ],
+        "families": 21,
+        "replicates": 1000,
+        "scope": "descriptive paired comparison; family-level resampling, not general-model significance"
+      },
+      {
+        "left": "deterministic_public_rules_v1",
+        "right": "deterministic_devops_rules_v1",
+        "shared_tasks": 84,
+        "paired_eligible": 84,
+        "omitted_unscored_pairs": 0,
+        "right_only_pass": 12,
+        "left_only_pass": 12,
+        "same_full_pass_status": 60,
+        "family_weighted_pass_difference_right_minus_left": 0.0,
+        "family_cluster_bootstrap_95_exploratory": [
+          -0.23809523809523808,
+          0.19047619047619047
+        ],
+        "families": 21,
+        "replicates": 1000,
+        "scope": "descriptive paired comparison; family-level resampling, not general-model significance"
+      },
+      {
+        "left": "deterministic_sql_preview_v1",
+        "right": "deterministic_devops_rules_v1",
+        "shared_tasks": 84,
+        "paired_eligible": 84,
+        "omitted_unscored_pairs": 0,
+        "right_only_pass": 12,
+        "left_only_pass": 16,
+        "same_full_pass_status": 56,
+        "family_weighted_pass_difference_right_minus_left": -0.047619047619047616,
+        "family_cluster_bootstrap_95_exploratory": [
+          -0.2857142857142857,
+          0.19047619047619047
+        ],
+        "families": 21,
+        "replicates": 1000,
+        "scope": "descriptive paired comparison; family-level resampling, not general-model significance"
+      }
+    ],
+    "outcomes": 252,
+    "failure_categories": {
+      "incomplete_execution": 176,
+      "success": 40,
+      "executable_case_failure": 36
+    },
+    "calibration": [
+      {
+        "agent": "deterministic_public_rules_v1",
+        "attempted": 84,
+        "usable_outcomes": 84,
+        "excluded_infrastructure_or_unscored": 0,
+        "levels": [
+          {
+            "heuristic_level": 1,
+            "observed_n": 0,
+            "fully_correct": 0,
+            "pass_fraction": null,
+            "wilson_95_naive": null,
+            "isotonic_pass_probability_in_sample": null,
+            "distinct_families": 0
+          },
+          {
+            "heuristic_level": 2,
+            "observed_n": 36,
+            "fully_correct": 4,
+            "pass_fraction": 0.1111111111111111,
+            "wilson_95_naive": [
+              0.04406568908741834,
+              0.2531512901503632
+            ],
+            "isotonic_pass_probability_in_sample": 0.15789473684210525,
+            "distinct_families": 9
+          },
+          {
+            "heuristic_level": 3,
+            "observed_n": 40,
+            "fully_correct": 8,
+            "pass_fraction": 0.2,
+            "wilson_95_naive": [
+              0.10499864973166874,
+              0.34757607381856676
+            ],
+            "isotonic_pass_probability_in_sample": 0.15789473684210525,
+            "distinct_families": 10
+          },
+          {
+            "heuristic_level": 4,
+            "observed_n": 8,
+            "fully_correct": 0,
+            "pass_fraction": 0.0,
+            "wilson_95_naive": [
+              0,
+              0.3244156195108769
+            ],
+            "isotonic_pass_probability_in_sample": 0.0,
+            "distinct_families": 2
+          },
+          {
+            "heuristic_level": 5,
+            "observed_n": 0,
+            "fully_correct": 0,
+            "pass_fraction": null,
+            "wilson_95_naive": null,
+            "isotonic_pass_probability_in_sample": null,
+            "distinct_families": 0
+          }
+        ],
+        "difficulty_vs_pass_point_biserial": -2.3517813966709246e-17,
+        "leave_family_out": {
+          "predictions": 84,
+          "missing_level_predictions": 0,
+          "brier_score": 0.13403880070546736,
+          "constant_base_rate_brier": 0.135
+        },
+        "scope": "exploratory agent-specific calibration; original heuristic labels unchanged; Wilson intervals assume independent tasks, so sibling-derived uncertainty is understated",
+        "learner_improvement": null
+      },
+      {
+        "agent": "deterministic_sql_preview_v1",
+        "attempted": 84,
+        "usable_outcomes": 84,
+        "excluded_infrastructure_or_unscored": 0,
+        "levels": [
+          {
+            "heuristic_level": 1,
+            "observed_n": 0,
+            "fully_correct": 0,
+            "pass_fraction": null,
+            "wilson_95_naive": null,
+            "isotonic_pass_probability_in_sample": null,
+            "distinct_families": 0
+          },
+          {
+            "heuristic_level": 2,
+            "observed_n": 36,
+            "fully_correct": 8,
+            "pass_fraction": 0.2222222222222222,
+            "wilson_95_naive": [
+              0.11716192974839595,
+              0.38085019827859085
+            ],
+            "isotonic_pass_probability_in_sample": 0.2222222222222222,
+            "distinct_families": 9
+          },
+          {
+            "heuristic_level": 3,
+            "observed_n": 40,
+            "fully_correct": 8,
+            "pass_fraction": 0.2,
+            "wilson_95_naive": [
+              0.10499864973166874,
+              0.34757607381856676
+            ],
+            "isotonic_pass_probability_in_sample": 0.2,
+            "distinct_families": 10
+          },
+          {
+            "heuristic_level": 4,
+            "observed_n": 8,
+            "fully_correct": 0,
+            "pass_fraction": 0.0,
+            "wilson_95_naive": [
+              0,
+              0.3244156195108769
+            ],
+            "isotonic_pass_probability_in_sample": 0.0,
+            "distinct_families": 2
+          },
+          {
+            "heuristic_level": 5,
+            "observed_n": 0,
+            "fully_correct": 0,
+            "pass_fraction": null,
+            "wilson_95_naive": null,
+            "isotonic_pass_probability_in_sample": null,
+            "distinct_families": 0
+          }
+        ],
+        "difficulty_vs_pass_point_biserial": -0.12584555642690842,
+        "leave_family_out": {
+          "predictions": 84,
+          "missing_level_predictions": 0,
+          "brier_score": 0.181033215755438,
+          "constant_base_rate_brier": 0.16999999999999998
+        },
+        "scope": "exploratory agent-specific calibration; original heuristic labels unchanged; Wilson intervals assume independent tasks, so sibling-derived uncertainty is understated",
+        "learner_improvement": null
+      },
+      {
+        "agent": "deterministic_devops_rules_v1",
+        "attempted": 84,
+        "usable_outcomes": 84,
+        "excluded_infrastructure_or_unscored": 0,
+        "levels": [
+          {
+            "heuristic_level": 1,
+            "observed_n": 0,
+            "fully_correct": 0,
+            "pass_fraction": null,
+            "wilson_95_naive": null,
+            "isotonic_pass_probability_in_sample": null,
+            "distinct_families": 0
+          },
+          {
+            "heuristic_level": 2,
+            "observed_n": 36,
+            "fully_correct": 4,
+            "pass_fraction": 0.1111111111111111,
+            "wilson_95_naive": [
+              0.04406568908741834,
+              0.2531512901503632
+            ],
+            "isotonic_pass_probability_in_sample": 0.14285714285714285,
+            "distinct_families": 9
+          },
+          {
+            "heuristic_level": 3,
+            "observed_n": 40,
+            "fully_correct": 4,
+            "pass_fraction": 0.1,
+            "wilson_95_naive": [
+              0.03957888759557486,
+              0.23052074380473897
+            ],
+            "isotonic_pass_probability_in_sample": 0.14285714285714285,
+            "distinct_families": 10
+          },
+          {
+            "heuristic_level": 4,
+            "observed_n": 8,
+            "fully_correct": 4,
+            "pass_fraction": 0.5,
+            "wilson_95_naive": [
+              0.21521252682444186,
+              0.7847874731755582
+            ],
+            "isotonic_pass_probability_in_sample": 0.14285714285714285,
+            "distinct_families": 2
+          },
+          {
+            "heuristic_level": 5,
+            "observed_n": 0,
+            "fully_correct": 0,
+            "pass_fraction": null,
+            "wilson_95_naive": null,
+            "isotonic_pass_probability_in_sample": null,
+            "distinct_families": 0
+          }
+        ],
+        "difficulty_vs_pass_point_biserial": 0.2118296364340808,
+        "leave_family_out": {
+          "predictions": 84,
+          "missing_level_predictions": 0,
+          "brier_score": 0.14483077528532073,
+          "constant_base_rate_brier": 0.135
+        },
+        "scope": "exploratory agent-specific calibration; original heuristic labels unchanged; Wilson intervals assume independent tasks, so sibling-derived uncertainty is understated",
+        "learner_improvement": null
+      }
+    ]
+  },
+  "live_model_api_calls": 0,
+  "expert_reviews": 0,
+  "live_devops_cluster_runs": 0
+}

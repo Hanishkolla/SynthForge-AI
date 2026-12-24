@@ -1,4 +1,4 @@
-# Task catalog and execution guide — v0.7.0
+# Task catalog and execution guide — v0.19.0
 
 All new catalog tasks use schema v0.2. The original SQL pilot supports v0.1 and v0.2.
 Use `synthforge catalog` to list implemented families.
@@ -22,6 +22,11 @@ Use `synthforge catalog` to list implemented families.
 | data.schema_evolution | Data engineering | Versioned source normalization, reject invalid amounts | Python |
 | data.quality_quarantine | Data engineering | Missing, invalid price, duplicate row rejection | Python |
 | data.reconciliation_report | Data engineering | File-based signed ledger differences | JSON |
+| devops.dependency_impact | DevOps | Transitive dependency incident impact | JSON |
+| devops.telemetry_regression | DevOps | Nearest-rank p95 and error-rate regression | JSON |
+| devops.deployment_audit | DevOps | Replicas, immutable tags, probe ports, memory limits | JSON |
+| devops.circuit_breaker | DevOps | Closed/open/half-open replay and exact cooldown | JSON |
+| devops.resource_pressure | DevOps | Sustained CPU/memory saturation, reject isolated spikes | JSON |
 
 ## Task bundle
 

@@ -14,12 +14,13 @@ from .contracts import (
     ToolSpec, compute_task_id, digest_model, validate_pair,
 )
 from .data_families import DATA_FAMILIES, data_blueprint
+from .devops_families import DEVOPS_FAMILIES, devops_blueprint
 from .materials import Blueprint, FileData, PythonMaterial, SqlMaterial
 from .software_families import SOFTWARE_FAMILIES, software_blueprint
 from .sql_families import SQL_FAMILIES, sql_blueprint
 from .schema import FAMILY
 
-CATALOG_FAMILIES = SQL_FAMILIES+SOFTWARE_FAMILIES+DATA_FAMILIES
+CATALOG_FAMILIES = SQL_FAMILIES+SOFTWARE_FAMILIES+DATA_FAMILIES+DEVOPS_FAMILIES
 ALL_FAMILIES = (FAMILY,)+CATALOG_FAMILIES
 DATASET_ID="synthforge.catalog.pilot"
 DATASET_VERSION="0.7.0"
@@ -29,6 +30,7 @@ def blueprint(family: str, seed: int) -> Blueprint:
     if family in SQL_FAMILIES:return sql_blueprint(family,seed)
     if family in SOFTWARE_FAMILIES:return software_blueprint(family,seed)
     if family in DATA_FAMILIES:return data_blueprint(family,seed)
+    if family in DEVOPS_FAMILIES:return devops_blueprint(family,seed)
     raise ValueError("unknown catalog task family")
 
 def budget_for(b: Blueprint) -> ResourceBudget:
@@ -101,6 +103,7 @@ def _contracts(b: Blueprint, seed: int, public_files, private_files, *,
                budget_override: ResourceBudget | None = None,
                dataset_version: str = DATASET_VERSION) -> tuple[PublicTaskV2,PrivateEvaluatorV2]:
     budget=budget_override or budget_for(b);m=b.evaluator
+    if b.domain=="devops_reliability" and dataset_version==DATASET_VERSION:dataset_version="0.19.0"
     record=record_override or GenerationRecord(generator_id=b.family,generator_version="1.0",method="procedural",
                             seed=seed,parameters={},provenance="synthetic; no external data",synthetic_only=True)
     lineage=lineage_override or Lineage(parent_task_ids=(),mutations=())
@@ -129,7 +132,8 @@ def _contracts(b: Blueprint, seed: int, public_files, private_files, *,
                       subdomain=b.subdomain,family=b.family,title=b.title,
                       professional_context=b.context or {"data_analytics":"Retail analytics team preparing auditable reports.",
                       "software_engineering":"Software developer fixing a regression in a small service module.",
-                      "data_engineering":"Data engineer repairing a reproducible ETL or reconciliation workflow."}[b.domain],
+                      "data_engineering":"Data engineer repairing a reproducible ETL or reconciliation workflow.",
+                      "devops_reliability":"Site reliability engineer investigating a synthetic incident with offline service evidence."}[b.domain],
                       instructions=b.instructions,artifacts=artifacts,
                       initial_environment=tuple(x.path for x in artifacts if x.role in ("input","environment")),
                       available_tools=tools,constraints=constraints,public_tests=tuple(x.path for x in artifacts if x.role=="public_test"),

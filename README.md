@@ -1,35 +1,38 @@
 # SynthForge AI
 
-**Milestones 1–12 — synthetic task generation, mutation, version registry, public-only evaluation and provider interfaces (v0.12.0).**
+**Milestones 1–19 — synthetic task generation, mutation, evaluation trajectories, research metrics, experiment tracking and DevOps tasks (v0.19.0).**
 
 SynthForge creates reproducible synthetic professional workflows, generates independent
 expected outputs, runs executable reference solutions and negative controls, and admits only
-validated task instances. This release expands the original SQL pilot to 17 implemented task
-families across three domains. It remains a research prototype, not a validated model benchmark or production agent sandbox.
+validated task instances. This release expands the original SQL pilot to 22 implemented task
+families across four domains. It remains a research prototype, not a validated model benchmark or production agent sandbox.
 
 ## Verified results
 
 | Measurement | Observed |
 |---|---:|
-| Automated tests (cumulative) | 247 passed, 0 failed, 1 skipped (live Docker) |
-| Prior milestones' tests retained | 219 |
-| New task families | 16 |
-| Total executable task families (including legacy) | 17 |
-| New catalog task instances admitted | 128/128 |
-| Executable reference solutions correct | 128/128 |
-| Designed incorrect solution controls rejected | 304/304 |
-| Exact catalog content signatures | 128 |
+| Automated tests (cumulative) | 307 passed, 0 failed, 1 skipped (live Docker) |
+| Prior milestones' tests retained | 248 (including the optional live Docker test) |
+| Catalog families added beyond legacy pilot | 21 |
+| Total executable task families (including legacy) | 22 |
+| Catalog root task instances admitted (M7 + M19) | 168/168 |
+| Catalog root executable references correct | 168/168 |
+| Catalog root incorrect solution controls rejected | 384/384 |
+| Exact catalog root content signatures | 168 (across distinct family groups) |
 | Original SQL pilot revalidated | 24/24 |
 | Version migration query comparisons matched | 168/168 |
 | Newly validated mutated instances | 63/63 |
 | Mutation negative controls rejected | 150/150 |
-| Verified local registry versions | 2 |
-| Deterministic baseline fully correct | 3/16 attempted (4 abstentions) |
+| Verified local registry snapshots | 3 across two local registries |
+| M19 balanced registry snapshot | 84 tasks across 21 catalog families |
+| M19 deterministic control-policy evaluations | 252 |
+| M19 new DevOps instances | 40/40 validated |
+| M19 matched parent-child mutation pairs | 63 |
 | Live model API calls | 0 |
 
-The current catalog sample has 48 SQL analytics, 40 software repair and 40 data engineering
-instances. It is a deterministic convenience sample at eight seeds per family, not 128
-independent real-world workflows. See raw reports and [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md).
+The combined catalog roots have 48 SQL analytics, 40 software repair, 40 data engineering
+and 40 DevOps instances. The 84-entry M19 experiment uses four seeds per each of 21
+catalog families. These are procedural convenience samples, not independent real-world workflows. See raw reports and [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md).
 The separately downloadable dataset snapshot contains the actual catalog bundles, validation
 receipts, manifest, and experiment report, including **researcher-only** private answer files.
 
@@ -40,6 +43,8 @@ receipts, manifest, and experiment report, including **researcher-only** private
   fixtures, and trusted reference implementations.
 - 5 data engineering families covering latest-record dedup, incremental version-aware
   upsert, schema normalization, quality rejection, and JSON reconciliation reporting.
+- Five offline DevOps/reliability report families: dependency impact, latency/error regression,
+  deployment audit, circuit breaker replay, and sustained resource pressure.
 - v0.2 public/private contracts, SHA-256 artifacts, deterministic identities, and migration
   from the original v0.1 SQL pilot.
 - General executable SQL grading, strict structured JSON comparison, numeric tolerance for
@@ -56,6 +61,15 @@ receipts, manifest, and experiment report, including **researcher-only** private
 - Public-only deterministic baseline and trace reports, no model training.
 - OpenAI-compatible and Anthropic Messages adapters, opt-in network calls, environment keys,
   structured proposal validation and usage fields; exercised with mock HTTP only.
+- Bounded public action trajectories with read, SQL preview, virtual Python edit, Docker-only
+  public test, submission, rejection/recovery and safe trace metadata.
+- Dataset structural and lexical TF-IDF diversity metrics, matched mutation comparisons,
+  workflow-completeness realism proxies and an external review rubric.
+- Agent-specific isotonic difficulty diagnostics, leave-family-out prediction, observable
+  failure taxonomy and review overlay.
+- Transactional SQLite experiment tracking, versioned dataset fingerprints, paired
+  deterministic/control/provider benchmarking, family-cluster bootstrap and optional
+  user-supplied pricing estimates. No live model benchmark results.
 
 ## Quick start
 
@@ -148,7 +162,13 @@ python -m synthforge compatibility --count 24 --output runs/compatibility
 | `src/synthforge/catalog_validation.py` | Regeneration, integrity, executable validation |
 | `src/synthforge/suite.py` | Batch admission, quarantine, manifest, overlap diagnostics |
 | `src/synthforge/contracts.py` | Versioned task lifecycle contracts retained from M2 |
-| `tests/` | 248 automated tests including one optional live Docker test |
+| `tests/` | 308 automated tests including one optional live Docker test |
+| `src/synthforge/trajectory.py` | Public-only action loop |
+| `src/synthforge/quality_metrics.py` | Diversity, realism proxies, matched mutations |
+| `src/synthforge/calibration.py` | Difficulty diagnostics |
+| `src/synthforge/failures.py` | Observable failure categories and review |
+| `src/synthforge/experiments.py`, `benchmark.py` | SQLite tracking and paired evaluation |
+| `src/synthforge/devops_families.py` | 5 offline incident generators |
 | `examples/` | Current and legacy bundles, catalog examples |
 | `reports/` | Actual executed pilot results, test logs and environment |
 | `docs/CATALOG.md` | Family and scoring guide |
@@ -157,6 +177,6 @@ python -m synthforge compatibility --count 24 --output runs/compatibility
 
 ## Next milestone batch
 
-M13–17: next agent/experiment and research quality work as defined by the project roadmap. Live Docker execution and live model evaluation remain explicitly pending. See [Milestones 8–12 guide](docs/MILESTONES_8_12.md) for commands, evidence, and limitations.
+M20–26: document intelligence, AI engineering, advanced compositional mutation, contamination detection, reward hacking, dataset improvement, and optional LoRA training. Live Docker execution, actual model comparison, expert realism and real infrastructure verification remain pending. See [M13–19 guide](docs/MILESTONES_13_19.md).
 
 MIT license; see LICENSE.
