@@ -1,9 +1,15 @@
+# Changelog
+
+## v0.35.1 — documentation organization
+
+Documentation, reproduction scripts, tests and report filenames now describe their actual purpose. Existing report bytes, task corpus, registry hashes and historic Git records have been preserved. The original v0.35 research paper has been re-rendered with updated references; its measured results are unchanged. The renamed project was tested: 442 passed, zero failed and one live-Docker test skipped. See reports/documentation-organization-regression.txt. No live model or Docker validation is implied by this change.
+
 # v0.35.1 — verified local hardening patch
 
 - Corrected invalid canonical bundle indexing and false-success regeneration; added quarantine diagnostics and safe recovery.
 - Strengthened prepared training prompt/target and source registry binding, strict JSON and UTF-8 handling, request bounds, trusted execution limits, exclusive workspace ownership and interrupted experiment recovery.
 - Hardened dashboard connection, readiness and job states; added a local cross-platform launcher.
-- 443 tests discovered: 442 passed, 0 failed, 1 skipped (live Docker). Actual dashboard HTTP smoke passed through a Node DOM adapter. See HARDENING.md and reports/hardening-v0.35.1-*.
+- 443 tests discovered: 442 passed, 0 failed, 1 skipped (live Docker). Actual dashboard HTTP smoke passed through a Node DOM adapter. See docs/reliability-and-security-checks.md and reports/hardening-v0.35.1-*.
 - The original research corpus, results and paper remain historical v0.35.0 artifacts. External live Docker, full browser visuals, actual model training, Windows/remote CI and security audit remain pending.
 
 # v0.35.0 — final local research release
@@ -25,14 +31,14 @@ No working Docker CLI, live model provider credentials, local model weights or a
 
 ## Installation
 
-See docs/FINAL_RELEASE.md. The source archive includes a Git bundle in
-release/ for preserving local milestone commits and tag. The researcher archive
+See docs/setup-and-reproduction.md. The source archive includes a Git bundle in
+release/ for preserving local development commits and tag. The researcher archive
 must be extracted separately as a sibling directory. The editable paper is
-docs/RESEARCH_PAPER.md; a rendered PDF is separately provided.
+docs/research-paper.md; a rendered PDF is separately provided.
 
 ## Release checklist
 
-- [x] Local milestone commits and release notes
+- [x] Local development commits and release notes
 - [x] Full regression and actual experiment records
 - [x] Revalidated researcher archive and public exports
 - [x] GitHub-ready source and local release tag/bundle

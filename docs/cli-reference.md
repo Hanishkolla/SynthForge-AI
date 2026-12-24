@@ -33,4 +33,4 @@ python -m synthforge suite --count-per-family 8 --output runs/catalog
 python -m synthforge validate-manifest runs/catalog/dataset-manifest.json
 ```
 
-For current/legacy schema contracts and migration see SCHEMA_V2.md. No REST API exists.
+For current/legacy schema contracts and migration see task-schema-v2.md. No REST API exists.

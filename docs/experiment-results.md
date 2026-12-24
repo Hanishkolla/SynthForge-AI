@@ -1,9 +1,11 @@
 # Observed experimental results
 
-## Milestone 1: pilot correctness controls
+Report filenames follow their research topic. Original report bodies and test logs are historical records and retain the original identifiers. New runs use descriptive experiment identifiers.
+
+## SQL pilot correctness controls
 
 Executed in the Linux workspace on 2026-12-24. See `reports/environment.json`, raw JSON
-`reports/milestone1-pilot.json` and the automated test log.
+`reports/sql-pilot-correctness.json` and the automated test log.
 
 | Measurement | Actual count |
 |---|---:|
@@ -38,7 +40,7 @@ defined by the package rather than an external dataset.
 
 ### Interpretation
 
-The results meet the predeclared milestone 1 acceptance criteria for the chosen controls.
+The results meet the predeclared pilot acceptance criteria for the chosen controls.
 They demonstrate executable oracle agreement and detection of the tested errors, not
 human-level realism, reward-hacking immunity, model capability, hidden benchmark scores
 or evidence that synthetic tasks improve model training.
@@ -48,18 +50,18 @@ or ablation) has been executed. No statistical significance, confidence interval
 comparisons are claimed for this deterministic convenience sample.
 
 
-## Milestone 2: v0.2 correctness and migration parity
+## Schema v0.2 correctness and migration parity
 
 Executed on the same Linux runtime on 2026-12-24. Raw artifacts:
-`reports/milestone2-tests.txt`, `reports/milestone2-pilot.json`,
-`reports/milestone2-compatibility.json`, `reports/milestone2-dataset-manifest.json`,
-and `reports/milestone2-validation-receipts/`.
+`reports/schema-v2-tests.txt`, `reports/schema-v2-pilot.json`,
+`reports/schema-v2-compatibility.json`, `reports/schema-v2-dataset-manifest.json`,
+and `reports/schema-v2-validation-receipts/`.
 
 | Measurement | Actual |
 |---|---:|
 | Automated tests passed / failed / skipped | 147 / 0 / 0 |
-| Original M1 tests retained and passing | 64 |
-| New M2 tests | 83 |
+| Original pilot tests retained and passing | 64 |
+| New schema tests | 83 |
 | Current v2 pilot configurations validated | 24 / 24 |
 | Reference SQL correct | 24 / 24 |
 | Positive/negative controls matched | 144 / 144 |
@@ -101,18 +103,18 @@ preservation of artifacts, identity and tested scoring outcomes in one runtime.
 No statistical significance, independent expert realism, agent/model success,
 learnability, training improvement, or cross-family generalization is claimed.
 
-## Milestones 3–7: multicategory catalog correctness and regression
+## Multicategory catalog correctness and regression
 
-Executed on the same Linux workspace. Raw files: reports/milestone7-tests.txt,
-reports/milestone7-catalog.json, reports/milestone7-dataset-manifest.json,
-reports/milestone7-legacy-regression.json, reports/milestone7-compatibility-regression.json.
+Executed on the same Linux workspace. Raw files: reports/catalog-validation-tests.txt,
+reports/catalog-validation-results.json, reports/catalog-validation-dataset-manifest.json,
+reports/catalog-validation-legacy-regression.json, reports/catalog-validation-compatibility-regression.json.
 The actual 128-task snapshot is delivered separately with 128 validation receipts.
 
 | Measurement | Observed |
 |---|---:|
 | Automated tests passed / failed / skipped | 219 / 0 / 0 |
-| Previous M1–M2 tests retained | 147 |
-| New M3–M7 automated tests | 72 |
+| Previous pilot and schema tests retained | 147 |
+| New catalog automated tests | 72 |
 | New executable families | 16 |
 | Catalog instances generated/validated/admitted | 128 / 128 / 128 |
 | SQL analytics instances | 48 |
@@ -156,7 +158,7 @@ tasks or model performance, because tasks share templates and deliberate fixture
 No claims of statistical significance, agent performance, expert realism, semantic
 deduplication, or training improvements.
 
-## M8–12 actual offline experiment
+## Mutation, registry and baseline experiment
 On the verified Linux/Python 3.12 environment, 63/63 mutations passed canonical
 replay and reference/negative-control validation: 16 reseeds, 16 context, 16 tightened
 budgets, 6 SQL row reorderings, and 9 hidden-case expansions. 150 incorrect controls
@@ -165,14 +167,14 @@ were rejected. Two four-entry registry snapshots were verified; 3 objects reused
 12 scored, 3 fully correct, 4 abstained, 59.44% mean partial score among scored
 tasks and 18.75% full-pass fraction across all attempted tasks. This is not model
 accuracy. 247 tests passed, 1 skipped; Docker CLI absent. Mock provider fixtures
-only, zero real provider API calls. Raw results: reports/milestone12-experiment.json.
+only, zero real provider API calls. Raw results: reports/mutation-registry-experiment.json.
 
-## M13–19 verified experiment (v0.19.0)
+## Agent evaluation and DevOps experiment (v0.19.0)
 
 - 308 tests discovered: 307 passed, zero failed, one optional live Docker skipped.
 - 40/40 new DevOps tasks accepted (5 families × 8 seeds), all reference outputs
   correct, 80/80 incorrect controls rejected. Cumulative roots: 168 catalog tasks
-  plus separately executed 24 legacy pilot tasks; 63 validated derivatives from M12.
+  plus separately executed 24 legacy pilot tasks; 63 validated derivatives from the mutation study.
 - Verified local snapshot 0.19.0: 84 accepted objects (4 per 21 catalog families).
   24 analytics, 20 software, 20 data engineering, 20 DevOps. Balanced family
   entropy 4.3923 bits; 3 structural signatures under declared artifact/output/tool
@@ -204,17 +206,17 @@ constant 0.1700, DevOps 0.1448 vs constant 0.1350. Calibration does not clearly
 generalize better than a constant rate across controls and labels remain
 heuristic. No learnability or training improvement is inferred.
 
-Evidence: reports/milestone19-summary.json, milestone19-benchmark.json,
-milestone19-quality-metrics.json, milestone19-mutation-metrics.json,
-milestone19-tracked-experiment.json, milestone19-devops.json, and test log.
+Evidence: reports/agent-benchmark-summary.json, agent-benchmark-results.json,
+agent-benchmark-quality-metrics.json, agent-benchmark-mutation-metrics.json,
+agent-benchmark-tracked-experiment.json, agent-benchmark-devops.json, and test log.
 The separate data/results package contains the SQLite store and verified
 snapshot. Mock cross-provider and multistep fixtures are exercised in the test
 suite only. No real LLM API calls, expert reviews, generated semantic embeddings
 or live infrastructure runs. Docker CLI and security verification remain pending.
 
-## Milestones 20–26 — v0.26.0
+## Dataset quality and training experiments (v0.26.0)
 
-The verified local release is recorded in `reports/milestone26-summary.json`.
+The verified local release is recorded in `reports/dataset-quality-summary.json`.
 80 new roots were admitted after oracle validation; 160 incorrect controls
 were rejected. The initial run quarantined a duplicated public example, which
 was corrected and rerun. The initial report is preserved. Fourteen of fifteen
@@ -231,9 +233,9 @@ linear low-rank smoke optimization reduced validation MSE from 0.281835 to
 No live provider, Docker, or LLM fine-tuning run occurred. Full test suite:
 374 discovered, 373 passed, one Docker-dependent skip.
 
-## Final M27–35 experiments
+## Curriculum, generalization and ablation experiments
 
-See reports/milestone35-* for exact raw data. Curriculum: 5 seeds x 3 schedules
+See reports/research-release-* for exact raw data. Curriculum: 5 seeds x 3 schedules
 x 80 updates, with 16 train, 6 validation, 10 held-out routing examples;
 random and easy-to-hard 100%, reverse 96% mean held-out accuracy. This is a
 routing classification proxy, not model task solving. Generalization: three

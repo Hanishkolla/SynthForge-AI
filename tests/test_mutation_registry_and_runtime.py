@@ -21,7 +21,7 @@ def make_sql(tmp_path):
 def make_py(tmp_path):
     p=tmp_path/"py";generate_family("software.pagination",1,p);return p
 
-class Milestone12Tests(unittest.TestCase):
+class MutationRegistryRuntimeTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

@@ -32,7 +32,7 @@ the implemented pilot requires all-or-nothing exact scoring. The migration study
 compares legacy/current/migrated scores on fixed queries; it is not an agent benchmark.
 
 
-## Milestones 3–7: catalog executable scoring
+## Catalog executable scoring
 
 SQL uses exact column names/types/ordered rows with numeric averages compared at
 1e-9 relative and absolute tolerance. Python case-level partial credit counts exact
@@ -48,7 +48,7 @@ known generator, exact expected output and accessible researcher artifacts make 
 pilot unsuitable as a hidden benchmark. No performance-based score beyond time limits
 or actual reward-hacking immunity is claimed.
 
-## M19 paired policy experiment
+## Paired policy experiment
 
 All three hand-authored policies run on the same verified 84-entry pilot snapshot,
 in a fixed seeded task order with independent public workspaces. Baseline includes

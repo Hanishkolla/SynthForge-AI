@@ -111,4 +111,4 @@ The generic shapes encode all six planned domains, SQL and private artifact-base
 oracles, mutation pedigree, partial-credit rubrics, and quality observations.
 Only the established SQL pilot's specific contract is executable today. Generic
 artifact execution, mutation generation, partial-credit scoring, actual measured
-realism/learnability, and train/evaluation publication are future milestones.
+realism/learnability, and train/evaluation publication are future work.

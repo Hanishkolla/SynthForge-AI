@@ -48,20 +48,20 @@ The experiments ran locally on Linux with Python 3.12, SQLite, Pydantic and opti
 
 | Measurement | Observed |
 |---|---:|
-| Root catalog tasks in releases M7, M19, M26 | 248/248 accepted |
+| Root catalog tasks in the three catalog expansion releases | 248/248 accepted |
 | Incorrect root solution controls | 544/544 rejected |
-| New catalog IDs in M28–29 | 42 |
+| New catalog IDs in generalization and ablation studies | 42 |
 | Cumulative catalog ID validation | 380/380 |
 | Legacy SQL pilot validation | 24/24 |
 | Distinct public/logical fingerprints | 326 / 310 |
 | Representative family replays, file hashes | 32/32 identical |
-| M26 contamination injected pairs | 4/4 blocked |
-| M26 adversarial incorrect candidate probes | 248/248 rejected |
-| M26 low-rank linear validation MSE | 0.281835 → 0.017655 |
+| Injected cross-split contamination pairs | 4/4 blocked |
+| Incorrect adversarial probes | 248/248 rejected |
+| Low-rank linear validation MSE | 0.281835 → 0.017655 |
 | Final catalog validation latency (local) | median 107.82 ms; p95 171.36 ms |
 | Trajectory export | 108 records |
 
-The M19 paired benchmark evaluated 84 tasks with each fixed policy: public rules 12/84 full passes, SQL preview 16/84 and DevOps rules 12/84. These 252 executions are not cross-LLM scores. Zero live provider calls and zero language-model training runs were observed.
+The paired benchmark evaluated 84 tasks with each fixed policy: public rules 12/84 full passes, SQL preview 16/84 and DevOps rules 12/84. These 252 executions are not cross-LLM scores. Zero live provider calls and zero language-model training runs were observed.
 
 ### Curriculum outcome
 
@@ -79,7 +79,7 @@ We disabled specific gates only in diagnostic comparisons, not in production adm
 
 ## 13. Failure analysis
 
-The first M26 80-task run exposed one exact public duplicate, which was quarantined even though its executable reference passed; a second independently seeded public record corrected the generator and the final 80-task rerun admitted all tasks. One advanced permutation was a no-op and was rejected. In the 248 authored reward probes, 20 received partial credit but none passed fully. Fixed policies intentionally abstain or fail when their rule coverage is absent. The zero held-out successes are informative: the baseline policies are poor general-purpose solvers, and a more general approach is required. These results should not be described as benchmark superiority.
+The first 80-task dataset quality run exposed one exact public duplicate, which was quarantined even though its executable reference passed; a second independently seeded public record corrected the generator and the final 80-task rerun admitted all tasks. One advanced permutation was a no-op and was rejected. In the 248 authored reward probes, 20 received partial credit but none passed fully. Fixed policies intentionally abstain or fail when their rule coverage is absent. The zero held-out successes are informative: the baseline policies are poor general-purpose solvers, and a more general approach is required. These results should not be described as benchmark superiority.
 
 ## 14. Generalization analysis
 
@@ -111,6 +111,6 @@ SynthForge demonstrates a reproducible synthetic task research workflow with det
 
 ## Reproduction and evidence
 
-See docs/FINAL_RELEASE.md and docs/BENCHMARK_CARD.md. Raw files in reports/milestone35-* and the cumulative research archive contain all experiment outcomes, actual test logs, performance measurements, split artifacts and release manifests. Related-work references are background only; all numeric findings in this report are from the local project's own experiments.
+See docs/setup-and-reproduction.md and docs/benchmark-card.md. Raw files in reports/research-release-* and the cumulative research archive contain all experiment outcomes, actual test logs, performance measurements, split artifacts and release manifests. Related-work references are background only; all numeric findings in this report are from the local project's own experiments.
 
 Final test evidence: 414 discovered, 413 passed, zero failed and one live-Docker skip. Forty new meaningful release tests passed.

@@ -1,6 +1,8 @@
 # SynthForge AI
 
-**Hardened local research release v0.35.1 — Milestones 1–35 implementation, 404 validated task IDs, executable experiments, authenticated dashboard and REST API, public data exports, reproducible technical report. External verification and publication remain pending.**
+**A reproducible synthetic task generation and agent evaluation framework.**
+
+Local research release v0.35.1. Includes an authenticated dashboard, executable evaluations and public dataset exports.
 
 SynthForge creates reproducible synthetic professional workflows, generates independent
 expected outputs, runs executable reference solutions and negative controls, and admits only
@@ -12,15 +14,15 @@ families across six domains, plus one separately composed report family. It rema
 | Measurement | Observed |
 |---|---:|
 | Automated tests (cumulative) | 442 passed, 0 failed, 1 skipped (live Docker) |
-| Prior milestones' tests retained | 374 (including optional live Docker test) |
+| Previous regression tests retained | 374 (including optional live Docker test) |
 | Catalog families added beyond legacy pilot | 31 root + 1 composed |
 | Directly generated families (including legacy) | 32 |
-| Catalog root task instances admitted (published M7 + M19 + M26) | 248/248 |
+| Catalog root task instances admitted (SQL, software, ETL, DevOps, document and AI releases) | 248/248 |
 | Catalog root executable references correct | 248/248 |
 | Catalog root incorrect solution controls rejected | 544/544 |
 | Distinct catalog task IDs (root + derived) | 380 (326 public / 310 logical fingerprints) |
 | All distinct task IDs including legacy | 404 |
-| M28 executable generalization attempts | 108 |
+| Executable generalization attempts | 108 |
 | Replayed catalog family representatives | 32/32 byte-identical |
 | Public export formats verified | 6 |
 | Curriculum CPU proxy (random / easy-to-hard / reverse) | 100% / 100% / 96% mean held-out routing accuracy |
@@ -29,13 +31,13 @@ families across six domains, plus one separately composed report family. It rema
 | Newly validated mutated instances | 63/63 |
 | Mutation negative controls rejected | 150/150 |
 | Verified local registry snapshots | 7 across five local registries (including prior releases) |
-| M19 balanced registry snapshot | 84 tasks across 21 catalog families |
-| M19 deterministic control-policy evaluations | 252 |
-| M19 new DevOps instances | 40/40 validated |
-| M19 matched parent-child mutation pairs | 63 |
-| M26 new document/AI task instances | 80/80 admitted after initial duplicate correction |
-| M26 advanced mutation attempts | 14 accepted / 15 (1 no-op rejected) |
-| M26 composed tasks | 6/6 validated |
+| Balanced registry snapshot | 84 tasks across 21 catalog families |
+| Deterministic control-policy evaluations | 252 |
+| New DevOps instances | 40/40 validated |
+| Matched parent-child mutation pairs | 63 |
+| New document/AI task instances | 80/80 admitted after initial duplicate correction |
+| Advanced mutation attempts | 14 accepted / 15 (1 no-op rejected) |
+| Composed tasks | 6/6 validated |
 | Reward-hacking negative probe controls | 248/248 rejected |
 | Clean split snapshot | 32 tasks, 316 cross-split pairs audited |
 | Train-only feedback | 4 unique additions, 3 stronger-case replacements, 6 extra private cases |
@@ -45,14 +47,27 @@ families across six domains, plus one separately composed report family. It rema
 | Live model API calls | 0 |
 
 The combined catalog roots have 48 SQL analytics, 40 software repair, 40 data engineering,
-40 DevOps, 40 document intelligence and 40 AI engineering instances. The 84-entry M19 experiment uses four seeds per each of 21
-catalog families. These are procedural convenience samples, not independent real-world workflows. See raw reports and [EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md).
-The separately downloadable dataset snapshot contains the actual catalog bundles, validation
+40 DevOps, 40 document intelligence and 40 AI engineering instances. The 84-task policy comparison uses four seeds per each of 21
+catalog families. These are procedural convenience samples, not independent real-world workflows. See [experiment results](docs/experiment-results.md) and the original reports.
+The accompanying private dataset snapshot contains the actual catalog bundles, validation
 receipts, manifest, and experiment report, including **researcher-only** private answer files.
 
 ## Start the research dashboard
 
-Install with `python -m pip install -e ".[web,parquet]"`, then run `python start_synthforge.py`. The launcher detects the sibling research dataset and prints a fresh local token and URL. See [docs/FINAL_RELEASE.md](docs/FINAL_RELEASE.md) for Windows/Linux setup and [HARDENING.md](HARDENING.md) for the patch verification evidence. The API binds to localhost and requires a locally configured bearer token. The researcher archive is optional for an empty generation workspace, but required to populate previous release experiments.
+Install with `python -m pip install -e ".[web,parquet]"`, then run `python start_synthforge.py`. The launcher detects the sibling research dataset and prints a fresh local token and URL. See [docs/setup-and-reproduction.md](docs/setup-and-reproduction.md) for Windows/Linux setup and [docs/reliability-and-security-checks.md](docs/reliability-and-security-checks.md) for the patch verification evidence. The API binds to localhost and requires a locally configured bearer token. The researcher archive is optional for an empty generation workspace, but required to populate previous release experiments.
+
+## Documentation
+
+| Topic | Guide |
+|---|---|
+| Installation, API and reproducibility | [Setup and reproduction](docs/setup-and-reproduction.md) |
+| Architecture and task contracts | [System architecture](docs/system-architecture.md) · [Task schema](docs/task-schema-v2.md) |
+| Generators and command line | [Task catalog](docs/task-catalog.md) · [CLI reference](docs/cli-reference.md) |
+| Mutation, registry and worker isolation | [Agent runtime](docs/mutation-registry-and-agent-runtime.md) |
+| Metrics and benchmarks | [Agent evaluation](docs/agent-evaluation-and-benchmarking.md) |
+| Split integrity and training | [Dataset quality and training](docs/dataset-quality-and-training.md) |
+| Research evidence | [Experiment results](docs/experiment-results.md) · [Research paper](docs/research-paper.md) |
+| Release history and limitations | [Version history](docs/version-history.md) · [Research limitations](docs/research-limitations.md) |
 
 ## What works
 
@@ -161,7 +176,7 @@ flowchart LR
 
 ## Original pilot compatibility
 
-Existing Milestones 1 and 2 commands remain supported; no new catalog family is exposed
+The original SQL pilot and schema v2 commands remain supported; no new catalog family is exposed
 through the legacy v0.1 schema.
 
 ```bash
@@ -183,8 +198,8 @@ python -m synthforge compatibility --count 24 --output runs/compatibility
 | `src/synthforge/general_scoring.py` | General executable scorers and trusted worker |
 | `src/synthforge/catalog_validation.py` | Regeneration, integrity, executable validation |
 | `src/synthforge/suite.py` | Batch admission, quarantine, manifest, overlap diagnostics |
-| `src/synthforge/contracts.py` | Versioned task lifecycle contracts retained from M2 |
-| `tests/` | 374 automated tests including one optional live Docker test |
+| `src/synthforge/contracts.py` | Versioned task lifecycle contracts introduced in schema v0.2 |
+| `tests/` | 443 discovered tests including one optional live Docker test |
 | `src/synthforge/trajectory.py` | Public-only action loop |
 | `src/synthforge/quality_metrics.py` | Diversity, realism proxies, matched mutations |
 | `src/synthforge/calibration.py` | Difficulty diagnostics |
@@ -193,12 +208,12 @@ python -m synthforge compatibility --count 24 --output runs/compatibility
 | `src/synthforge/devops_families.py` | 5 offline incident generators |
 | `examples/` | Current and legacy bundles, catalog examples |
 | `reports/` | Actual executed pilot results, test logs and environment |
-| `docs/CATALOG.md` | Family and scoring guide |
-| `docs/SCHEMA_V2.md` | Schema/migration specification |
-| `PROGRESS.md` | Verified milestone scopes and deferred requirements |
+| `docs/task-catalog.md` | Family and scoring guide |
+| `docs/task-schema-v2.md` | Schema/migration specification |
+| `docs/version-history.md` | Release history and remaining research work |
 
-## Next milestone batch
+## Documentation and open work
 
-M27–35 implementation is delivered. See [Final release guide](docs/FINAL_RELEASE.md), [Research paper](docs/RESEARCH_PAPER.md), [Benchmark card](docs/BENCHMARK_CARD.md), [Portfolio guide](docs/PORTFOLIO.md). Live Docker, expert realism, actual provider/LLM experiments, visual Chromium test and GitHub publication remain pending.
+See [Final release guide](docs/setup-and-reproduction.md), [Research paper](docs/research-paper.md), [Benchmark card](docs/benchmark-card.md), [Portfolio guide](docs/project-overview-and-interview.md). Live Docker, expert realism, actual provider/LLM experiments, visual Chromium test and GitHub publication remain pending.
 
 MIT license; see LICENSE.

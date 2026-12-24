@@ -63,16 +63,16 @@ proxy and byte fingerprints are not semantic diversity or human realism measures
 
 Tasks are small professional analogues, not production-grade repositories or
 warehouse workloads. Do not claim model learning or generalization based on
-this convenience sample. See docs/CATALOG.md and EXPERIMENT_RESULTS.md.
+this convenience sample. See docs/task-catalog.md and docs/experiment-results.md.
 
-## M19 dataset and experiment snapshot
+## DevOps and policy evaluation snapshot
 
 Five new DevOps families use eight synthetic seeds (40 independently validated
 root bundles). They represent offline records: dependency graphs, canary
 telemetry, deployment objects, circuit breaker request replay and resource
 pressure samples. No real infrastructure, production incidents or personal data.
 
-The M19 versioned registry contains 84 selected root bundles (four seeds per
+The benchmark registry contains 84 selected root bundles (four seeds per
 21 catalog families), all split pilot, 24 analytics / 20 software / 20 ETL /
 20 DevOps. Full registry verification is recorded in the summary. The registry
 snapshot contains private oracle/reference data; only a fresh public view may be
@@ -81,7 +81,7 @@ are not added to this benchmark snapshot. All are convenience samples, not
 held-out model generalization data. MIT licensing retained. No actual LLM or
 expert review results included.
 
-## M26 expanded synthetic domains and training partition
+## Document/AI domains and training partition
 
 40 document and 40 AI root bundles (five families each, eight seeds). Text,
 CSV-like tables, structured JSON, synthetic service/retrieval records and

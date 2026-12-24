@@ -1,4 +1,4 @@
-# Milestones 8–12 — release guide
+# Mutation, dataset registry and agent runtime
 
 Use Python 3.11+ (verified on Linux Python 3.12). Earlier original monthly SQL
 pilot remains working; new mutation/registry/evaluation commands cover the sixteen
@@ -10,7 +10,7 @@ catalog families, not the legacy pilot. Earlier root dataset version/IDs are pre
 python -m pip install -e .
 python -m unittest discover -s tests -v
 python -m synthforge suite --count-per-family 1 --output runs/catalog
-python scripts/release12_experiment.py runs/catalog/accepted runs/experiment12
+python scripts/mutation_registry_experiment.py runs/catalog/accepted runs/experiment12
 python -m synthforge baseline runs/catalog/accepted --per-family 1
 ```
 
@@ -46,7 +46,7 @@ single-writer local storage, not semantic novelty or signed tamper protection.
 docker build -t synthforge-worker:0.12 docker
 python -m synthforge docker-check
 python -m synthforge docker-plan
-python -m unittest discover -s tests -p test_milestone12.py -v
+python -m unittest discover -s tests -p test_mutation_registry_and_runtime.py -v
 python -m synthforge score runs/python-task --python-file candidate.py --docker-python
 ```
 
@@ -86,7 +86,7 @@ formats are based on the official API references:
 
 ## Evidence and interpretation
 
-See reports/milestone12-experiment.json for each actual mutation, reference checks,
+See reports/mutation-registry-experiment.json for each actual mutation, reference checks,
 version diff, baseline traces and Docker preflight. Results are procedural
 convenience samples, not a benchmark of general model performance. Baseline
 abstentions are not silently discarded: the full-pass rate over all attempted

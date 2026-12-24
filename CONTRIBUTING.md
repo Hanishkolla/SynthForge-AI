@@ -1,6 +1,6 @@
 # Contributing
 
-1. Create a branch and work on one milestone at a time.
+1. Create a branch and keep each contribution focused on one change.
 2. Install Python 3.11+ and run `python -m pip install -e .` in a virtual environment.
 3. Run `python -m unittest discover -s tests -v` before and after changes.
 4. Run `python -m synthforge pilot --count 24 --output runs/new-pilot`.

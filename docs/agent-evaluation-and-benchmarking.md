@@ -1,4 +1,4 @@
-# Milestones 13–19: research release guide
+# Agent evaluation and benchmarking
 
 ## Reproduce offline
 
@@ -17,14 +17,14 @@ python -m synthforge failures runs/benchmark19.json --output runs/failures19.jso
 
 To reproduce the precise release experiment using the previous accepted
 v0.7 and mutation v0.12 datasets, run the included
-`scripts/release19_experiment.py ORIGINAL_ACCEPTED MUTATION_ACCEPTED OUTPUT`.
+`scripts/agent_benchmark_experiment.py ORIGINAL_ACCEPTED MUTATION_ACCEPTED OUTPUT`.
 The script generates/validates 40 DevOps instances, selects four seeds per
 family, publishes and verifies an 84-task local registry snapshot, measures
 quality, and tracks three policies on all 84 tasks. The results package
 contains the actual snapshot, experiment SQLite database, raw report,
 DevOps tasks/receipts, and matched mutation metrics.
 
-## M13 action trajectory
+## Action trajectories
 
 ```bash
 python -m synthforge generate --family analytics.ranked_orders --seed 42 --output runs/rank
@@ -42,7 +42,7 @@ Provider Python must use Docker; no fallback. In-process policy adapters are
 trusted code, not sandboxed. Recorded validation, agent and score timings are
 local wall timings, not hard enforcement or resource utilization.
 
-## M14 quality and realism
+## Quality and realism metrics
 
 Diversity: domain/family entropy in bits, observed category normalization,
 declared skill/tool coverage, structural signature frequencies, exact and
@@ -61,7 +61,7 @@ accepts a JSON list of task_id, reviewer, and ratings (workflow, artifacts,
 constraints, domain_correctness integers 1–5). User-supplied labels are not
 verified credentials. No expert reviews were performed in the release.
 
-## M15–16 difficulty and failure analysis
+## Difficulty calibration and failure analysis
 
 Calibration uses observed full-pass status for one agent. Abstentions count
 as noncompletion, infrastructure/transport unavailable outcomes are excluded.
@@ -78,7 +78,7 @@ block, timeout, invalid action, incomplete execution. Optional external
 `--reviews` accepts task_id, agent, reviewer, category, rationale. Human
 review annotation does not overwrite original deterministic observation.
 
-## M17–18 experiments and provider plans
+## Experiment tracking and provider adapters
 
 SQLite config contains seed, actor configurations, environment versions,
 task IDs and public/private hashes, optional verified registry source.
@@ -112,7 +112,7 @@ pilot/evaluation split entries only. Report full-pass over all attempts plus
 conditional scores, paired eligible comparisons and family cluster resampling.
 A control with 100% among a few scored tasks is not a 100% overall-success model.
 
-## M19 DevOps conditions
+## Offline DevOps scenarios
 
 All five families are bounded offline incident JSON fixtures. The independent
 oracles and executable reference implementations model workflow correctness,
@@ -127,5 +127,5 @@ python -m synthforge score runs/circuit --json-file candidate.json
 
 The release includes 40 accepted DevOps roots; all 80 incorrect controls rejected.
 The earlier 128 catalog roots, 63 derivatives and 24 legacy pilot task results
-remain preserved. See reports/milestone19-summary.json for actual data, metrics,
+remain preserved. See reports/agent-benchmark-summary.json for actual data, metrics,
 baseline results, and limitations.

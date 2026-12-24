@@ -17,4 +17,4 @@ python -m synthforge schema dataset
 ```
 
 JSON Schema validates document shape; cross-field invariants additionally run in
-Pydantic and the versioned pilot validator. See docs/SCHEMA_V2.md.
+Pydantic and the versioned pilot validator. See docs/task-schema-v2.md.

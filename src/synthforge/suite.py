@@ -68,7 +68,7 @@ def run_suite(output: Path, families: tuple[str,...]=CATALOG_FAMILIES, seeds: tu
                 "rejections":[c.name for c in receipt.checks if not c.passed]+(["exact_duplicate"] if duplicates else [])})
     (output/"staging").rmdir()
     all_expected=totals["accepted"]==len(families)*len(seeds) and totals["negative_controls"]==totals["negative_controls_rejected"]
-    report={"experiment":"milestones_3_7_catalog_correctness","dataset_version":release_version,
+    report={"experiment":"multi_domain_catalog_correctness","dataset_version":release_version,
         "families":list(families),"seeds":list(seeds),"counts":{k:totals[k] for k in
         ("generated","validated","accepted","quarantined","references_correct","negative_controls","negative_controls_rejected","duplicates")},
         "domain_counts":dict(domains),"family_counts":dict(family_counts),"difficulty_counts_heuristic":dict(difficulties),

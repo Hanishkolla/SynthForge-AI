@@ -70,7 +70,7 @@ def run_compatibility(output: Path, count: int = 24) -> dict:
                                            "artifact_parity", "identity_parity",
                                            "public_contract_parity"))
     report = {
-        "experiment": "milestone_2_schema_compatibility",
+        "experiment": "schema_version_compatibility",
         "sample_size": count, "months_cycled": list(months), "seeds": list(range(count)),
         "counts": totals,
         "all_expected": good and totals["query_matches"] == totals["query_comparisons"],

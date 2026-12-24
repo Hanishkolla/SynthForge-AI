@@ -18,7 +18,7 @@ from synthforge.improvement import improve
 from synthforge.training import prepare_training,load_prepared,low_rank_smoke,training_preflight,lora_train,local_model_identity
 from synthforge.cli import main
 
-class Milestone26Tests(unittest.TestCase):
+class DatasetQualityTrainingTests(unittest.TestCase):
     def setUp(self):
         tmp=tempfile.TemporaryDirectory();self.addCleanup(tmp.cleanup);self.root=Path(tmp.name);self.n=0
     def bundle(self,family,seed=1):

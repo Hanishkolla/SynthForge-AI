@@ -1,4 +1,4 @@
-"""Reproduce M13–19 offline research; no paid provider calls or live infrastructure."""
+"""Reproduce offline agent benchmark; no paid provider calls or live infrastructure."""
 import argparse,json
 from pathlib import Path
 from synthforge.devops_families import DEVOPS_FAMILIES

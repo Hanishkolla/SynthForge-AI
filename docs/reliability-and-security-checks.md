@@ -1,6 +1,6 @@
 # Hardening release v0.35.1
 
-This patch preserves the 35 implemented research milestones and original research
+This patch preserves the implemented research features and original research
 evidence. It is a local research-prototype patch, not a production certification.
 
 ## Fixed and covered by targeted regressions

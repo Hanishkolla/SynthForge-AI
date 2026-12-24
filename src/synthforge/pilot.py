@@ -94,7 +94,7 @@ def run_pilot(output: Path, count: int = 12, *, schema_version: str = "0.1") -> 
             "controls": results,
         })
     report = {
-        "experiment": "milestone_1_pilot_correctness",
+        "experiment": "sql_pilot_correctness",
         "sample_size": count, "seeds": list(range(count)), "months_cycled": list(months),
         "counts": counts,
         "all_expected": (
@@ -106,7 +106,7 @@ def run_pilot(output: Path, count: int = 12, *, schema_version: str = "0.1") -> 
         "runs": runs,
     }
     if schema_version == "0.2":
-        report["experiment"] = "milestone_2_schema_v2_pilot_correctness"
+        report["experiment"] = "schema_v2_pilot_correctness"
         report["schema_version"] = "0.2"
         if report["all_expected"]:
             manifest = DatasetManifest(schema_version="0.2", kind="dataset_manifest",

@@ -1,4 +1,4 @@
-# Interview preparation — milestone 1
+# Technical questions and design discussion
 
 Be prepared to explain and reproduce the actual implementation.
 
@@ -30,7 +30,7 @@ executable ground truth, validation and read-only scoring; verified 24 task inst
 and 144 positive/negative controls across 64 automated tests."
 
 
-## Milestone 2 questions
+## Versioned task contracts and migration
 
 1. **Why distinguish task identity from dataset membership?** A task can occur in a
    new versioned dataset without changing its semantic identity. The pilot hashes
@@ -60,7 +60,7 @@ contracts, digest-bound validation receipts, non-destructive migration and split
 invariants; verified 147 tests, 24 migrations and 168 cross-version query comparisons."
 
 
-## Milestones 3–7 interview discussion
+## Task generators and executable scoring
 
 1. Explain why reference implementation and expected-result oracle must be independently
    derived, and demonstrate SQL reconciliation with missing and overpaid orders.
@@ -74,7 +74,7 @@ invariants; verified 147 tests, 24 migrations and 168 cross-version query compar
 6. Distinguish trusted local Python subprocess from process/container isolation.
 7. Explain why the 128 instances and 304 controls are descriptive correctness evidence,
    not an agent benchmark or a learning result.
-8. Describe M8 mutation invariants and M10 isolation steps that must occur before
+8. Describe mutation invariants and container isolation steps that must occur before
    admitting autonomous agents.
 
 Verified portfolio claim, after personally reproducing and understanding:

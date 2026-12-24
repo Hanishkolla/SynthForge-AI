@@ -37,7 +37,7 @@ H1 is only a correctness pilot. H2–H6 cannot be inferred from success of the r
 - **Baseline:** The independently coded reference solution. It is a known-correct
   control, not an agent baseline.
 - **Acceptance:** 24/24 valid and reference-correct; all 144 control results match
-  expected pass/fail. See EXPERIMENT_RESULTS.md.
+  expected pass/fail. See docs/experiment-results.md.
 
 ## Uncertainty and limitations
 
@@ -68,7 +68,7 @@ alongside results. Curriculum improvement and learnability require actual traini
 before/after held-out evaluation. No model claims are made here.
 
 
-## Milestone 2: schema compatibility hypothesis
+## Schema compatibility hypothesis
 
 **Question:** Can task lifecycle contracts be upgraded without changing the
 underlying task artifacts or scoring behavior?
@@ -82,16 +82,16 @@ the expected positive/negative control labels.
 **Independent variables:** schema/migration variant, seed, month and query.
 **Dependent variables:** validation acceptance, byte/identity/public-contract parity,
 and exact score parity. The legacy implementation is the baseline. Seed list and
-control strategies are unchanged from the first milestone; this controls for data
+control strategies are unchanged from the initial SQL pilot; this controls for data
 generation rather than introducing new tasks. Report counts by paired configuration
 and query. Because the sample is deterministic and all share one family, no p-value
 or confidence interval is appropriate. Time is observational, not a scale benchmark.
 
-The compatibility experiment and v2 pilot were executed. See EXPERIMENT_RESULTS.md
+The compatibility experiment and v2 pilot were executed. See docs/experiment-results.md
 and raw JSON. Schema shape support does not establish the feasibility of the five
 future professional task generators.
 
-## Milestones 3–7: multi-family correctness and admission experiment
+## Multi-family correctness and admission experiment
 
 Research question: can a common schema, deterministic generator registry, executable
 scoring layer and validator correctly admit tasks with different professional workflow
@@ -111,11 +111,11 @@ JSON type confusion and trusted execution timeout.
 The sample is deterministic and templated. A task variant differs in synthetic data,
 not necessarily professional skill. Lexical Jaccard >=0.85 across distinct instruction
 families is diagnostic only. No p-value or broad reliability interval is appropriate.
-The completed experiment is recorded in EXPERIMENT_RESULTS.md. Future research
+The completed experiment is recorded in docs/experiment-results.md. Future research
 must expand family-disjoint sets and independent expert review, evaluate actual agents,
 control costs, and separate held-out data before any claims about learnability.
 
-## M19 exploratory experiment design
+## Exploratory policy experiment design
 
 Research questions: Do the mutation operators preserve correctness and change
 public-task content? Can declared difficulty predict complete task success on
@@ -139,7 +139,7 @@ not individual correlated siblings; naïve Wilson intervals are explicitly
 limited. The small procedural sample and open oracle code prevent claims about
 model capability, statistical significance or real-world generalization.
 Report actual outcome values and grouped categories including unscored outcomes.
-Reproduction: docs/MILESTONES_13_19.md and scripts/release19_experiment.py.
+Reproduction: docs/agent-evaluation-and-benchmarking.md and scripts/agent_benchmark_experiment.py.
 
 ## v0.26.0 additions
 

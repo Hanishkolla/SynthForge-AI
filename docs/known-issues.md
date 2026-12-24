@@ -12,7 +12,7 @@
 | Unmeasured realism/learnability | No model or expert metric claims | Model experiments and expert rubric |
 | CI matrix not executed | Windows/Python 3.11 unverified | Run after GitHub push |
 
-v0.35.1: 442 tests passed, zero failed, one live-Docker skip. See HARDENING.md for patch evidence. An initial duplicate and one no-op mutation were correctly rejected in M26; see prior reports.
+v0.35.1: 442 tests passed, zero failed, one live-Docker skip. See docs/reliability-and-security-checks.md for patch evidence. An initial duplicate and one no-op mutation were correctly rejected in the dataset quality study; see prior reports.
 
 | Final release issue | Follow-up |
 |---|---|

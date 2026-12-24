@@ -2,7 +2,7 @@
 
 ## Scope and files
 
-All 35 milestone implementation deliverables are present, at the verified local research-prototype scope. External execution/publishing/realism checks remain open. See the benchmark card and paper. The researcher directory (included in the complete archive, or extracted separately) contains `catalog/` (380 distinct task IDs), `legacy/` (24 legacy task bundles), `manifest.json`, `reports/`, sample public exports, a split-safe prepared dataset and original split registry. It is NOT a single contamination-clean train/test split. Keep the archive private; never put private evaluator artifacts or held-out answers in an agent workspace or public GitHub repository if you intend to preserve a benchmark.
+The implemented platform is verified at local research-prototype scope. External execution/publishing/realism checks remain open. See the benchmark card and paper. The researcher directory (included in the complete archive, or extracted separately) contains `catalog/` (380 distinct task IDs), `legacy/` (24 legacy task bundles), `manifest.json`, `reports/`, sample public exports, a split-safe prepared dataset and original split registry. It is NOT a single contamination-clean train/test split. Keep the archive private; never put private evaluator artifacts or held-out answers in an agent workspace or public GitHub repository if you intend to preserve a benchmark.
 
 ## Windows PowerShell
 
@@ -30,7 +30,7 @@ The launcher automatically discovers the adjacent research directory or accepts 
 
 ## Docker (optional, externally unverified)
 
-Use a Docker-capable host and follow the worker guide in docs/MILESTONES_8_12.md. Build the documented worker image:
+Use a Docker-capable host and follow the worker guide in docs/mutation-registry-and-agent-runtime.md. Build the documented worker image:
 
 ```bash
 docker build -t synthforge-worker:0.12 docker
@@ -75,7 +75,7 @@ python -m synthforge catalog
 python -m synthforge suite --count-per-family 1 --output runs/new-catalog
 ```
 
-The cumulative release assembler `scripts/release35_dataset.py` requires the historical run directory structure as specified in its source; the delivered cumulative archive removes the need to reproduce earlier runs before using the final dataset. Use manifest IDs/hashes for audit, and `materialize_record` to recreate a task from trusted private generation metadata. Exact byte equality is limited to matching runtime/SQLite versions.
+The cumulative release assembler `scripts/build_research_dataset.py` requires the historical run directory structure as specified in its source; the delivered cumulative archive removes the need to reproduce earlier runs before using the final dataset. Use manifest IDs/hashes for audit, and `materialize_record` to recreate a task from trusted private generation metadata. Exact byte equality is limited to matching runtime/SQLite versions.
 
 ## Optional actual LoRA
 
@@ -133,15 +133,15 @@ Browser smoke: install Playwright and its Chromium binary, start server, then ru
 
 ## GitHub release
 
-The local repository has milestone commits. There is no configured Git remote, so actual publication is pending. Create a new empty repository under your own GitHub account and inspect files before publishing. Source ZIP is GitHub-ready, but `git archive` does not include the local commit history. To preserve existing commits use the local Git working tree or the provided Git bundle. Never upload private researcher data for a confidential evaluation.
+The local repository includes development history. There is no configured Git remote, so actual publication is pending. Create a new empty repository under your own GitHub account and inspect files before publishing. Source ZIP is GitHub-ready, but `git archive` does not include the local commit history. To preserve existing commits use the local Git working tree or the provided Git bundle. Never upload private researcher data for a confidential evaluation.
 
 ```bash
-git clone /path/to/extracted/SynthForge-AI/release/SynthForge_AI_v0.35.1.git.bundle SynthForge-AI
+git clone /path/to/extracted/SynthForge-AI/release/synthforge-ai.git.bundle SynthForge-AI
 cd SynthForge-AI
 git remote remove origin
 git remote add origin https://github.com/YOUR-USERNAME/SynthForge-AI.git
 git push -u origin main
-git push origin v0.35.1
+git push origin v0.35.1  # original application release tag
 ```
 
-If extracting source instead, run `git init`, add/commit, rename branch main, set remote and push. Add a release named v0.35.1 and attach only intended public assets. GitHub Actions includes Linux/Windows verification and dependency audit; those remote workflows have not executed here.
+The main branch includes the documentation organization commit after the original v0.35.1 tag. If extracting source instead, run `git init`, add/commit, rename branch main, set remote and push. Add a release named v0.35.1 and attach only intended public assets. GitHub Actions includes Linux/Windows verification and dependency audit; those remote workflows have not executed here.

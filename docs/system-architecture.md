@@ -1,6 +1,6 @@
-# Architecture — milestones 1–7
+# System architecture
 
-## Milestones 3–7 catalog architecture
+## Task catalog architecture
 
 The family registry selects a trusted generator by family name and uint32 seed.
 SQL, software and ETL generators construct typed blueprints. The shared catalog
@@ -17,9 +17,9 @@ references and incorrect controls. It records 12 named checks. The suite admits
 validated unique task IDs/content signatures, quarantines invalid or duplicates,
 and reports family counts, heuristic difficulty, reference/control outcomes and
 lexical instruction overlap. There is no model agent evaluation or secure container
-execution. See docs/CATALOG.md.
+execution. See docs/task-catalog.md.
 
-## Milestone 2 extensions (historical)
+## Versioned task contracts
 
 `contracts.py` adds five strict v0.2 documents and canonical binding/identity
 functions. `v2_bundle.py` adapts the verified SQL pilot to the current contract,
@@ -29,7 +29,7 @@ A validation receipt is written outside the bundle. The CLI automatically dispat
 by explicit matching schemas; migration stages a validated non-destructive copy. The
 compatibility experiment checks the original, direct v2 and migrated variants.
 No model provider, server, container or additional task generator has been added.
-See docs/SCHEMA_V2.md for field visibility and compatibility rules.
+See docs/task-schema-v2.md for field visibility and compatibility rules.
 
 ## Original vertical slice: scope and design decisions
 
@@ -37,7 +37,7 @@ A local-first vertical slice minimizes confounders: no network, model provider, 
 worker or web frontend. Files and SQLite are adequate for a tiny validated dataset. Pydantic
 gives typed validation and machine-readable API contracts; stdlib unittest needs no extra
 dependency. FastAPI, SQLAlchemy/PostgreSQL, Redis/Celery, Docker, a dashboard,
-embeddings and model training will be introduced only when their milestones need them.
+embeddings and model training remain optional extensions.
 
 ## Components and trust boundaries
 
@@ -113,7 +113,7 @@ workers. See runtime metadata for exact software versions.
 Concurrency, versioned registry, production storage, cleanup of rejected bundles, APIs,
 and robust sandboxing are deferred rather than simulated with placeholders.
 
-## M13–19 research pipeline
+## Agent evaluation and experiment pipeline
 
 ```mermaid
 flowchart LR
@@ -135,9 +135,9 @@ process; candidate Python is routed only to Docker except the existing exact
 trusted starter control. Experiment rows bind task IDs, public/private digests,
 configuration, status and observed results. Provider requests require explicit
 network authorization. Docker is implemented but unverified on a live daemon
-here. The M19 DevOps tasks are offline report oracles, not cluster simulators.
+here. The DevOps tasks are offline report oracles, not cluster simulators.
 
-## M20–26: composition, safeguarding partitions, training interface
+## Composition, split integrity and training interface
 
 ```mermaid
 flowchart LR

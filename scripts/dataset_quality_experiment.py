@@ -1,4 +1,4 @@
-"""Reproduce M20–26 offline research. No live model or protected data."""
+"""Reproduce offline dataset quality and training research. No live model or protected data."""
 import argparse,json
 from pathlib import Path
 from synthforge.document_families import DOCUMENT_FAMILIES

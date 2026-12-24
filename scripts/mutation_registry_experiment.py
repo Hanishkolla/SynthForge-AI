@@ -1,4 +1,4 @@
-"""Reproduce the M8–12 offline experiment from a validated catalog dataset."""
+"""Reproduce the mutation and registry experiment from a validated catalog dataset."""
 import argparse
 import json
 from pathlib import Path

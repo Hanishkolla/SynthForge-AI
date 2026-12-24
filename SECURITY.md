@@ -9,7 +9,7 @@ The worker runs in a fresh temporary directory with no shell, isolated Python im
 mode, JSON inputs without expected outputs, a nominal timeout, and result-size
 checking. It does not prevent file/network access, introspection, child processes,
 or protect against hostile output/resource exhaustion. Docker isolation is planned
-for M10; until then this is trusted local research only.
+for container execution; until then this is trusted local research only.
 
 Catalog SQL authorization derives table/column allowlists from trusted generators.
 The validator rejects unknown inventory, symlinks/hard links, oversized artifacts,
@@ -18,7 +18,7 @@ Batch admission moves generated invalid/duplicate tasks to quarantine, and does 
 add them to the manifest. It does not automatically move user-provided bundles.
 
 
-Use only locally generated and trusted task bundles in this milestone. The project is not
+Use only locally generated and trusted task bundles in this prototype. The project is not
 a hardened sandbox or exposed service.
 
 Controls implemented:
@@ -66,9 +66,9 @@ coordinated disclosure channel.
 - Configurable SQL-byte/result-row/nominal progress timeout bounds. Memory, hard OS
   deadline and token enforcement are not implemented.
 - Within-manifest family-disjoint checks only. Authentic lineage/global cross-dataset
-  contamination and process isolation remain future milestones.
+  contamination and process isolation remain future work.
 
-## M10–12 boundaries
+## Worker isolation and provider boundaries
 The Docker CLI plan uses a local explicitly selected trusted image, non-root user,
 read-only root, no host mounts, no network, no extra capabilities, no-new-privileges,
 memory/CPU/PID limits, bounded stdout, and a named container cleanup check. CLI and
@@ -86,7 +86,7 @@ interface for trusted in-process adapters, not a sandbox for arbitrary plugins.
 Local registry digests detect inconsistency, not malicious rewriting of all
 checksums; it is single-writer and not a signed or access-controlled store.
 
-## M13–19 additional boundaries
+## Agent evaluation and tracking boundaries
 Trace data excludes raw candidate source, hidden outputs and raw preview
 responses. Provider requests contain only declared public observations, still
 potentially retained by an external API. Action adapter code is trusted and

@@ -26,7 +26,7 @@
 - Windows and Python 3.11 are CI targets; only the Linux 3.12 environment has been
   executed. GitHub Actions has not run in this workspace.
 
-- M19 evaluates deterministic policies only; provider paths are mock-tested.
+- The agent benchmark evaluates deterministic policies only; provider paths are mock-tested.
   Some policies abstain systematically by family, so conditional score averages
   can be misleading unless accompanied by attempt and coverage denominators.
 - TF-IDF is lexical similarity, not semantic diversity. Human review and external

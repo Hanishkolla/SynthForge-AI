@@ -1,4 +1,4 @@
-# Milestones 20–26 — research release guide
+# Dataset quality and training
 
 ## Run locally
 
@@ -12,14 +12,14 @@ python -m synthforge suite --count-per-family 2 --output runs/all_catalog
 ```
 
 The exact release experiment is reproduced with
-`python scripts/release26_experiment.py ORIGINAL_ACCEPTED DEVOPS_ACCEPTED OUTPUT`
+`python scripts/dataset_quality_experiment.py ORIGINAL_ACCEPTED DEVOPS_ACCEPTED OUTPUT`
 using the v0.7 accepted catalog and v0.19 accepted DevOps datasets. Source reports
 contain actual raw results. The research archive contains the 80 new roots,
 advanced mutations, composition registry, clean split registry, improvement
 registry, prepared SFT JSONL, and low-rank smoke checkpoint. Complete bundles
 contain private reference/evaluation data; researcher access only.
 
-## M20–21: document and AI engineering families
+## Document and AI engineering families
 
 Five document families: invoice extraction, mixed table normalization, purchase
 order/receipt reconciliation, document classification, approved policy revision
@@ -36,7 +36,7 @@ python -m synthforge generate --family ai.retrieval_ranking --seed 2 --output ru
 python -m synthforge validate runs/invoice
 ```
 
-## M22: advanced mutations and composition
+## Advanced mutations and composition
 
 Three new input operators (in addition to five previous operators):
 `permute_inputs` for declared order-invariant collections,
@@ -59,7 +59,7 @@ and bound to the child identity. Nested compositions and mutations of a
 composition are not supported. The registry requires parents to be published
 with or before the child, and split continuity between parents and child.
 
-## M23–24: contamination and adversarial candidates
+## Contamination and adversarial candidates
 
 Publish family-disjoint splits via a split-map JSON file (each key is a
 family and value is train, validation or evaluation). Split membership is a
@@ -75,7 +75,7 @@ The contamination audit evaluates every cross-split pair for same task,
 overlapping families including composition ancestors, shared transitive
 ancestry, exact/logical signatures and whole input-artifact match. Lexical
 TF-IDF and optional user-supplied semantic vectors are review flags, not
-semantic proof or automatic blockers. External vectors follow M14 format.
+semantic proof or automatic blockers. External vectors follow quality metrics format.
 Clean audit means the implemented blockers were absent, not that no
 contamination could exist. All 316 cross-split pairs passed in the clean
 release registry; four deliberate injected pairs were blocked.
@@ -90,7 +90,7 @@ Exact oracle replay is a known legitimate positive control and demonstrates
 that an exact-output scorer cannot establish reasoning or provenance.
 Author-supplied controls are not a comprehensive attack suite.
 
-## M25: train-only improvement
+## Train-only improvement
 
 Only exclusively train-split snapshots are eligible. The loop checks split
 membership before evaluator execution, records deterministic baseline failure
@@ -111,7 +111,7 @@ baseline solved 1/8 before and 1/12 after, so **no improvement in agent success
 rate is claimed**. The measured improvement is dataset coverage and evaluator
 case coverage.
 
-## M26: prepare, smoke, optional train and held-out evaluation
+## Preparation, smoke tests, optional training and held-out evaluation
 
 ```bash
 python -m synthforge prepare-training runs/split_registry 0.26.0 --output runs/prepared
