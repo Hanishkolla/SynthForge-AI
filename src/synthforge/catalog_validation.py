@@ -5,14 +5,14 @@ import json
 import tempfile
 from dataclasses import dataclass, replace
 from pathlib import Path
-from .catalog import CATALOG_FAMILIES, blueprint, generate_family
+from .catalog import SUPPORTED_CATALOG_FAMILIES, blueprint, generate_family
 from .contracts import (
     PrivateEvaluatorV2, PublicTaskV2, ReceiptCheck, ValidationReceipt,
     canonical_json, digest_model, validate_pair, safe_relative_path,
 )
 from .general_scoring import DetailedScore, score_general_sql, score_python, score_json
 from .materials import SqlMaterial
-from .mutation import resolve_record, materialize_variant
+from .mutation import resolve_record, materialize_record
 from .v2_bundle import model_json, read_json
 
 _VALIDATOR="3.0"
@@ -39,7 +39,7 @@ def is_catalog_bundle(bundle: Path) -> bool:
     try:
         if bundle.is_symlink() or (bundle/"public").is_symlink():return False
         raw=read_json(bundle/"public/task.json")
-        return raw.get("family") in CATALOG_FAMILIES
+        return raw.get("family") in SUPPORTED_CATALOG_FAMILIES
     except (OSError,ValueError,RecursionError):return False
 
 def load_catalog(bundle: Path) -> tuple[PublicTaskV2,PrivateEvaluatorV2]:
@@ -48,7 +48,7 @@ def load_catalog(bundle: Path) -> tuple[PublicTaskV2,PrivateEvaluatorV2]:
         raise ValueError("missing task/evaluator metadata")
     task=model_json(inventory["public/task.json"],PublicTaskV2)
     private=model_json(inventory["private/evaluator.json"],PrivateEvaluatorV2)
-    if task.family not in CATALOG_FAMILIES:raise ValueError("unknown catalog family")
+    if task.family not in SUPPORTED_CATALOG_FAMILIES:raise ValueError("unknown catalog family")
     return task,private
 
 @dataclass(frozen=True)
@@ -103,7 +103,7 @@ def validate_catalog_detailed(bundle: Path) -> CatalogValidation:
         b=variant.blueprint
         with tempfile.TemporaryDirectory(prefix="synthforge-regenerate-") as temp:
             expected=Path(temp)/"task"
-            materialize_variant(task.family,private.generation.seed,variant.steps,expected)
+            materialize_record(task.family,private.generation,expected)
             expected_task,expected_private=load_catalog(expected)
             metadata_ok=task==expected_task and private==expected_private
             bytes_ok=all(inventory[n].read_bytes()==(expected/n).read_bytes() for n in declared)
@@ -160,6 +160,8 @@ def score_catalog(bundle: Path, candidate: str, submission: str, *, trusted_pyth
         if submission!="sql":raise ValueError("SQL family requires --sql-file")
         return score_general_sql(bundle/"public/database.sqlite",candidate,m,task.resource_budget)
     if m.submission!=submission:raise ValueError("submission type does not match task")
+    if not candidate.strip() or len(candidate.encode())>task.resource_budget.max_input_bytes:
+        return DetailedScore(False,0,0,1 if submission=="json" else len(m.cases),"candidate byte limit",0,1 if submission=="json" else len(m.cases))
     if submission=="python":return score_python(candidate,m,task.resource_budget,trusted=trusted_python)
     def unique(pairs):
         obj={}

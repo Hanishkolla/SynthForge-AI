@@ -1,6 +1,7 @@
 """Local immutable-version registry with content-addressed validated bundles."""
 from __future__ import annotations
 import hashlib
+import copy
 import json
 import shutil
 import tempfile
@@ -59,6 +60,20 @@ def logical_fingerprint(task,private)->str:
                  "rows":sorted(t.rows,key=canonical_json)} for t in sorted(m.tables,key=lambda x:x.name)]
         return _hash({"family":task.family,"instructions":task.instructions,
                      "output":task.expected_output.model_dump(mode="json"),"tables":tables})
+    # Explicit order-invariant JSON-report families only. Legacy fingerprints
+    # remain unchanged so historical registry objects continue to verify.
+    key={"document.invoice_extract":"documents","document.table_normalization":"documents",
+         "document.purchase_reconciliation":"documents","document.classification":"documents",
+         "document.policy_version":"documents","ai.retrieval_ranking":"passages","ai.context_budget":"chunks",
+         "ai.tool_routing":"requests","ai.citation_audit":"claims"}.get(task.family)
+    if key is not None:
+        data=copy.deepcopy(m.cases[0].input)
+        if task.family=="document.invoice_extract":
+            for d in data[key]:
+                if d["text"].startswith("INVOICE"):d["text"]=d["text"].replace(";","\n")
+        data[key]=sorted(data[key],key=canonical_json)
+        return _hash({"family":task.family,"instructions":task.instructions,
+                      "output":task.expected_output.model_dump(mode="json"),"input":data})
     return content_fingerprint(task)
 
 def _version(value:str)->str:
@@ -163,6 +178,12 @@ def publish(root:Path,version:str,bundles:tuple[Path,...],*,split_map:dict[str,s
     if split_map and set(split_map)-seen_families:raise ValueError("split map references absent family")
     if any(parent not in known_ids|ids for entry in entries for parent in entry.parents):
         raise ValueError("parent must exist in this or a previously published snapshot")
+    # Split continuity extends through composition and mutation lineage, not
+    # just the display family. All parents are known by the preceding check.
+    parent_splits={e.task_id:e.split for s in history for e in s.entries}
+    parent_splits.update({e.task_id:e.split for e in entries})
+    if any(parent_splits[p]!=e.split for e in entries for p in e.parents):
+        raise ValueError("lineage parent crosses dataset split")
     entries.sort(key=lambda e:e.task_id)
     manifest=DatasetManifest(schema_version="0.2",kind="dataset_manifest",dataset_id="synthforge.local.registry",
         dataset_version=version,entries=tuple(DatasetEntry(task_id=e.task_id,family_group=e.family,split=e.split) for e in entries))
