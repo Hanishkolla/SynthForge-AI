@@ -1,3 +1,11 @@
+# v0.35.1 — verified local hardening patch
+
+- Corrected invalid canonical bundle indexing and false-success regeneration; added quarantine diagnostics and safe recovery.
+- Strengthened prepared training prompt/target and source registry binding, strict JSON and UTF-8 handling, request bounds, trusted execution limits, exclusive workspace ownership and interrupted experiment recovery.
+- Hardened dashboard connection, readiness and job states; added a local cross-platform launcher.
+- 443 tests discovered: 442 passed, 0 failed, 1 skipped (live Docker). Actual dashboard HTTP smoke passed through a Node DOM adapter. See HARDENING.md and reports/hardening-v0.35.1-*.
+- The original research corpus, results and paper remain historical v0.35.0 artifacts. External live Docker, full browser visuals, actual model training, Windows/remote CI and security audit remain pending.
+
 # v0.35.0 — final local research release
 
 ## Verified

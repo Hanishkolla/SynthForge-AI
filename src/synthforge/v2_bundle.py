@@ -30,17 +30,8 @@ def read_json(path: Path) -> dict:
     """Read bounded JSON, rejecting duplicate keys and nonstandard numeric constants."""
     if path.is_symlink() or not path.is_file() or path.stat().st_size > 10_000_000:
         raise ValueError("invalid JSON file")
-    def unique_object(pairs: list[tuple]) -> dict:
-        result: dict = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError("duplicate JSON object key")
-            result[key] = value
-        return result
-    def reject_constant(value: str) -> None:
-        raise ValueError("nonfinite JSON constant")
-    data = json.loads(path.read_bytes(), object_pairs_hook=unique_object,
-                      parse_constant=reject_constant)
+    from .json_utils import strict_loads
+    data = strict_loads(path.read_bytes())
     if not isinstance(data, dict):
         raise ValueError("JSON document must be an object")
     return data

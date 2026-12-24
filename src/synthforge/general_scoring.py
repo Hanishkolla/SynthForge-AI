@@ -7,6 +7,9 @@ from __future__ import annotations
 import json
 import math
 import hashlib
+import os
+import signal
+import threading
 import subprocess
 import sys
 import tempfile
@@ -17,6 +20,7 @@ from typing import Any
 from .contracts import ResourceBudget, safe_relative_path
 from .materials import PythonMaterial, SqlMaterial
 from .scoring import QueryRejected, run_query
+from .json_utils import strict_loads
 
 @dataclass(frozen=True)
 class DetailedScore:
@@ -111,35 +115,63 @@ except Exception:
 '''
 
 def python_outputs(source: str, inputs: list, budget: ResourceBudget, *, trusted: bool) -> list[dict] | None:
-    """Use a fresh subprocess, no shell, with nominal wall timeout.
-
-    Explicit trust is required. This process can still access same-user files/network.
-    Expected results are never supplied to the worker.
-    """
-    if not trusted: raise ValueError("trusted Python execution requires explicit authorization")
-    if not source.strip() or len(source.encode())>budget.max_input_bytes or len(inputs)>100:
-        return None
-    payload=json.dumps(inputs,allow_nan=False).encode()
+    """Bound subprocess output and time. Still trusted-only, not a sandbox."""
+    if not trusted:raise ValueError("trusted Python execution requires explicit authorization")
+    try:
+        if not source.strip() or len(source.encode("utf-8"))>budget.max_input_bytes or not 1<=len(inputs)<=100:return None
+        payload=json.dumps(inputs,allow_nan=False).encode("utf-8")
+    except (ValueError,TypeError,RecursionError):return None
     if len(payload)>2_000_000:return None
     with tempfile.TemporaryDirectory(prefix="synthforge-trusted-") as d:
         root=Path(d)
         (root/"solution.py").write_text(source,encoding="utf-8")
         (root/"worker.py").write_text(_WORKER,encoding="utf-8")
-        with (root/"out.json").open("w+b") as stdout:
+        with tempfile.TemporaryFile() as stdin:
+            stdin.write(payload);stdin.seek(0)
             try:
-                completed=subprocess.run([sys.executable,"-I","-B","-S","worker.py"],
-                    input=payload,stdout=stdout,stderr=subprocess.DEVNULL,cwd=root,
-                    timeout=budget.wall_time_ms/1000,check=False)
-            except (subprocess.TimeoutExpired,OSError): return None
-            if completed.returncode!=0 or stdout.tell()>2_000_000:return None
-            stdout.seek(0)
-            try: result=json.loads(stdout.read(),parse_constant=lambda _: (_ for _ in ()).throw(ValueError("nonfinite")))
-            except (ValueError,RecursionError):return None
+                process=subprocess.Popen([sys.executable,"-I","-B","-S","worker.py"],stdin=stdin,
+                    stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,cwd=root,
+                    start_new_session=(os.name=="posix"))
+            except OSError:return None
+            chunks=bytearray();overflow=threading.Event();failed=threading.Event()
+            def stop():
+                try:
+                    if os.name=="posix":os.killpg(process.pid,signal.SIGKILL)
+                    elif process.poll() is None:process.kill()
+                except (OSError,ProcessLookupError):pass
+            def drain():
+                try:
+                    while True:
+                        data=process.stdout.read1(65536)
+                        if not data:break
+                        if len(chunks)+len(data)>2_000_000:
+                            overflow.set();stop();break
+                        chunks.extend(data)
+                except (OSError,ValueError):failed.set()
+            reader=threading.Thread(target=drain,daemon=True);reader.start()
+            try:
+                process.wait(timeout=budget.wall_time_ms/1000)
+                reader.join(timeout=.25)
+                pipe_stalled=reader.is_alive()
+                if pipe_stalled:stop();reader.join(timeout=.25)
+                # Do not accept output after a worker/descendant held its pipe open.
+                if pipe_stalled or reader.is_alive() or overflow.is_set() or failed.is_set() or process.returncode:return None
+                result=strict_loads(bytes(chunks))
+            except (subprocess.TimeoutExpired,ValueError,RecursionError):
+                stop();return None
+            finally:
+                if process.poll() is None:
+                    stop()
+                    try:process.wait(timeout=1)
+                    except subprocess.TimeoutExpired:pass
+                reader.join(timeout=.25)
+                if not reader.is_alive():process.stdout.close()
     if not isinstance(result,list) or len(result)!=len(inputs):return None
     if any(not isinstance(x,dict) or type(x.get("ok")) is not bool or
            (x["ok"] and set(x)!={"ok","value"}) or
            (not x["ok"] and set(x)!={"ok"}) for x in result):return None
     return result
+
 
 def score_python(source: str, material: PythonMaterial, budget: ResourceBudget, *, trusted: bool) -> DetailedScore:
     outputs=python_outputs(source,[c.input for c in material.cases],budget,trusted=trusted)

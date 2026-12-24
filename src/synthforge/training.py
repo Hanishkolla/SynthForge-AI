@@ -14,7 +14,8 @@ from pathlib import Path
 from collections import Counter
 from .catalog_validation import load_catalog
 from .contamination import registry_splits,audit_splits
-from .contracts import canonical_json
+from .contracts import canonical_json,PublicTaskV2
+from .json_utils import strict_loads
 from .mutation import resolve_record
 from .materials import SqlMaterial
 from .registry import read_snapshot,verify_snapshot
@@ -27,7 +28,9 @@ def _public_prompt(bundle,task):
     arts={}
     for a in task.artifacts:
         if a.media_type.startswith("text/") or a.media_type=="application/json":
-            raw=(bundle/"public"/a.path).read_bytes()
+            path=bundle/"public"/a.path
+            if path.is_symlink() or not path.is_file():raise ValueError("invalid public artifact")
+            raw=path.read_bytes()
             if hashlib.sha256(raw).hexdigest()!=a.sha256 or len(raw)!=a.size_bytes:
                 raise ValueError("public artifact changed during training export")
             arts[a.path]=raw.decode()
@@ -75,34 +78,125 @@ def prepare_training(registry:Path,version:str,output:Path,*,allow_review_flags=
                 "registry_snapshot_sha256":hashlib.sha256(canonical_json(snap.model_dump(mode="json"))).hexdigest(),
                 "records":records,"contamination_audit":audit,"review_flags_explicitly_allowed":allow_review_flags,
                 "scope":"Validated synthetic SFT train/validation labels; evaluation public prompts only. Private references stay in researcher registry."}
-    (output/"manifest.json").write_text(json.dumps(provenance,indent=2,allow_nan=False)+"\n")
+    (output/"manifest.json").write_text(json.dumps(provenance,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     return provenance
 
+def _check_prepared_row(row, split):
+    fields={"task_id","family","domain","difficulty","split","messages"}
+    if not isinstance(row,dict) or set(row)!=fields or row["split"]!=split:
+        raise ValueError("invalid prepared record fields or split")
+    messages=row["messages"]
+    roles=["system","user"] if split=="evaluation" else ["system","user","assistant"]
+    if not isinstance(messages,list) or len(messages)!=len(roles):
+        raise ValueError("prepared evaluation label leak or malformed messages")
+    for message,role in zip(messages,roles):
+        if (not isinstance(message,dict) or set(message)!={"role","content"}
+            or message["role"]!=role or not isinstance(message["content"],str)):
+            raise ValueError("prepared evaluation label leak or malformed messages")
+    if messages[0]["content"]!=SYSTEM or len(messages[1]["content"].encode("utf-8"))>65_536:
+        raise ValueError("invalid prepared system or public prompt")
+    prompt=strict_loads(messages[1]["content"])
+    if not isinstance(prompt,dict) or set(prompt)!={"task","public_artifacts"}:
+        raise ValueError("invalid public prompt layout")
+    task=PublicTaskV2.model_validate_json(json.dumps(prompt["task"],allow_nan=False))
+    if (row["task_id"],row["family"],row["domain"],row["difficulty"])!=(task.task_id,task.family,task.domain,task.difficulty.level) or type(row["difficulty"]) is not int:
+        raise ValueError("prepared row and embedded public task mismatch")
+    artifacts=prompt["public_artifacts"]
+    declared={a.path:a for a in task.artifacts if a.media_type.startswith("text/") or a.media_type=="application/json"}
+    if not isinstance(artifacts,dict) or set(artifacts)!=set(declared):
+        raise ValueError("prepared public artifact membership mismatch")
+    for name,a in declared.items():
+        value=artifacts[name]
+        if not isinstance(value,str):raise ValueError("invalid public artifact text")
+        raw=value.encode("utf-8")
+        if len(raw)!=a.size_bytes or hashlib.sha256(raw).hexdigest()!=a.sha256:
+            raise ValueError("prepared public artifact checksum mismatch")
+    if split!="evaluation":
+        target=strict_loads(messages[2]["content"])
+        kind={"sql_rows":"sql","file_state":"python","structured_json":"json"}.get(task.expected_output.kind)
+        if (not isinstance(target,dict) or set(target)!={"kind","candidate"} or target["kind"]!=kind
+            or not isinstance(target["candidate"],str) or not target["candidate"].strip()
+            or len(target["candidate"].encode("utf-8"))>task.resource_budget.max_input_bytes):
+            raise ValueError("invalid prepared assistant target contract")
+        if kind=="json":strict_loads(target["candidate"])
+    return task
+
+
 def load_prepared(root:Path):
-    root=Path(root);manifest=json.loads((root/"manifest.json").read_text())
-    if (manifest.get("kind")!="synthforge_sft_manifest" or not manifest.get("contamination_audit",{}).get("accepted")
-        or set(manifest.get("records",{}))!={"train","validation","evaluation"}):raise ValueError("invalid or contaminated prepared dataset")
-    rows={};ids=set();families=set()
-    names={"train":"train.jsonl","validation":"validation.jsonl","evaluation":"evaluation_public.jsonl"}
-    for split,expected in names.items():
-        item=manifest["records"][split]
-        p=root/expected
-        if item["file"]!=expected or not p.is_file() or p.is_symlink() or p.stat().st_size>100_000_000 or _sha(p)!=item["sha256"]:
-            raise ValueError("prepared dataset checksum/layout mismatch")
-        data=[json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line]
-        if not data or len(data)!=item["count"] or sorted(r["task_id"] for r in data)!=sorted(item["task_ids"]):
-            raise ValueError("prepared membership mismatch")
-        observed_families={r["family"] for r in data}
-        observed_ids={r["task_id"] for r in data}
-        if ids&observed_ids or families&observed_families or len(observed_ids)!=len(data) or observed_families!=set(item["families"]):
-            raise ValueError("prepared split overlap")
-        ids.update(observed_ids);families.update(observed_families)
-        for r in data:
-            roles=[m["role"] for m in r["messages"]]
-            if r["split"]!=split or roles!=(["system","user"] if split=="evaluation" else ["system","user","assistant"]):
-                raise ValueError("prepared evaluation label leak or malformed messages")
-            if any(not isinstance(m["content"],str) for m in r["messages"]):raise ValueError("invalid message content")
-        rows[split]=data
+    """Validate checksums AND bind every row to its embedded public task.
+
+    Checksums are integrity markers, not signatures. For actual model fitting,
+    verify_prepared_registry also compares all labels and prompts to the source.
+    """
+    root=Path(root);mp=root/"manifest.json"
+    if root.is_symlink() or mp.is_symlink() or not mp.is_file() or mp.stat().st_size>10_000_000:
+        raise ValueError("invalid prepared manifest file")
+    try:
+        manifest=strict_loads(mp.read_bytes())
+        if not isinstance(manifest,dict):raise ValueError("invalid prepared manifest")
+        audit=manifest.get("contamination_audit",{})
+        names={"train":"train.jsonl","validation":"validation.jsonl","evaluation":"evaluation_public.jsonl"}
+        if (manifest.get("kind")!="synthforge_sft_manifest" or manifest.get("schema_version")!="1.0"
+            or not isinstance(audit,dict) or audit.get("accepted") is not True
+            or audit.get("blocked_pairs")!=0 or audit.get("within_split_duplicate_tasks")!=0
+            or type(audit.get("review_flagged_pairs")) is not int or audit["review_flagged_pairs"]<0
+            or (audit["review_flagged_pairs"] and manifest.get("review_flags_explicitly_allowed") is not True)
+            or not isinstance(manifest.get("records"),dict) or set(manifest["records"])!=set(names)
+            or not isinstance(manifest.get("registry_snapshot_sha256"),str)
+            or not re.fullmatch(r"[a-f0-9]{64}",manifest["registry_snapshot_sha256"])):
+            raise ValueError("invalid or contaminated prepared dataset")
+        rows={};ids=set();families=set();count=0
+        for split,expected in names.items():
+            item=manifest["records"][split];p=root/expected
+            if (not isinstance(item,dict) or set(item)!={"file","count","sha256","task_ids","families"}
+                or item["file"]!=expected or type(item["count"]) is not int or not 1<=item["count"]<=1000
+                or not isinstance(item["task_ids"],list) or not isinstance(item["families"],list)
+                or not p.is_file() or p.is_symlink() or p.stat().st_size>100_000_000):
+                raise ValueError("prepared dataset checksum/layout mismatch")
+            raw=p.read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=item["sha256"]:
+                raise ValueError("prepared dataset checksum/layout mismatch")
+            lines=raw.splitlines()
+            if len(lines)!=item["count"] or any(not line or len(line)>160_000 for line in lines):
+                raise ValueError("prepared membership or line bound mismatch")
+            count+=len(lines)
+            if count>1000:raise ValueError("prepared dataset task cap")
+            data=[strict_loads(line) for line in lines]
+            tasks=[_check_prepared_row(r,split) for r in data]
+            observed_ids={t.task_id for t in tasks};observed_families={t.family for t in tasks}
+            if (len(observed_ids)!=len(data) or sorted(observed_ids)!=sorted(item["task_ids"])
+                or sorted(observed_families)!=sorted(item["families"])
+                or ids&observed_ids or families&observed_families):
+                raise ValueError("prepared split overlap or membership mismatch")
+            ids.update(observed_ids);families.update(observed_families);rows[split]=data
+        if audit.get("split_counts")!={s:len(r) for s,r in rows.items()}:
+            raise ValueError("prepared contamination audit membership mismatch")
+        return manifest,rows
+    except (KeyError,TypeError,AttributeError,RecursionError,UnicodeError) as exc:
+        raise ValueError("malformed prepared dataset") from exc
+
+
+def verify_prepared_registry(prepared:Path,registry:Path,version:str):
+    """Bind every prompt and label to a freshly verified, split-safe registry."""
+    manifest,rows=load_prepared(prepared)
+    snap=read_snapshot(registry,version)
+    if (manifest.get("dataset_version")!=version or manifest.get("dataset_id")!=snap.dataset_id
+        or hashlib.sha256(canonical_json(snap.model_dump(mode="json"))).hexdigest()!=manifest["registry_snapshot_sha256"]):
+        raise ValueError("prepared dataset source snapshot mismatch")
+    grouped=registry_splits(registry,version)
+    audit=audit_splits(grouped)
+    if not audit["accepted"] or (audit["review_flagged_pairs"] and manifest.get("review_flags_explicitly_allowed") is not True):
+        raise ValueError("prepared source registry contamination rejected")
+    if set(grouped)!=set(rows):raise ValueError("prepared split membership mismatch")
+    for split,paths in grouped.items():
+        expected={}
+        for p in paths:
+            t,e=load_catalog(p)
+            messages=[{"role":"system","content":SYSTEM},{"role":"user","content":_public_prompt(p,t)}]
+            if split!="evaluation":messages.append({"role":"assistant","content":_target(t,e)})
+            expected[t.task_id]=messages
+        if {r["task_id"]:r["messages"] for r in rows[split]}!=expected:
+            raise ValueError("prepared prompt or target differs from verified source registry")
     return manifest,rows
 
 def training_preflight(model_dir:Path|None=None)->dict:
@@ -118,7 +212,7 @@ def training_preflight(model_dir:Path|None=None)->dict:
 def _transcript(messages):
     return "SYSTEM:\n"+messages[0]["content"]+"\nUSER:\n"+messages[1]["content"]+"\nASSISTANT:\n"
 
-def lora_train(prepared:Path,model_dir:Path,output:Path,*,rank=4,steps=50,lr=1e-4,seed=42,max_length=2048,target_modules=("q_proj","v_proj"),device="cpu",schedule="random"):
+def lora_train(prepared:Path,model_dir:Path,output:Path,*,rank=4,steps=50,lr=1e-4,seed=42,max_length=2048,target_modules=("q_proj","v_proj"),device="cpu",schedule="random",registry:Path|None=None,version:str|None=None):
     if not 1<=rank<=64 or not 1<=steps<=10000 or not 0<lr<=.01 or not 32<=max_length<=8192 or device not in ("cpu","cuda"):
         raise ValueError("invalid LoRA training parameters")
     if not target_modules or any(not re.fullmatch(r"[A-Za-z0-9_.]+",x) for x in target_modules):
@@ -127,6 +221,8 @@ def lora_train(prepared:Path,model_dir:Path,output:Path,*,rank=4,steps=50,lr=1e-
     manifest,rows=load_prepared(prepared)
     readiness=training_preflight(model_dir)
     if not readiness["ready"]:raise ValueError("LoRA unavailable: install optional dependencies and provide local safetensors model weights")
+    if registry is None or version is None:raise ValueError("actual model training requires --registry and --version for source verification")
+    manifest,rows=verify_prepared_registry(prepared,registry,version)
     # Import only on explicit training. No auto download or remote custom code.
     import torch
     import transformers
@@ -189,7 +285,7 @@ def lora_train(prepared:Path,model_dir:Path,output:Path,*,rank=4,steps=50,lr=1e-
             "trainable_parameters":sum(p.numel() for p in trainable),"total_parameters":sum(p.numel() for p in model.parameters()),
             "teacher_forced_loss_before":before,"teacher_forced_loss_after":after,"training_history":history,
             "held_out_task_performance":None,"scope":"teacher-forced train/validation loss; not executable task success or generalization"}
-    (output/"training-report.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
+    (output/"training-report.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     return report
 
 def low_rank_smoke(seed=42,steps=120,rank=2):
@@ -257,9 +353,9 @@ def evaluate_local_lora(prepared:Path,registry:Path,version:str,model_dir:Path,t
     output=Path(output)
     if output.exists() or output.is_symlink() or any(output.resolve().is_relative_to(Path(p).resolve()) for p in (registry,training_output,model_dir,prepared)):
         raise ValueError("evaluation needs fresh report outside data/model directories")
-    manifest,records=load_prepared(prepared)
+    manifest,records=verify_prepared_registry(prepared,registry,version)
     if not training_preflight(model_dir)["ready"]:raise ValueError("local LLM evaluation dependencies/weights unavailable")
-    report=json.loads((training_output/"training-report.json").read_text())
+    report=json.loads((training_output/"training-report.json").read_text(encoding="utf-8"))
     identity=local_model_identity(model_dir)
     if (report.get("status")!="completed" or report.get("prepared_manifest_sha256")!=_sha(prepared/"manifest.json")
         or report.get("model_identity")!=identity):

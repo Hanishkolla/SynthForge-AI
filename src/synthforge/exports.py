@@ -46,7 +46,7 @@ def export_dataset(bundles,output:Path,fmt):
     output.mkdir(parents=True,exist_ok=False);p=output/f"tasks.{ext}";p.write_bytes(data)
     manifest={"format":fmt,"records":len(rows),"file":p.name,"sha256":hashlib.sha256(data).hexdigest(),
               "task_ids":[r["task_id"] for r in rows],"license":"MIT (project synthetic material)","scope":"Public task inputs only; no solution targets or split claim. Use prepare-training for split-gated labeled SFT; verify version with researcher registry."}
-    (output/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+    (output/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
     return manifest
 
 def trajectory_export(report):

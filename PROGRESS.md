@@ -179,3 +179,7 @@ All 35 milestone implementation deliverables exist at local prototype scope. The
 cumulative data contains 404 distinct IDs, not independent workflows; 326 exact
 public and 310 logical fingerprints in catalog. External acceptance and optional
 live experiments remain open. See raw reports, final paper and known issues.
+
+## v0.35.1 — hardening pass
+
+All 35 milestone deliverables retained. Added 29 targeted regressions; final suite: 442 passed, zero failed and one optional live Docker skip. See HARDENING.md.

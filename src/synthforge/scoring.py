@@ -25,6 +25,7 @@ _ALLOWED_COLUMNS = {
 _TIMEOUT_SECONDS = 1.0
 _MAX_ROWS = 100
 _MAX_SQL_BYTES = 16_384
+_MAX_RESULT_BYTES = 2_000_000
 
 
 class QueryRejected(ValueError):
@@ -62,32 +63,40 @@ def run_query(db: Path, sql: str, *, budget: ResourceBudget | None = None,
     max_bytes = min(_MAX_SQL_BYTES, budget.max_input_bytes) if budget else _MAX_SQL_BYTES
     max_rows = min(_MAX_ROWS, budget.max_result_rows) if budget else _MAX_ROWS
     timeout = min(_TIMEOUT_SECONDS, budget.wall_time_ms / 1000) if budget else _TIMEOUT_SECONDS
-    if not sql.strip() or len(sql.encode("utf-8")) > max_bytes:
-        raise QueryRejected("empty or oversized SQL")
+    try:
+        if not isinstance(sql,str) or not sql.strip() or len(sql.encode("utf-8"))>max_bytes:
+            raise QueryRejected("empty or oversized SQL")
+    except UnicodeError:raise QueryRejected("invalid SQL encoding") from None
     if not db.is_file() or db.is_symlink():
         raise QueryRejected("database missing or not a regular file")
-    con = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
     deadline = time.monotonic() + timeout
+    con=None
     try:
+        con=sqlite3.connect(db.resolve().as_uri()+"?mode=ro",uri=True,timeout=timeout)
         con.execute("PRAGMA query_only=ON")
         con.execute("PRAGMA trusted_schema=OFF")
         con.setlimit(sqlite3.SQLITE_LIMIT_SQL_LENGTH, max_bytes)
         con.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 1_000_000)
         con.setlimit(sqlite3.SQLITE_LIMIT_COMPOUND_SELECT, 20)
+        con.setlimit(sqlite3.SQLITE_LIMIT_COLUMN, 100)
         con.set_authorizer(lambda *args: _authorize(*args, columns=allowed_columns))
         con.set_progress_handler(lambda: int(time.monotonic() >= deadline), 1000)
         cursor = con.execute(sql)
         if cursor.description is None:
             raise QueryRejected("expected a tabular result")
-        rows = cursor.fetchmany(max_rows + 1)
-        if len(rows) > max_rows:
-            raise QueryRejected("result row limit exceeded")
-        return QueryResult(tuple(col[0] for col in cursor.description), tuple(rows))
-    except (sqlite3.Error, UnicodeError) as exc:
+        rows=[];size=0
+        for row in cursor:
+            if len(rows)>=max_rows:raise QueryRejected("result row limit exceeded")
+            size+=sum(len(v.encode("utf-8")) if isinstance(v,str) else len(v) if isinstance(v,bytes) else 16 for v in row)
+            if size>_MAX_RESULT_BYTES:raise QueryRejected("result byte limit exceeded")
+            if time.monotonic()>=deadline:raise QueryRejected("query timed out")
+            rows.append(row)
+        return QueryResult(tuple(col[0] for col in cursor.description),tuple(rows))
+    except (sqlite3.Error, UnicodeError, OSError) as exc:
         # Avoid disclosing SQL or private evaluator content in score feedback.
         raise QueryRejected("invalid, restricted, or timed-out SQL") from exc
     finally:
-        con.close()
+        if con is not None:con.close()
 
 
 def grade(result: QueryResult, task: PublicTask, evaluator: PrivateEvaluator) -> Score:

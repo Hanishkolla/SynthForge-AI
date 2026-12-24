@@ -1,6 +1,6 @@
 # SynthForge AI
 
-**Final local research release v0.35.0 — Milestones 1–35 implementation, 404 validated task IDs, executable experiments, authenticated dashboard and REST API, public data exports, reproducible technical report. External verification and publication remain pending.**
+**Hardened local research release v0.35.1 — Milestones 1–35 implementation, 404 validated task IDs, executable experiments, authenticated dashboard and REST API, public data exports, reproducible technical report. External verification and publication remain pending.**
 
 SynthForge creates reproducible synthetic professional workflows, generates independent
 expected outputs, runs executable reference solutions and negative controls, and admits only
@@ -11,7 +11,7 @@ families across six domains, plus one separately composed report family. It rema
 
 | Measurement | Observed |
 |---|---:|
-| Automated tests (cumulative) | 413 passed, 0 failed, 1 skipped (live Docker) |
+| Automated tests (cumulative) | 442 passed, 0 failed, 1 skipped (live Docker) |
 | Prior milestones' tests retained | 374 (including optional live Docker test) |
 | Catalog families added beyond legacy pilot | 31 root + 1 composed |
 | Directly generated families (including legacy) | 32 |
@@ -52,7 +52,7 @@ receipts, manifest, and experiment report, including **researcher-only** private
 
 ## Start the research dashboard
 
-Install with `python -m pip install -e ".[web,parquet]"`, then follow the Windows/Linux launch commands in [docs/FINAL_RELEASE.md](docs/FINAL_RELEASE.md). The API binds to localhost and requires a locally configured bearer token. The researcher archive is optional for an empty generation workspace, but required to populate previous release experiments.
+Install with `python -m pip install -e ".[web,parquet]"`, then run `python start_synthforge.py`. The launcher detects the sibling research dataset and prints a fresh local token and URL. See [docs/FINAL_RELEASE.md](docs/FINAL_RELEASE.md) for Windows/Linux setup and [HARDENING.md](HARDENING.md) for the patch verification evidence. The API binds to localhost and requires a locally configured bearer token. The researcher archive is optional for an empty generation workspace, but required to populate previous release experiments.
 
 ## What works
 

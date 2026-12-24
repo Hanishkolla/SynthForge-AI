@@ -1,0 +1,11 @@
+{
+  "catalog_validated_on_live_server": 380,
+  "catalog_quarantined": 0,
+  "legacy_validated": 24,
+  "verified_prepared_registry": "0.26.0",
+  "split_rows": {
+    "train": 16,
+    "validation": 6,
+    "evaluation": 10
+  }
+}

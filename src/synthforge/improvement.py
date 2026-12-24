@@ -95,5 +95,5 @@ def improve(registry:Path,source_version:str,target_version:str,output:Path,*,se
             "before":summary(before),"after":summary(after),"verification":verified,"diff":diff,
             "gate":"canonical validation, unique public/logical fingerprints or exact-parent hidden-case expansion; no agent improvement claim",
             "before_outcomes":before,"after_outcomes":after}
-    (output/"report.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+    (output/"report.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     return result

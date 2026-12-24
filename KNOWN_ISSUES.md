@@ -3,7 +3,7 @@
 | Issue | Effect | Follow-up |
 |---|---|---|
 | Local trusted Python has same-user access | Not safe for arbitrary agent code | Docker/non-root isolation, resource and egress gates |
-| Timeout direct subprocess only | Malicious descendants not safely contained | Process/container lifecycle control |
+| Trusted host subprocess execution | POSIX process groups are terminated on timeout; Windows descendant behavior remains unverified. Host execution is not a sandbox. | Container lifecycle controls for untrusted execution |
 | Function/module-level code tasks | Limited professional realism | Repository fixtures, dependency and integration tests |
 | Open procedural templates/seeds | Not a secret benchmark | Family-disjoint held-out families, protected private data |
 | SQLite binary artifact equality | Same-runtime reproduction tested; cross-version bytes may differ | Versioned runtime images and logical portability |
@@ -12,7 +12,7 @@
 | Unmeasured realism/learnability | No model or expert metric claims | Model experiments and expert rubric |
 | CI matrix not executed | Windows/Python 3.11 unverified | Run after GitHub push |
 
-The final regression has zero failing tests and one live-Docker skip. An initial duplicate and one no-op mutation were correctly rejected in M26; see prior reports.
+v0.35.1: 442 tests passed, zero failed, one live-Docker skip. See HARDENING.md for patch evidence. An initial duplicate and one no-op mutation were correctly rejected in M26; see prior reports.
 
 | Final release issue | Follow-up |
 |---|---|

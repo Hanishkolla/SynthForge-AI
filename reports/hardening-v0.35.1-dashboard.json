@@ -1,0 +1,11 @@
+{
+  "kind": "node_dom_adapter_real_http",
+  "connection": true,
+  "loaded_real_tasks": true,
+  "loaded_real_reports": true,
+  "public_inspect": true,
+  "selection": true,
+  "export_fetch": true,
+  "generation_job": true,
+  "visual_browser": false
+}

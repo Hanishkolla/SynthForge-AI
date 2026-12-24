@@ -14,6 +14,7 @@ from .general_scoring import DetailedScore, score_general_sql, score_python, sco
 from .materials import SqlMaterial
 from .mutation import resolve_record, materialize_record
 from .v2_bundle import model_json, read_json
+from .json_utils import strict_loads
 
 _VALIDATOR="3.0"
 
@@ -160,16 +161,11 @@ def score_catalog(bundle: Path, candidate: str, submission: str, *, trusted_pyth
         if submission!="sql":raise ValueError("SQL family requires --sql-file")
         return score_general_sql(bundle/"public/database.sqlite",candidate,m,task.resource_budget)
     if m.submission!=submission:raise ValueError("submission type does not match task")
-    if not candidate.strip() or len(candidate.encode())>task.resource_budget.max_input_bytes:
+    try:oversize=not isinstance(candidate,str) or not candidate.strip() or len(candidate.encode("utf-8"))>task.resource_budget.max_input_bytes
+    except UnicodeError:oversize=True
+    if oversize:
         return DetailedScore(False,0,0,1 if submission=="json" else len(m.cases),"candidate byte limit",0,1 if submission=="json" else len(m.cases))
     if submission=="python":return score_python(candidate,m,task.resource_budget,trusted=trusted_python)
-    def unique(pairs):
-        obj={}
-        for k,v in pairs:
-            if k in obj:raise ValueError("duplicate JSON key")
-            obj[k]=v
-        return obj
-    def reject_constant(x):raise ValueError("nonfinite JSON")
-    try: value=json.loads(candidate,object_pairs_hook=unique,parse_constant=reject_constant)
+    try:value=strict_loads(candidate)
     except (ValueError,RecursionError):return DetailedScore(False,0,0,1,"invalid JSON",0,1)
     return score_json(value,m)

@@ -130,6 +130,16 @@ class ExperimentStore:
             return {"experiment_id":ident,"status":r["status"],"created_at":r["created_at"],"finished_at":r["finished_at"],
                     "config":config,"config_sha256":r["config_sha256"],"outcomes":outcomes,"events":events}
 
+    def recover_interrupted(self):
+        """Called only when exclusive local workspace ownership is established."""
+        with closing(self._connect()) as con,con:
+            con.execute("BEGIN IMMEDIATE")
+            ids=[r[0] for r in con.execute("SELECT id FROM experiments WHERE status='running'")]
+            for ident in ids:
+                con.execute("UPDATE experiments SET status='failed',finished_at=?,error_code='interrupted_restart' WHERE id=?",(now(),ident))
+                con.execute("INSERT INTO events(experiment_id,observed_at,action) VALUES(?,?,?)",(ident,now(),"failed"))
+            return len(ids)
+
     def list(self):
         with closing(self._connect()) as con:
             return [dict(r) for r in con.execute("SELECT id,status,created_at,finished_at FROM experiments ORDER BY created_at,id")]

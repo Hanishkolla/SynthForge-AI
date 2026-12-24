@@ -112,7 +112,7 @@ def evaluate_bundle(bundle: Path, agent, *, image: str = DEFAULT_IMAGE) -> dict:
             status = "invalid_proposal"
         elif proposal.kind == "python":
             # Only the exact canonical starter from the built-in control is trusted.
-            if type(agent) is BaselineAgent and proposal.candidate == (bundle/"public/solution.py").read_text():
+            if type(agent) is BaselineAgent and proposal.candidate == (bundle/"public/solution.py").read_text(encoding="utf-8"):
                 result = score_catalog(bundle, proposal.candidate, "python", trusted_python=True)
                 status = "scored_trusted_starter_control"
             else:

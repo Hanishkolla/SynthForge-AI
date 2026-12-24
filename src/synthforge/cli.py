@@ -196,7 +196,7 @@ def main(argv: list[str] | None = None) -> int:
     train.add_argument("--output",type=Path,required=True);train.add_argument("--steps",type=int,default=50)
     train.add_argument("--rank",type=int,default=4);train.add_argument("--lr",type=float,default=1e-4)
     train.add_argument("--seed",type=int,default=42);train.add_argument("--max-length",type=int,default=2048)
-    train.add_argument("--target-module",action="append");train.add_argument("--device",choices=["cpu","cuda"],default="cpu");train.add_argument("--schedule",choices=["random","easy_to_hard","hard_to_easy"],default="random")
+    train.add_argument("--target-module",action="append");train.add_argument("--device",choices=["cpu","cuda"],default="cpu");train.add_argument("--schedule",choices=["random","easy_to_hard","hard_to_easy"],default="random");train.add_argument("--registry",type=Path);train.add_argument("--version")
     le=sub.add_parser("evaluate-lora",help="optional base/adapted executable held-out comparison")
     le.add_argument("prepared",type=Path);le.add_argument("registry",type=Path);le.add_argument("version");le.add_argument("model_dir",type=Path);le.add_argument("training_output",type=Path)
     le.add_argument("--output",type=Path,required=True);le.add_argument("--max-new-tokens",type=int,default=512);le.add_argument("--max-length",type=int,default=2048);le.add_argument("--device",choices=["cpu","cuda"],default="cpu")
@@ -316,7 +316,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "registry":
             from .registry import publish, verify_snapshot, rollback, compare_versions, registry_status
             if args.action == "publish":
-                split_map = json.loads(args.split_map.read_text()) if args.split_map else None
+                split_map = json.loads(args.split_map.read_text(encoding="utf-8")) if args.split_map else None
                 result = publish(args.root,args.version,tuple(args.bundles),split_map=split_map).model_dump(mode="json")
             elif args.action == "verify":
                 result = verify_snapshot(args.root,args.version)
@@ -388,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
             from .experiments import ExperimentStore
             if args.output.exists() or args.output.resolve().is_relative_to(args.dataset.resolve()) or args.store.resolve().is_relative_to(args.dataset.resolve()) or args.store.resolve()==args.output.resolve():
                 raise ValueError("benchmark needs fresh report and experiment store outside dataset")
-            spec=BenchmarkSpec.model_validate_json(args.config.read_text()) if args.config else controls_spec()
+            spec=BenchmarkSpec.model_validate_json(args.config.read_text(encoding="utf-8")) if args.config else controls_spec()
             verified=None
             if args.registry_version:
                 from .registry import read_snapshot,verify_snapshot
@@ -450,7 +450,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command=="train-lora":
             from .training import lora_train
             result=lora_train(args.prepared,args.model_dir,args.output,rank=args.rank,steps=args.steps,lr=args.lr,
-                              seed=args.seed,max_length=args.max_length,target_modules=tuple(args.target_module or ("q_proj","v_proj")),device=args.device,schedule=args.schedule)
+                              seed=args.seed,max_length=args.max_length,target_modules=tuple(args.target_module or ("q_proj","v_proj")),device=args.device,schedule=args.schedule,registry=args.registry,version=args.version)
             emit({k:v for k,v in result.items() if k!="training_history"});return 0
         if args.command=="evaluate-lora":
             from .training import evaluate_local_lora
